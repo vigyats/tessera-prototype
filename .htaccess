@@ -1,0 +1,32 @@
+# Graffiti 2027: static Apache hosting. Merge above older page-routing rules.
+# Keep any unrelated authentication, security or hosting-provider settings.
+
+<IfModule mod_dir.c>
+  DirectoryIndex home.html index.html
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Revalidate HTML and editable source assets on every visit.
+  <FilesMatch "\.(html?|css|js|cjs)$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
+  # The release helper changes these filenames whenever their content changes.
+  <FilesMatch "\.[a-f0-9]{10}\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Keep the homepage and real asset requests intact. In particular, do not
+  # redirect a missing stylesheet to HTML: it must remain a genuine 404.
+  RewriteRule ^(?:home\.html|index\.html)?$ - [L,NC]
+  RewriteRule ^(?:images|fonts|vendor|\.well-known)(?:/|$) - [L,NC]
+  RewriteRule \.(?:css|js|cjs|mjs|woff2?|ttf|otf|png|jpe?g|gif|svg|ico|webp|avif|map|json|xml|txt|pdf|zip)$ - [L,NC]
+  RewriteRule ^README\.md$ - [L,NC]
+
+  # All former pages, including /event, /event.html, /team, /gallery and
+  # /partners, now lead directly to the current coming-soon homepage.
+  RewriteRule ^.+$ https://graffiti.scit.edu/ [R=301,L]
+</IfModule>

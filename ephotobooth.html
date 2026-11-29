@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07151a">
+<meta name="description" content="Capture your Graffiti 2027 moments in a Tessera-inspired photo strip.">
+<title>ePhotobooth · Graffiti 2027</title>
+<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=mobile-nav-3"><script defer src="./main.js?v=mobile-nav-1"></script><script defer src="./ephotobooth.js?v=9"></script>
+</head><body class="photobooth-page">
+<div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<header>
+  <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home"><img src="./images/favicon.png" width="190" height="190" alt="Graffiti"></a>
+  <nav class="site-nav" id="site-navigation" aria-label="Main navigation"><ul class="site-nav-list"><li><a href="./home.html" data-target="_self">Home</a></li><li><a href="about.html" data-target="_self">About</a></li><li><a href="events.html" data-target="_self">Events</a></li><li><a href="gallery.html" data-target="_self">Gallery</a></li><li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li></ul></nav>
+  <a class="institution logo-frame" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer" aria-label="Visit SCIT"><img src="./images/scit.png" width="168" height="40" alt="Symbiosis Centre for Information Technology"></a>
+  <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+</header>
+<main class="photobooth-main">
+  <section class="photobooth-intro" aria-labelledby="photobooth-title">
+    <span class="photobooth-eyebrow"><i></i> GRAFFITI 2027 <b>·</b> THE TESSERA BOOTH</span>
+    <h1 id="photobooth-title">Make a moment.<br><em>Keep it in pieces.</em></h1>
+    <p>Capture three frames, retake any shot, then download your Tessera photo strip.</p>
+  </section>
+  <div class="photobooth-layout">
+    <section class="camera-station" aria-label="Camera booth">
+      <div class="camera-topline"><span>LIVE VIEW</span><span class="camera-status"><i></i><b id="camera-status">CAMERA OFF</b></span></div>
+      <div class="camera-view">
+        <video id="camera-preview" autoplay muted playsinline aria-label="Camera preview"></video>
+        <div class="camera-placeholder" id="camera-placeholder">
+          <span class="camera-aperture" aria-hidden="true"><i></i></span>
+          <strong>Your frame is waiting.</strong>
+          <span>Enable the camera to begin.</span>
+        </div>
+        <span class="camera-corner camera-corner--tl" aria-hidden="true"></span><span class="camera-corner camera-corner--tr" aria-hidden="true"></span>
+        <span class="camera-corner camera-corner--bl" aria-hidden="true"></span><span class="camera-corner camera-corner--br" aria-hidden="true"></span>
+        <span class="camera-frame-count" id="camera-frame-count">FRAME 01 / 03</span>
+      </div>
+      <p class="camera-error" id="camera-error" role="alert" hidden></p>
+      <div class="camera-controls">
+        <button class="booth-button booth-button--secondary" id="camera-enable" type="button">ENABLE CAMERA <span aria-hidden="true">↗</span></button>
+        <button class="booth-button booth-button--capture" id="camera-capture" type="button" disabled><i aria-hidden="true"></i><span id="capture-label">CAPTURE PHOTO 1</span></button>
+      </div>
+      <p class="camera-permission-note">Camera access stays in your browser. Nothing is uploaded.</p>
+    </section>
+    <section class="printer-station" aria-labelledby="strip-title">
+      <div class="printer-heading">
+        <div><span class="printer-kicker">THE TESSERA PRINTER</span><h2 id="strip-title">Your photo strip</h2></div>
+        <span class="print-progress" id="print-progress">0 / 3 PRINTED</span>
+      </div>
+      <div class="printer-slot" aria-hidden="true"><span></span><i></i><span></span></div>
+      <div class="photo-strip" id="photo-strip" aria-label="Three-frame photo strip">
+        <div class="strip-brand">
+          <img src="./images/tessera.png" alt="Tessera">
+        </div>
+        <div class="print-frame" data-frame="0">
+          <div class="print-image-wrap"><img alt="Photo 1 not captured yet"><span class="print-placeholder"><i>01</i><b>YOUR MOMENT<br>GOES HERE</b></span></div>
+          <div class="print-caption"><span>01 / TESSERA</span><i>GRAFFITI 2027</i></div>
+          <button class="retake-frame" type="button" data-retake="0" disabled>RETAKE 01 <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="print-frame" data-frame="1">
+          <div class="print-image-wrap"><img alt="Photo 2 not captured yet"><span class="print-placeholder"><i>02</i><b>YOUR MOMENT<br>GOES HERE</b></span></div>
+          <div class="print-caption"><span>02 / TESSERA</span><i>GRAFFITI 2027</i></div>
+          <button class="retake-frame" type="button" data-retake="1" disabled>RETAKE 02 <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="print-frame" data-frame="2">
+          <div class="print-image-wrap"><img alt="Photo 3 not captured yet"><span class="print-placeholder"><i>03</i><b>YOUR MOMENT<br>GOES HERE</b></span></div>
+          <div class="print-caption"><span>03 / TESSERA</span><i>GRAFFITI 2027</i></div>
+          <button class="retake-frame" type="button" data-retake="2" disabled>RETAKE 03 <span aria-hidden="true">↻</span></button>
+        </div>
+        <div class="strip-footer">
+          <img class="strip-footer-graffiti" src="./images/favicon.png" alt="Graffiti">
+        </div>
+      </div>
+      <div class="printer-controls">
+        <button class="booth-button booth-button--secondary" id="start-over" type="button" disabled>START OVER <span aria-hidden="true">↺</span></button>
+        <button class="booth-button booth-button--download" id="download-strip" type="button" disabled>DOWNLOAD STRIP <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="printer-hint" id="printer-hint" aria-live="polite">Your shots will print here, one at a time.</p>
+      <a class="download-fallback" id="download-fallback" download="graffiti-2027-tessera-photo-strip.png" hidden>DOWNLOAD STRIP AGAIN <span aria-hidden="true">↓</span></a>
+    </section>
+  </div>
+  <canvas id="strip-renderer" class="strip-renderer" aria-hidden="true"></canvas>
+</main>
+<footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a></nav></footer>
+<div id="nav-loader" class="nav-loader" role="status" aria-live="polite" aria-hidden="true">
+  <div class="nav-loader-inner">
+    <img class="nav-loader-logo" src="./images/favicon.png" width="260" height="260" alt="Graffiti">
+    <p class="nav-loader-label">LOADING <span id="nav-loader-target"></span></p>
+    <div class="nav-loader-track" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+</body></html>

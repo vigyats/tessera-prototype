@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07151a"><meta name="description" content="Graffiti 2027 presents Tessera: a world of color, movement, and countless pieces coming together."><title>Graffiti 2027 · Tessera</title>
+<style id="model-loader-styles">
+#model-loader{display:none;position:fixed;inset:0;z-index:1000;box-sizing:border-box;background:#020405;color:#f5e9cf;align-items:center;justify-content:center;flex-direction:column;padding:28px;text-align:center;transition:opacity 1.5s cubic-bezier(.22,.7,.25,1),visibility 1.5s ease,background 2.2s cubic-bezier(.22,.7,.25,1);overflow:hidden}
+.boot-loading #model-loader,.boot-complete #model-loader{display:flex}.boot-loading{overflow:hidden}.boot-loading header,.boot-loading main,.boot-loading footer{visibility:hidden}.boot-complete #model-loader{opacity:0;visibility:hidden;pointer-events:none}
+html.intro-release #model-loader{background:radial-gradient(ellipse at 50% 50%,#10211f 0,#0a191b 52%,#07151a 100%);opacity:0;visibility:hidden;pointer-events:none;transition-delay:1.35s,2.9s,0s}
+.intro-sequence{position:relative;width:min(92vw,570px);height:min(92vw,570px);display:grid;place-items:center}
+.intro-sphere{position:relative;z-index:2;width:clamp(190px,33vw,310px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 31% 23%,#788183 0,#353d40 9%,#171d20 26%,#090d0f 59%,#020405 78%);box-shadow:inset -25px -29px 42px #000e,inset 12px 12px 25px #b4c1c42a,0 38px 70px #000c,0 0 58px #bd9b5730}
+.intro-sphere::before{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid #d2bd8c30;box-shadow:inset 0 0 13px #ccd1d020,0 0 13px #edbd6140;transform:rotate(-25deg) scaleY(.26)}
+.intro-sphere::after{content:"";position:absolute;left:19%;top:13%;width:31%;height:13%;border-radius:50%;background:#c9d4d430;filter:blur(8px);transform:rotate(-37deg)}
+.intro-sphere-logo{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:drop-shadow(0 0 10px #fff8);opacity:.92}
+.intro-cracks{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 3px #f7d99a)}
+.intro-cracks path{fill:none;stroke:#f2dfb6;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.intro-metal-rings{position:absolute;z-index:3;inset:0;pointer-events:none}
+.intro-metal-ring{position:absolute;left:50%;top:50%;width:72%;height:24%;border:1px solid #e8c87980;border-radius:50%;box-shadow:0 0 8px #f0c56a30,inset 0 0 7px #f0c56a20;transform-style:preserve-3d}
+.intro-metal-ring::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,#fff5d8 47%,#fff 50%,#ddb25b 53%,transparent 68%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.85}
+.intro-metal-ring:nth-child(1){transform:translate(-50%,-50%) rotate(-24deg) rotateX(68deg)}
+.intro-metal-ring:nth-child(2){width:68%;height:32%;border-color:#6bc9bc70;transform:translate(-50%,-50%) rotate(31deg) rotateX(72deg)}
+.intro-metal-ring:nth-child(3){width:78%;height:18%;border-color:#f1ddad55;transform:translate(-50%,-50%) rotate(7deg) rotateX(66deg)}
+.intro-particles{position:absolute;inset:0;z-index:4}
+.intro-particle{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#e7bf6b;box-shadow:0 0 11px 3px #dca53b80;opacity:0}
+.intro-particle:nth-child(4n){background:#5ad2c2;box-shadow:0 0 11px 3px #25c6b388}
+.intro-particle:nth-child(5n){width:3px;height:3px}
+.intro-particle:nth-child(1){--sx:-175px;--sy:-108px;--bx:-110px;--by:-80px}
+.intro-particle:nth-child(2){--sx:155px;--sy:-138px;--bx:125px;--by:-90px}
+.intro-particle:nth-child(3){--sx:-180px;--sy:30px;--bx:-140px;--by:25px}
+.intro-particle:nth-child(4){--sx:173px;--sy:55px;--bx:135px;--by:30px}
+.intro-particle:nth-child(5){--sx:-112px;--sy:155px;--bx:-85px;--by:125px}
+.intro-particle:nth-child(6){--sx:90px;--sy:-173px;--bx:75px;--by:-135px}
+.intro-particle:nth-child(7){--sx:133px;--sy:145px;--bx:105px;--by:115px}
+.intro-particle:nth-child(8){--sx:-66px;--sy:-174px;--bx:-52px;--by:-136px}
+.intro-particle:nth-child(9){--sx:-167px;--sy:-55px;--bx:-128px;--by:-42px}
+.intro-particle:nth-child(10){--sx:176px;--sy:-70px;--bx:138px;--by:-56px}
+.intro-particle:nth-child(11){--sx:-145px;--sy:105px;--bx:-110px;--by:80px}
+.intro-particle:nth-child(12){--sx:142px;--sy:110px;--bx:110px;--by:85px}
+.intro-particle:nth-child(13){--sx:-28px;--sy:180px;--bx:-20px;--by:138px}
+.intro-particle:nth-child(14){--sx:45px;--sy:-185px;--bx:36px;--by:-140px}
+.intro-particle:nth-child(15){--sx:-92px;--sy:-150px;--bx:-70px;--by:-115px}
+.intro-particle:nth-child(16){--sx:105px;--sy:160px;--bx:80px;--by:122px}
+.intro-loader-caption{position:absolute;top:calc(50% + 205px);left:50%;z-index:5;width:max-content;min-width:132px;margin:0;padding:9px 18px;transform:translateX(-50%);border:1px solid #d8bd7955;border-radius:2px;background:linear-gradient(110deg,#090e0fdd,#20221ddd,#090e0fdd);box-shadow:0 0 24px #dca53b20,inset 0 0 14px #f0d99c0c;color:#fff4d8;font:600 14px/1.4 Manrope,sans-serif;letter-spacing:5px;text-shadow:0 0 12px #fff0c8b8,0 1px 2px #000;animation:intro-caption-arrive .9s ease-out both}
+.intro-loader-caption::after{content:"";display:block;width:100%;height:1px;margin:7px auto 0;background:linear-gradient(90deg,transparent,#e0bd6d,#fff3ca,#22c8b3,#dca53b,transparent);box-shadow:0 0 10px #e6bd6870}
+html.intro-ready .intro-sphere{animation:core-sphere-form 4.6s cubic-bezier(.2,.72,.24,1) both}
+html.intro-ready .intro-sphere-logo{animation:intro-mark-shimmer 2.8s ease-in-out infinite}
+html.intro-ready .intro-particle{animation:core-particle-gather 5.05s cubic-bezier(.18,.72,.25,1) both}
+html.intro-ready .intro-particle:nth-child(3n){animation-delay:.1s}
+html.intro-ready .intro-particle:nth-child(4n){animation-delay:.2s}
+html.intro-ready .intro-particle:nth-child(5n){animation-delay:.3s}
+html.intro-ready .intro-metal-ring:nth-child(1){animation:intro-ring-orbit 7s linear infinite}
+html.intro-ready .intro-metal-ring:nth-child(2){animation:intro-ring-orbit-reverse 9s linear infinite}
+html.intro-ready .intro-metal-ring:nth-child(3){animation:intro-ring-orbit-third 11s linear infinite}
+html.intro-cracking .intro-cracks path{animation:intro-crack-draw .7s cubic-bezier(.2,.65,.3,1) forwards}
+html.intro-cracking .intro-cracks path:nth-child(2){animation-delay:.12s}
+html.intro-cracking .intro-cracks path:nth-child(3){animation-delay:.24s}
+html.intro-cracking .intro-cracks path:nth-child(4){animation-delay:.36s}
+html.intro-cracking .intro-cracks path:nth-child(5){animation-delay:.48s}
+html.intro-burst .intro-metal-ring{animation:intro-ring-burst .8s cubic-bezier(.15,.7,.2,1) both}
+html.intro-burst .intro-metal-ring:nth-child(2){animation-name:intro-ring-burst-reverse}
+html.intro-burst .intro-metal-ring:nth-child(3){animation-duration:.95s}
+html.intro-burst .intro-sphere{animation:intro-sphere-burst 1.05s cubic-bezier(.16,.76,.2,1) both}
+html.intro-burst .intro-cracks{animation:intro-crack-flash .5s ease-out both}
+html.intro-impact #model-loader{animation:intro-impact-shake .48s ease-out both}
+@keyframes core-sphere-form{0%{opacity:0;transform:scale(.06);filter:brightness(2)}12%{opacity:1;transform:scale(.82)}25%,82%{transform:scale(1)}88%{transform:scale(1.04);filter:brightness(1.4)}100%{transform:scale(1.05);opacity:1;filter:brightness(1.5)}}
+@keyframes core-particle-gather{0%,12%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.35)}18%{opacity:.9}53%{opacity:1;transform:translate(0,0) scale(1.1)}67%{opacity:.95;transform:translate(0,0) scale(1.3)}78%{opacity:1;transform:translate(var(--bx),var(--by)) scale(1.6)}100%{opacity:0;transform:translate(calc(var(--bx)*1.8),calc(var(--by)*1.8)) scale(.1)}}
+@keyframes intro-mark-shimmer{0%,100%{filter:drop-shadow(0 0 7px #fff5) brightness(.92)}50%{filter:drop-shadow(0 0 16px #fff9) brightness(1.18)}}
+@keyframes intro-ring-orbit{0%{transform:translate(-50%,-50%) rotate(-24deg) rotateX(68deg) rotateZ(0deg);filter:brightness(.7);opacity:.72}35%{filter:brightness(1.4);opacity:1}70%{filter:brightness(.9);opacity:.84}100%{transform:translate(-50%,-50%) rotate(-24deg) rotateX(68deg) rotateZ(360deg);filter:brightness(.7);opacity:.72}}
+@keyframes intro-ring-orbit-reverse{0%{transform:translate(-50%,-50%) rotate(31deg) rotateX(72deg) rotateZ(0deg);filter:brightness(1);opacity:.8}50%{filter:brightness(1.5);opacity:1}100%{transform:translate(-50%,-50%) rotate(31deg) rotateX(72deg) rotateZ(-360deg);filter:brightness(1);opacity:.8}}
+@keyframes intro-ring-orbit-third{0%{transform:translate(-50%,-50%) rotate(7deg) rotateX(66deg) rotateZ(0deg);filter:brightness(.8);opacity:.7}45%{filter:brightness(1.4);opacity:1}100%{transform:translate(-50%,-50%) rotate(7deg) rotateX(66deg) rotateZ(360deg);filter:brightness(.8);opacity:.7}}
+@keyframes intro-ring-burst{to{transform:translate(-50%,-50%) rotate(18deg) scale(1.9);opacity:0;filter:brightness(3)}}
+@keyframes intro-ring-burst-reverse{to{transform:translate(-50%,-50%) rotate(20deg) scale(1.8);opacity:0;filter:brightness(3)}}
+@keyframes intro-sphere-burst{0%{transform:scale(1);opacity:1;filter:brightness(1)}18%{transform:scale(1.06);filter:brightness(2.5)}100%{transform:scale(2.3);opacity:0;filter:brightness(4)}}
+@keyframes intro-crack-draw{0%{stroke-dashoffset:1;opacity:0}15%{opacity:.9}100%{stroke-dashoffset:0;opacity:.95}}
+@keyframes intro-crack-flash{0%{filter:brightness(1)}35%{filter:brightness(4)}100%{filter:brightness(1);opacity:0}}
+@keyframes intro-caption-arrive{0%{opacity:0;transform:translate(-50%,8px);letter-spacing:8px}100%{opacity:1;transform:translate(-50%,0);letter-spacing:5px}}
+@keyframes intro-impact-shake{0%,100%{translate:0 0}15%{translate:-7px 3px}30%{translate:6px -4px}45%{translate:-5px -2px}60%{translate:4px 3px}75%{translate:-2px 2px}90%{translate:1px -1px}}
+#loader-continue{margin-top:28px;padding:10px 15px;min-height:40px;border:1px solid #ffffff35;background:transparent;color:#d5d0bd;font:12px Manrope,sans-serif;cursor:pointer}#loader-continue[hidden]{display:none}#loader-continue:focus-visible{outline:2px solid #dca53b;outline-offset:4px}
+@media(max-width:480px){.intro-sequence{width:92vw;height:92vw}.intro-loader-caption{top:calc(50% + 165px)}.intro-particles{transform:scale(.72)}}
+@media(max-height:560px) and (min-width:481px){.intro-sequence{width:min(88vw,420px);height:min(80vh,420px)}.intro-sphere{width:clamp(150px,40vh,245px)}.intro-loader-caption{top:calc(50% + 102px)}}
+@media(prefers-reduced-motion:reduce){html.intro-ready .intro-sphere,html.intro-ready .intro-sphere-logo,html.intro-ready .intro-particle,html.intro-ready .intro-metal-ring,html.intro-cracking .intro-cracks path,html.intro-burst .intro-metal-ring,html.intro-burst .intro-sphere,html.intro-burst .intro-cracks,html.intro-impact #model-loader,.intro-loader-caption{animation:none!important}.intro-sphere{opacity:1;transform:none}.intro-metal-ring{animation:none!important;opacity:.85}.intro-particle{display:none}#model-loader{transition:none}html.intro-release #model-loader{opacity:0;visibility:hidden}}
+</style>
+<script>
+(function(){
+  var root=document.documentElement,finished=false,waitTimer,finishTimer,releaseTimer,crackTimer,impactTimer,burstTimer,startTime=performance.now(),introStarted=false,experienceStarted=false,reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.classList.add('boot-loading');root.dataset.bootState='loading';
+  function beginExperience(){if(experienceStarted)return;experienceStarted=true;root.classList.add('intro-release','boot-complete');root.classList.remove('boot-loading');document.dispatchEvent(new Event('graffiti:experience-start'));}
+  function finish(reason){if(finished)return;if(reason==='ready'&&!introStarted){introStarted=true;startTime=performance.now();root.classList.add('intro-ready');if(reduced.matches){releaseTimer=setTimeout(beginExperience,180);}else{crackTimer=setTimeout(function(){root.classList.add('intro-cracking');},2700);impactTimer=setTimeout(function(){root.classList.add('intro-impact');},3900);burstTimer=setTimeout(function(){root.classList.add('intro-burst');root.classList.remove('intro-impact');},4200);releaseTimer=setTimeout(beginExperience,4550);}}var minimum=reason==='ready'?(reduced.matches?900:6200):0;var remaining=minimum-(performance.now()-startTime);if(remaining>0){if(!finishTimer)finishTimer=setTimeout(function(){finishTimer=null;finish(reason);},remaining);return;}if(finishTimer){clearTimeout(finishTimer);finishTimer=null;}finished=true;clearTimeout(waitTimer);if(reason!=='ready'&&document.body){document.body.classList.add('webgl-unavailable');var trigger=document.getElementById('core-trigger');if(trigger&&reason!=='fallback')trigger.disabled=true;}if(reason!=='ready')beginExperience();root.classList.remove('boot-loading','intro-impact');root.classList.add('boot-complete');root.dataset.bootState=reason;if(document.body)document.body.setAttribute('aria-busy','false');var loader=document.getElementById('model-loader');if(loader){loader.setAttribute('aria-hidden','true');loader.inert=true;}}
+  window.addEventListener('graffiti:model-ready',function(){finish('ready');});
+  window.addEventListener('graffiti:model-fallback',function(){finish('fallback');});
+  window.addEventListener('error',function(event){var target=event.target;if(target&&target.tagName==='SCRIPT')finish('error');else if(event.filename&&/(?:world|three)[^/]*\.js(?:[?#]|$)/.test(event.filename))finish('error');},true);
+  document.addEventListener('click',function(event){if(event.target&&event.target.id==='loader-continue')finish('skipped');});
+  waitTimer=setTimeout(function(){var button=document.getElementById('loader-continue');if(button&&!finished)button.hidden=false;},10000);
+  document.addEventListener('DOMContentLoaded',function(){if(document.body)document.body.setAttribute('aria-busy',String(!finished));if(window.__graffitiModelReady)finish('ready');else if(window.__graffitiModelFallback)finish('fallback');});
+  window.addEventListener('pageshow',function(){if(window.__graffitiModelReady)finish('ready');else if(window.__graffitiModelFallback)finish('fallback');});
+})();
+</script>
+<link rel="preload" as="image" href="./images/favicon.png">
+<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.cc99b1e405.css"><script defer src="./vendor/three.6653efb67d.js"></script><script defer src="./main.0b6a32ffe6.js"></script><script defer src="./world.ebaa9372d6.js"></script>
+<link rel="canonical" href="https://graffiti.scit.edu/">
+</head><body class="homepage-theme">
+<div id="model-loader" role="status" aria-live="polite" aria-label="Graffiti presents Tessera"><div class="intro-sequence" aria-hidden="true"><div class="intro-sphere"><img class="intro-sphere-logo" src="./images/favicon.png" width="800" height="800" alt=""><svg class="intro-cracks" viewBox="0 0 800 800" aria-hidden="true"><path pathLength="1" d="M398 404 355 365 365 324 326 296 340 251 306 221 321 177"></path><path pathLength="1" d="M402 396 445 355 432 317 472 282 455 241 493 207 483 165"></path><path pathLength="1" d="M397 405 366 450 381 486 345 519 363 559 336 590 348 635"></path><path pathLength="1" d="M404 402 447 438 438 479 476 505 466 546 501 574 493 625"></path><path pathLength="1" d="M397 398 359 390 330 409 296 391 267 414 235 400"></path></svg></div><div class="intro-metal-rings"><span class="intro-metal-ring"></span><span class="intro-metal-ring"></span><span class="intro-metal-ring"></span></div><div class="intro-particles"><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span><span class="intro-particle"></span></div><p class="intro-loader-caption">PRESENTS</p></div><button id="loader-continue" type="button" hidden>Continue to site</button></div>
+<div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<header>
+  <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home"><img src="./images/favicon.png" width="190" height="190" alt="Graffiti"></a>
+  <nav class="site-nav" id="site-navigation" aria-label="Main navigation"><ul class="site-nav-list"><li><a href="./home.html" data-target="_self">Home</a></li><li><a href="about.html" data-target="_self">About</a></li><li><a href="events.html" data-target="_self">Events</a></li><li><a href="gallery.html" data-target="_self">Gallery</a></li><li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li></ul></nav>
+  <a class="institution logo-frame" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer" aria-label="Visit SCIT"><img src="./images/scit.png" width="168" height="40" alt="Symbiosis Centre for Information Technology"></a>
+  <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+</header>
+<div id="nav-loader" class="nav-loader" role="status" aria-live="polite" aria-hidden="true">
+  <div class="nav-loader-inner">
+    <img class="nav-loader-logo" src="./images/favicon.png" width="260" height="260" alt="Graffiti">
+    <p class="nav-loader-label">LOADING <span id="nav-loader-target"></span></p>
+    <div class="nav-loader-track" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+<main class="tessera-stage">
+  <section id="sculpture" class="art-panel" aria-label="Animated Tessera mosaic sculpture">
+    <div class="art-viewport">
+      <img class="tessera-centerpiece" src="./images/tessera.png" alt="Tessera">
+      <div id="world" role="img" aria-label="A floating three-dimensional mosaic of jewel-toned Tessera glass and gold facets"></div>
+      <div class="theme-memory-veil" aria-hidden="true"></div>
+      <div class="scene-details">
+        <div class="scene-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="scene-label scene-label--top" aria-hidden="true">
+          <span class="scene-kicker"><b></b> GRAFFITI 2027 <i> / </i> SCIT</span>
+          <span class="scene-name">THE TESSERA STUDY <small>NO. 01</small></span>
+        </div>
+        <svg class="scene-facets scene-facets--left" viewBox="0 0 170 150">
+          <path d="M18 37 45 12 70 27 61 57 33 67Z" class="facet facet--teal" data-theme-key="theme-03" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m70 27 30-13 22 22-17 28-44-7Z" class="facet facet--gold" data-theme-key="theme-04" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m33 67 28-10 19 29-20 27-32-14Z" class="facet facet--red" data-theme-key="theme-05" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m83 86 22-22 26 15-5 34-36 9Z" class="facet facet--teal" data-theme-key="theme-01" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m100 14 29-7 19 24-26 5Z" class="facet facet--cream" data-theme-key="theme-02" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m61 113 20-27 9 36-25 16-24-9Z" class="facet facet--gold" data-theme-key="theme-03" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m131 79 21-7 8 26-22 15Z" class="facet facet--red" data-theme-key="theme-04" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+        </svg>
+        <svg class="scene-facets scene-facets--right" viewBox="0 0 170 150">
+          <path d="m18 37 27-25 25 15-9 30-28 10Z" class="facet facet--teal" data-theme-key="theme-03" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m70 27 30-13 22 22-17 28-44-7Z" class="facet facet--gold" data-theme-key="theme-04" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m33 67 28-10 19 29-20 27-32-14Z" class="facet facet--red" data-theme-key="theme-05" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m83 86 22-22 26 15-5 34-36 9Z" class="facet facet--teal" data-theme-key="theme-01" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m100 14 29-7 19 24-26 5Z" class="facet facet--cream" data-theme-key="theme-02" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m61 113 20-27 9 36-25 16-24-9Z" class="facet facet--gold" data-theme-key="theme-03" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+          <path d="m131 79 21-7 8 26-22 15Z" class="facet facet--red" data-theme-key="theme-04" role="button" tabindex="0" aria-label="Explore a past Graffiti theme"></path>
+        </svg>
+        <div class="scene-side-note scene-side-note--left" aria-hidden="true">COLOR <b>·</b> CRAFT <b>·</b> MOTION</div>
+        <div class="scene-side-note scene-side-note--right" aria-hidden="true">MANY PIECES <b>↗</b> ONE FORM</div>
+        <div class="scene-caption" aria-hidden="true">
+          <span class="scene-caption-index">01 <i>/</i> 03</span>
+          <strong>Every picture<br><em>creates a bigger picture.</em></strong>
+          <span class="scene-caption-rule"></span>
+          <span class="scene-caption-foot">A STUDY IN TESSELLATION</span>
+        </div>
+        <div class="scene-palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>THE PALETTE</span></div>
+        <section class="theme-memory-card" aria-live="polite" aria-atomic="true" hidden>
+          <button class="theme-memory-close" type="button" aria-label="Close Graffiti archive">×</button>
+          <span class="theme-memory-kicker"><i></i> FROM THE ARCHIVE <b>GRAFFITI / <span></span></b></span>
+          <span class="theme-memory-chapter"></span>
+          <h2></h2>
+          <p></p>
+          <a class="theme-memory-archive" target="_blank" rel="noopener noreferrer" hidden>VIEW WEB ARCHIVE <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+      <img class="tessera-archive-mark" src="./images/tessera.png" alt="" aria-hidden="true">
+    </div>
+  </section>
+</main>
+<a class="home-explore-events" href="./events.html">EXPLORE EVENTS <span aria-hidden="true">↗</span></a>
+<footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a></nav></footer>
+<dialog id="secret-dialog" aria-labelledby="secret-title" aria-describedby="secret-copy"><button class="dialog-close" aria-label="Close reveal message">×</button><span class="dialog-kicker">GRAFFITI 2027 · UNDER WRAPS</span><span class="dialog-symbol" aria-hidden="true">?</span><h2 id="secret-title">The secret stays<br>a little longer.</h2><p id="secret-copy"></p><button class="dialog-done">I'LL BE HERE ↗</button></dialog>
+</body></html>

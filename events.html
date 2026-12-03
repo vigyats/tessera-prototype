@@ -3,21 +3,112 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0d11">
 <meta name="description" content="Events at Graffiti 2027 — SCIT's techno-management fest.">
 <title>Events · Graffiti 2027</title>
-<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=mobile-nav-3"><script defer src="./main.js?v=mobile-nav-1"></script>
-</head><body>
+<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=events-console-12"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./events-games.js?v=events-console-7"></script>
+</head><body class="events-page">
 <header>
   <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home"><img src="./images/favicon.png" width="190" height="190" alt="Graffiti"></a>
   <nav class="site-nav" id="site-navigation" aria-label="Main navigation"><ul class="site-nav-list"><li><a href="./home.html" data-target="_self">Home</a></li><li><a href="about.html" data-target="_self">About</a></li><li><a href="events.html" data-target="_self">Events</a></li><li><a href="gallery.html" data-target="_self">Gallery</a></li><li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li></ul></nav>
   <a class="institution logo-frame" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer" aria-label="Visit SCIT"><img src="./images/scit.png" width="168" height="40" alt="Symbiosis Centre for Information Technology"></a>
   <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </header>
-<main>
-  <div class="introduction" style="max-width:720px;margin:0 auto;padding:40px 6%;text-align:center">
-    <div class="eyebrow"><span class="small-cross">+</span> GRAFFITI / EVENTS</div>
-    <h1>Events</h1>
-    <p class="intro-copy">A new theme. A new team. The event lineup is still under wraps.</p>
-    <p class="intro-copy">Event details are reveal coming soon. Stay close — the next expression is taking shape.</p>
-  </div>
+<main class="events-main">
+  <section class="events-hero" aria-labelledby="events-title">
+    <div class="events-hero-copy">
+        <div class="eyebrow"><span class="small-cross">+</span> GRAFFITI 2027 / SCIT</div>
+        <h1 id="events-title">Find your next <span class="events-handwritten">big moment.</span></h1>
+        <p class="intro-copy">Two days. A thousand ideas. Browse the lineup, pick your moment, and play a little Tessera while you’re here.</p>
+        <a class="events-hero-button" href="#tessera-arcade">PLAY TESSERA MATCH <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="events-hero-art" aria-hidden="true">
+        <img src="./images/tessera.png" alt="">
+        <span>ONE FORM · MANY FACETS</span>
+    </div>
+  </section>
+
+  <section class="event-browser" aria-labelledby="event-browser-title">
+    <div class="browse-heading">
+        <div>
+          <div class="arcade-kicker">THE FESTIVAL LINEUP</div>
+          <h2 id="event-browser-title">Choose your <em>day.</em></h2>
+      </div>
+        <div class="event-day-tabs" role="tablist" aria-label="Browse event days">
+          <button id="day-one-tab" class="event-day-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="day-one-shelf" data-day-tab="day-one" tabindex="0">DAY 01</button>
+          <button id="day-two-tab" class="event-day-tab" type="button" role="tab" aria-selected="false" aria-controls="day-two-shelf" data-day-tab="day-two" tabindex="-1">DAY 02</button>
+        </div>
+    </div>
+    <section class="event-shelf" id="day-one-shelf" role="tabpanel" aria-labelledby="day-one-tab">
+        <div class="shelf-heading">
+          <div><span>01</span><h3>Day One</h3><small>12 EVENTS · PR BROCHURE</small></div>
+        </div>
+        <div class="event-grid" id="day-one-grid" aria-label="Day One event cards">
+          <article class="event-card event-card--teal"><div class="event-card-topline"><span>DAY 01 · 01</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">✦</b></span></div><span class="event-card-category">PERFORMING ARTS</span><h4>Battle of Bands</h4><p>Where passion finds its voice. Watch talented bands battle it out through electrifying performances, powerful beats, and unforgettable melodies.</p></article>
+          <article class="event-card event-card--gold"><div class="event-card-topline"><span>DAY 01 · 02</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">◈</b></span></div><span class="event-card-category">PERFORMING ARTS</span><h4>Nritya Dhara</h4><p>A celebration of dance and expression, bringing together talented performers to showcase diverse styles, creativity, and rhythm on one stage.</p></article>
+          <article class="event-card event-card--coral"><div class="event-card-topline"><span>DAY 01 · 03</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">⬟</b></span></div><span class="event-card-category">CREATIVE ARTS</span><h4>Qala Darpan</h4><p>A platform to break the spotlight barrier, showcase hidden talents, and celebrate the creativity and individuality of every performer.</p></article>
+          <article class="event-card event-card--blue"><div class="event-card-topline"><span>DAY 01 · 04</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">✧</b></span></div><span class="event-card-category">PERFORMING ARTS</span><h4>Awaaz-E-Nukkad</h4><p>A platform for powerful street plays that bring social issues to life through compelling performances, impactful storytelling, and thought-provoking messages.</p></article>
+          <article class="event-card event-card--violet"><div class="event-card-topline"><span>DAY 01 · 05</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">❖</b></span></div><span class="event-card-category">ESPORTS</span><h4>Glitch Mob</h4><p>Gear up for an ultimate e-sports showdown featuring BGMI, Free Fire, and Valorant, where strategy, teamwork, and gaming skills decide the champions.</p></article>
+          <article class="event-card event-card--teal"><div class="event-card-topline"><span>DAY 01 · 06</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">⌘</b></span></div><span class="event-card-category">CYBERSECURITY</span><h4>CTF</h4><p>Think like a hacker, solve digital puzzles, uncover hidden flags, and prove your skills in an exciting battle of cybersecurity.</p></article>
+          <article class="event-card event-card--gold"><div class="event-card-topline"><span>DAY 01 · 07</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">◎</b></span></div><span class="event-card-category">DIPLOMACY</span><h4>MUN</h4><p>Step into the shoes of world leaders, debate global issues, negotiate solutions, and shape perspectives through diplomacy and discussion.</p></article>
+          <article class="event-card event-card--coral"><div class="event-card-topline"><span>DAY 01 · 08</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">✹</b></span></div><span class="event-card-category">STRATEGY</span><h4>Powerplay</h4><p>Build your dream cricket team, bid for star players, manage your budget, and compete in an exciting battle of strategy and smart decisions.</p></article>
+          <article class="event-card event-card--blue"><div class="event-card-topline"><span>DAY 01 · 09</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">⚽</b></span></div><span class="event-card-category">TEAM CHALLENGE</span><h4>Foosball</h4><p>Get ready for a hilarious football challenge where players compete with their hands tied, testing coordination, teamwork, and quick thinking to score goals.</p></article>
+          <article class="event-card event-card--violet"><div class="event-card-topline"><span>DAY 01 · 10</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">◉</b></span></div><span class="event-card-category">DEDUCTION</span><h4>Murder Mystery</h4><p>Unravel hidden clues, question suspects, connect the dots, and put your detective instincts to the test to uncover the truth behind a mysterious crime.</p></article>
+          <article class="event-card event-card--teal"><div class="event-card-topline"><span>DAY 01 · 11</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">↗</b></span></div><span class="event-card-category">ADVENTURE</span><h4>Uncharted</h4><p>Step into the unknown, solve intriguing challenges, uncover hidden clues, and navigate unexpected twists in an adventure full of excitement.</p></article>
+          <article class="event-card event-card--gold"><div class="event-card-topline"><span>DAY 01 · 12</span><span class="event-logo-slot" aria-label="Event logo placeholder"><b aria-hidden="true">◇</b></span></div><span class="event-card-category">BUSINESS CASE</span><h4>Missing Piece</h4><p>Turn challenges into opportunities by analysing business cases, making informed decisions, and presenting creative solutions to real-world problems.</p></article>
+        </div>
+    </section>
+    <section class="event-shelf" id="day-two-shelf" role="tabpanel" aria-labelledby="day-two-tab" hidden>
+        <div class="shelf-heading">
+          <div><span>02</span><h3>Day Two</h3><small>EVENT DAY TO BE CONFIRMED</small></div>
+        </div>
+        <div class="day-empty-state"><span aria-hidden="true">✧</span><div><h4>Day Two is waiting for its pieces.</h4><p>The event list will move here once the day split is confirmed.</p></div></div>
+    </section>
+  </section>
+
+  <section class="arcade" id="tessera-arcade" aria-labelledby="arcade-title">
+    <div class="arcade-heading">
+        <div>
+          <div class="arcade-kicker">TAKE A PLAY BREAK</div>
+          <h2 id="arcade-title">Build the <em>mosaic.</em></h2>
+          <p>Flip the facets. Find all eight pairs before the clock runs out.</p>
+        </div>
+        <label class="player-name-field" for="arcade-player">
+          <span>PLAYER TAG</span>
+          <input id="arcade-player" name="player" type="text" maxlength="16" autocomplete="nickname" placeholder="Your name" aria-describedby="arcade-storage-status">
+        </label>
+    </div>
+    <p class="arcade-storage-status" id="arcade-storage-status" role="status">Local leaderboard · Top 5 on this browser</p>
+
+    <div class="arcade-console">
+        <article class="arcade-game" aria-labelledby="match-title">
+          <div class="game-topline"><span>DAY 01 · MEMORY CHALLENGE</span><span class="game-mark" aria-hidden="true">01</span></div>
+          <div class="game-play-grid">
+            <div class="game-info">
+              <h3 id="match-title">Tessera <em>Match</em></h3>
+              <p class="game-description">Flip the facets. Find all eight pairs and create one complete mosaic.</p>
+              <div class="game-stats" aria-label="Game status">
+                <span><b id="match-time">60</b><small>SECONDS</small></span>
+                <span><b id="match-moves">0</b><small>MOVES</small></span>
+                <span><b id="match-pairs">0/8</b><small>PAIRS</small></span>
+              </div>
+              <button class="arcade-button" id="match-start" type="button">Start the mosaic</button>
+              <p class="game-feedback" id="match-feedback" role="status" aria-live="polite">Ready when you are.</p>
+            </div>
+            <div class="match-board" id="match-board" role="group" aria-label="Tessera Match tiles"></div>
+        </div>
+      </article>
+
+        <aside class="arcade-leaderboard" aria-labelledby="leaderboard-title">
+          <div class="leaderboard-heading">
+            <div>
+              <div class="arcade-kicker">LOCAL LEGENDS</div>
+              <h3 id="leaderboard-title">Top <em>5</em></h3>
+            </div>
+            <p>Best Tessera Match scores on this browser.</p>
+        </div>
+          <p class="leaderboard-empty" id="leaderboard-empty">No scores yet. Play a round and claim the first facet.</p>
+          <ol class="leaderboard-list" id="leaderboard-list" aria-label="Top five local scores"></ol>
+        </aside>
+    </div>
+  </section>
 </main>
 <footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a></nav></footer>
 <div id="nav-loader" class="nav-loader" role="status" aria-live="polite" aria-hidden="true">

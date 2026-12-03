@@ -14,11 +14,14 @@
   var hint=document.getElementById('printer-hint');
   var downloadButton=document.getElementById('download-strip');
   var startOverButton=document.getElementById('start-over');
+  var printerSlot=document.querySelector('.printer-slot');
   var frameElements=Array.from(document.querySelectorAll('.print-frame'));
   var retakeButtons=Array.from(document.querySelectorAll('[data-retake]'));
+  var printAnimationTimers=[null,null,null];
   var frames=[null,null,null];
   var stream=null;
   var downloadUrl=null;
+  var printerAnimationTimer=null;
   var cameraReady=false;
   var retakeIndex=null;
 
@@ -146,10 +149,22 @@
     frames[index]=preview;
     retakeIndex=null;
     setError('');
+    if(printAnimationTimers[index]!==null)window.clearTimeout(printAnimationTimers[index]);
     frameElements[index].classList.remove('just-printed');
     void frameElements[index].offsetWidth;
     frameElements[index].classList.add('just-printed');
-    window.setTimeout(function(){frameElements[index].classList.remove('just-printed');},700);
+    printAnimationTimers[index]=window.setTimeout(function(){
+      frameElements[index].classList.remove('just-printed');
+      printAnimationTimers[index]=null;
+    },900);
+    if(printerAnimationTimer!==null)window.clearTimeout(printerAnimationTimer);
+    printerSlot.classList.remove('is-printing');
+    void printerSlot.offsetWidth;
+    printerSlot.classList.add('is-printing');
+    printerAnimationTimer=window.setTimeout(function(){
+      printerSlot.classList.remove('is-printing');
+      printerAnimationTimer=null;
+    },900);
     update();
   }
   function drawCover(context,image,x,y,width,height){
@@ -164,6 +179,33 @@
     var drawWidth=image.naturalWidth*scale;
     var drawHeight=image.naturalHeight*scale;
     context.drawImage(image,x+(width-drawWidth)/2,y+(height-drawHeight)/2,drawWidth,drawHeight);
+  }
+  function drawFacetStone(context,x,y,size,base,highlight){
+    var center=x+size/2;
+    context.save();
+    context.beginPath();
+    context.moveTo(center,y);
+    context.lineTo(x+size,y+size*.35);
+    context.lineTo(x+size*.75,y+size);
+    context.lineTo(x+size*.25,y+size);
+    context.lineTo(x,y+size*.35);
+    context.closePath();
+    var gradient=context.createLinearGradient(x,y,x+size,y+size);
+    gradient.addColorStop(0,highlight);
+    gradient.addColorStop(.55,base);
+    gradient.addColorStop(1,'#596454');
+    context.fillStyle=gradient;
+    context.fill();
+    context.strokeStyle='rgba(230,213,170,.55)';
+    context.lineWidth=.8;
+    context.stroke();
+    context.beginPath();
+    context.moveTo(center,y+size*.12);
+    context.lineTo(center,y+size*.88);
+    context.strokeStyle='rgba(255,255,255,.32)';
+    context.lineWidth=.7;
+    context.stroke();
+    context.restore();
   }
   function loadImage(source){
     return new Promise(function(resolve,reject){
@@ -221,161 +263,68 @@
       var results=await Promise.all([
         Promise.all(frames.map(loadImage)),
         loadExportLogo('.strip-brand img'),
-        loadExportLogo('.strip-footer-graffiti'),
-        loadExportLogo('.institution img')
+        loadExportLogo('.strip-footer-graffiti')
       ]);
       var photoImages=results[0];
       var tesseraLogo=results[1];
       var graffitiLogo=results[2];
-      var scitLogo=results[3];
       var canvas=document.getElementById('strip-renderer');
       canvas.width=840;
-      canvas.height=2220;
+      canvas.height=2520;
       var context=canvas.getContext('2d');
       if(!context)throw new Error('Photo-strip rendering is unavailable in this browser.');
 
-      var background=context.createLinearGradient(0,0,840,2220);
-      background.addColorStop(0,'#171a17');
-      background.addColorStop(.52,'#20231e');
-      background.addColorStop(1,'#171a17');
-      context.fillStyle=background;
-      context.fillRect(0,0,840,2220);
-      context.strokeStyle='#ad8b46';
+      context.fillStyle='#050505';
+      context.fillRect(0,0,840,2520);
+      context.strokeStyle='#252525';
       context.lineWidth=2;
-      roundRect(context,22,22,796,2176,12);
-      context.stroke();
-      context.strokeStyle='rgba(173,139,70,.36)';
-      context.lineWidth=1;
-      roundRect(context,34,34,772,2152,8);
-      context.stroke();
+      context.strokeRect(2,2,836,2516);
 
-      for(var perforationY=28;perforationY<2200;perforationY+=30){
-        context.beginPath();
-        context.ellipse(13,perforationY,3,4,0,0,Math.PI*2);
-        context.ellipse(827,perforationY,3,4,0,0,Math.PI*2);
-        context.fillStyle='#ddc994';
+      for(var perforationY=24;perforationY<2500;perforationY+=30){
+        context.fillStyle='#f1eee7';
+        roundRect(context,20,perforationY-9,18,18,6);
+        context.fill();
+        roundRect(context,802,perforationY-9,18,18,6);
         context.fill();
       }
 
-      var header=context.createLinearGradient(48,42,792,246);
-      header.addColorStop(0,'#193a34');
-      header.addColorStop(.62,'#102a27');
-      header.addColorStop(1,'#23392f');
-      context.fillStyle=header;
-      roundRect(context,48,42,744,204,10);
-      context.fill();
-      context.strokeStyle='rgba(196,168,100,.55)';
-      context.lineWidth=1;
-      roundRect(context,56,50,728,188,6);
-      context.stroke();
-      context.save();
-      context.rotate(-.018);
-      drawContain(context,tesseraLogo,120,58,600,174);
-      context.restore();
-      if(!tesseraLogo){
-        context.textAlign='center';
-        context.fillStyle='#d2bb7d';
-        context.font='700 54px "Space Mono", monospace';
-        context.fillText('TESSERA',420,155);
-      }
-      context.fillStyle='#d1af61';
-      context.beginPath();
-      context.moveTo(82,78);
-      context.lineTo(102,78);
-      context.lineTo(92,88);
-      context.closePath();
-      context.fill();
-      context.beginPath();
-      context.moveTo(738,206);
-      context.lineTo(758,206);
-      context.lineTo(748,196);
-      context.closePath();
-      context.fill();
-      context.strokeStyle='#9b793d';
-      context.beginPath();
-      context.moveTo(115,252);
-      context.lineTo(725,252);
-      context.stroke();
-
       photoImages.forEach(function(image,index){
-        var x=76,y=278+index*570,width=688,height=516;
-        context.save();
-        context.shadowColor='rgba(0,0,0,.4)';
-        context.shadowBlur=10;
-        context.shadowOffsetY=3;
-        context.fillStyle='#111713';
+        var x=110,y=40+index*792,width=620,height=620;
+        context.fillStyle='#f3f0e9';
         context.fillRect(x,y,width,height);
-        context.restore();
-        context.fillStyle='#c99b42';
-        context.strokeStyle='#dfbf72';
-        context.lineWidth=1;
-        [x+4,x+width-4].forEach(function(markX){
-          context.beginPath();
-          context.arc(markX,y+height/2,4,0,Math.PI*2);
-          context.fill();
-          context.stroke();
-        });
-        context.save();
-        context.beginPath();
-        context.rect(x+10,y+10,width-20,height-54);
-        context.clip();
-        drawCover(context,image,x+10,y+10,width-20,height-54);
-        context.restore();
-        context.strokeStyle='#af8d4a';
-        context.lineWidth=1.5;
-        context.strokeRect(x,y,width,height);
-        context.strokeStyle='rgba(199,162,83,.2)';
+        drawCover(context,image,x,y,width,height);
+        context.strokeStyle='#d8d4cb';
         context.lineWidth=2;
-        context.strokeRect(x+4,y+4,width-8,height-8);
-
-        context.textAlign='left';
-        context.fillStyle='#d2bb7d';
-        context.font='600 11px "Space Mono", monospace';
-        context.fillText('0'+(index+1)+'  /  TESSERA',x+15,y+493);
-        context.textAlign='right';
-        context.fillStyle='#9e987c';
-        context.font='500 9px "Space Mono", monospace';
-        context.fillText('GRAFFITI 2027',x+width-15,y+493);
-        context.strokeStyle='#9b793d';
-        context.lineWidth=1;
-        context.beginPath();
-        context.moveTo(x+15,y+501);
-        context.lineTo(x+width-15,y+501);
-        context.stroke();
+        context.strokeRect(x,y,width,height);
+        if(index<photoImages.length-1){
+          var dividerY=y+height;
+          context.fillStyle='#050505';
+          context.fillRect(0,dividerY,840,172);
+          drawFacetStone(context,179,dividerY+74,24,'#b99a61','#e6d5aa');
+          drawFacetStone(context,237,dividerY+70,31,'#73988a','#c9ddd1');
+          drawFacetStone(context,572,dividerY+70,31,'#73988a','#c9ddd1');
+          drawFacetStone(context,637,dividerY+74,24,'#b99a61','#e6d5aa');
+          if(tesseraLogo)drawContain(context,tesseraLogo,255,dividerY-37,343,246);
+          else{
+            context.textAlign='center';
+            context.fillStyle='#f1eee7';
+            context.font='700 22px "Space Mono", monospace';
+            context.fillText('TESSERA',420,dividerY+99);
+          }
+        }
       });
 
-      var footerY=2015;
-      context.strokeStyle='#9b793d';
-      context.beginPath();
-      context.moveTo(115,footerY);
-      context.lineTo(725,footerY);
-      context.stroke();
       context.save();
-      context.translate(420,2118);
-      context.rotate(.035);
-      drawContain(context,graffitiLogo,-150,-90,300,180);
-      context.restore();
-      context.textAlign='left';
-      context.fillStyle='#c0a96f';
-      context.font='700 18px "Space Mono", monospace';
-      context.fillText('GRAFFITI',92,2075);
-      context.font='500 10px "Space Mono", monospace';
-      context.fillStyle='#8f947f';
-      context.fillText('MEMORIES  /  2027',92,2102);
-      context.textAlign='right';
-      context.fillStyle='#c0a96f';
-      context.font='700 18px "Space Mono", monospace';
-      context.fillText('TESSERA',748,2075);
-      context.font='500 10px "Space Mono", monospace';
-      context.fillStyle='#8f947f';
-      context.fillText('FRAME 01—03',748,2102);
-      if(scitLogo)drawContain(context,scitLogo,92,2148,190,48);
+      context.translate(420,2284);
+      context.rotate(-.07);
+      if(graffitiLogo)drawCover(context,graffitiLogo,-271,-139,542,278);
       else{
-        context.textAlign='left';
-        context.fillStyle='#c0a96f';
-        context.font='700 17px "Space Mono", monospace';
-        context.fillText('SCIT',92,2182);
+        context.textAlign='center';
+        context.fillStyle='#f1eee7';
+        context.font='700 22px "Space Mono", monospace';
+        context.fillText('GRAFFITI',0,8);
       }
+      context.restore();
 
       var dataUrl;
       try{
@@ -410,7 +359,18 @@
   function startOver(){
     frames=[null,null,null];
     retakeIndex=null;
-    frameElements.forEach(function(element){element.classList.remove('just-printed');});
+    frameElements.forEach(function(element,index){
+      element.classList.remove('just-printed');
+      if(printAnimationTimers[index]!==null){
+        window.clearTimeout(printAnimationTimers[index]);
+        printAnimationTimers[index]=null;
+      }
+    });
+    printerSlot.classList.remove('is-printing');
+    if(printerAnimationTimer!==null){
+      window.clearTimeout(printerAnimationTimer);
+      printerAnimationTimer=null;
+    }
     clearDownloadFallback();
     setError('');
     update();

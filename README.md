@@ -17,6 +17,8 @@ You can upload to the domain root or a subfolder, for example `/graffiti/`. All 
 index.html       Page content, logos and dialogs
 style.css        Styling and locally bundled font declarations
 main.js          Page interactions and reduced-motion preferences
+events.html      PR brochure lineup, event cards, and Tessera Arcade
+events-games.js  Tessera Match game and browser-local top-five leaderboard
 world.js         3D sculpture, motion and question-mark reveal
 vendor/three.js  Locally bundled Three.js r170 runtime
 images/          Original Graffiti and SCIT logos and favicon

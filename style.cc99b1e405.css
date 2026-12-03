@@ -107,7 +107,7 @@ body.homepage-theme .ambient::after{width:100vw;height:100vh;right:-20%;top:0;ba
 @media(max-width:760px){
   body.homepage-theme header{height:76px;min-height:76px}
   body.homepage-theme .tessera-stage{height:calc(100svh - 76px)}
-  body.homepage-theme .tessera-centerpiece{width:min(78vw,420px);max-height:66%}
+  body.homepage-theme .tessera-centerpiece{width:min(68vw,300px);max-height:66%}
 }
 .art-viewport{min-height:710px}@media(max-width:760px){.art-panel{width:calc(100% + 36px);margin-left:-18px}.art-viewport{min-height:540px}}@media(max-width:360px){.art-viewport{min-height:475px}}
 /* Tighter header and hero spacing. */
@@ -300,15 +300,17 @@ h1{font-size:clamp(56px,5.6vw,86px)}.title-line{display:block}.scroll-cue{displa
 @media(max-width:760px){.site-nav-list a{padding:9px 16px;font-size:10px}}
 
 /* ===== Navigation loading overlay ===== */
-.nav-loader{display:none;position:fixed;inset:0;z-index:60;box-sizing:border-box;background:#0c0d11;color:#f1f0ec;align-items:center;justify-content:center;flex-direction:column;padding:28px;text-align:center;transition:opacity .4s ease,visibility .4s ease}
-.nav-loader.visible{display:flex;opacity:1;visibility:visible}
+.nav-loader{display:flex;position:fixed;inset:0;z-index:60;box-sizing:border-box;background:#0c0d11;color:#f1f0ec;align-items:center;justify-content:center;flex-direction:column;padding:28px;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+.nav-loader.visible{opacity:1;visibility:visible;pointer-events:auto}
+.nav-loader-inner{transform:translateY(8px);transition:transform .22s ease}
+.nav-loader.visible .nav-loader-inner{transform:translateY(0)}
 .nav-loader-logo{width:min(70vw,300px);height:auto;display:block;clip-path:polygon(0 0,100% 0,100% 65%,77% 65%,77% 100%,0 100%);animation:logo-breathe 2.5s ease-in-out infinite}
 .nav-loader-label{font:500 11px/1.6 Arial,sans-serif;letter-spacing:2px;color:#d5d8e1;margin:10px 0 20px}
 .nav-loader-track{height:2px;width:145px;background:#ffffff14;overflow:hidden;margin:0 auto}
 .nav-loader-track span{height:100%;width:45%;display:block;background:linear-gradient(90deg,transparent,#f65335,#ffa18a);animation:loader-sweep 1.5s ease-in-out infinite}
 @keyframes logo-breathe{0%,100%{opacity:.8;transform:scale(.99)}50%{opacity:1;transform:scale(1)}}
 @keyframes loader-sweep{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
-@media(prefers-reduced-motion:reduce){.nav-loader-logo,.nav-loader-track span{animation:none}.nav-loader{transition:none}}
+@media(prefers-reduced-motion:reduce){.nav-loader-logo,.nav-loader-track span{animation:none}.nav-loader,.nav-loader-inner{transition:none}}
 
 /* Cinematic handoff from the Graffiti loader into the Tessera sculpture. */
 html.boot-complete body.homepage-theme .tessera-stage::before,
@@ -371,14 +373,14 @@ body.homepage-theme .art-viewport{isolation:isolate}
 .scene-kicker i,.scene-caption-index i{color:#dca53b;font-style:normal}
 .scene-name{color:#f3e8cc;font-size:10px;font-weight:600;letter-spacing:2.2px}
 .scene-name small{margin-left:7px;color:#c5ac70;font-size:8px;font-weight:400;letter-spacing:1.4px}
-.scene-facets{position:absolute;width:clamp(110px,14vw,180px);height:auto;opacity:.38;filter:drop-shadow(0 0 14px #22a99715);animation:scene-facets-hover 8s ease-in-out infinite alternate}
+.scene-facets{position:absolute;width:clamp(110px,14vw,180px);height:auto;opacity:.52;filter:drop-shadow(0 0 16px #22a99725);animation:scene-facets-hover 8s ease-in-out infinite alternate}
 .scene-facets--left{left:6%;top:19%}
 .scene-facets--right{right:6%;top:20%;transform:rotate(180deg);animation-delay:-4s}
-.scene-facets .facet{stroke:#eee2c24a;stroke-width:1}
-.scene-facets .facet--teal{fill:#128b7d45}
-.scene-facets .facet--gold{fill:#dcaa4c4a}
-.scene-facets .facet--red{fill:#d64b3547}
-.scene-facets .facet--cream{fill:#f1dfb34a}
+.scene-facets .facet{stroke:#eee2c280;stroke-width:1}
+.scene-facets .facet--teal{fill:#128b7d60}
+.scene-facets .facet--gold{fill:#dcaa4c65}
+.scene-facets .facet--red{fill:#d64b3562}
+.scene-facets .facet--cream{fill:#f1dfb365}
 .scene-side-note{position:absolute;top:49%;color:#dfd3b3;font-family:var(--mono);font-size:8px;letter-spacing:2px;writing-mode:vertical-rl;opacity:.6}
 .scene-side-note b{color:#dca53b;font-weight:400}
 .scene-side-note--left{left:3.1%;transform:rotate(180deg)}
@@ -408,9 +410,9 @@ body.homepage-theme .art-viewport{isolation:isolate}
   .scene-palette{top:27px;right:6%;grid-template-columns:repeat(5,8px);gap:3px}
   .scene-palette i{width:8px;height:10px}
   .scene-palette span{font-size:6px;letter-spacing:.7px}
-  .scene-facets{width:90px;opacity:.24}
-  .scene-facets--left{left:4%;top:18%}
-  .scene-facets--right{right:4%;top:18%}
+  .scene-facets{width:92px;opacity:.38}
+  .scene-facets--left{left:4%;top:14%}
+  .scene-facets--right{right:4%;top:14%}
   .scene-side-note{display:none}
   .scene-caption{left:6%;bottom:calc(4.5% + 54px);column-gap:10px;row-gap:5px}
   .scene-caption strong{font-size:14px}

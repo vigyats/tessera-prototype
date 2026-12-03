@@ -58,7 +58,7 @@
       else location.href=dest;
       if(navLoader){navLoader.classList.remove('visible');navLoader.setAttribute('aria-hidden','true');navLoader.inert=true;}
       navBusy=false;
-    },1000);
+    },260);
   }
   document.querySelectorAll('.site-nav-list a, .brand.logo-frame').forEach(function(link){
     link.addEventListener('click',function(event){
@@ -92,30 +92,30 @@
     'theme-03':{
       year:'2026',
       chapter:'MOVING TOWARDS THE GOLDEN ERA',
-      title:'Alchmy',
-      description:'“Alchmy” looks towards a golden era for Graffiti.',
-      archiveUrl:'https://web.archive.org/web/*/https://blog.scit.edu/students-blog/graffiti-2026-empowering-expression-and-excellence-at-scit/'
+      title:'Alchemy',
+      description:'“Alchemy” looks towards a golden era for Graffiti.',
+      archiveUrl:'https://web.archive.org/web/20260308103034/https://graffiti.scit.edu/'
     },
     'theme-04':{
       year:'2025',
       chapter:'LEGACY REVERBERATES',
       title:'Eminence',
       description:'“Eminence — Legacy Reverberates” marked Graffiti’s 25-year journey, celebrating SCIT’s enduring legacy and growth.',
-      archiveUrl:'https://web.archive.org/web/*/https://blog.scit.edu/students-blog/graffiti-2025-a-two-day-extravaganza-at-scit/'
+      archiveUrl:'https://web.archive.org/web/20250526034612/https://graffiti.scit.edu/'
     },
     'theme-05':{
       year:'2024',
       chapter:'SHIFTING PARADIGMS',
       title:'Sylvera',
       description:'“Sylvera — Shifting Paradigms” marked SCIT’s journey into its 25th year.',
-      archiveUrl:'https://web.archive.org/web/*/https://www.scit.edu/event-details/graffiti-2024'
+      archiveUrl:'https://web.archive.org/web/20240707003250/http://graffiti.scit.edu/'
     },
     'theme-01':{
       year:'2023',
       chapter:'A NEW BEGINNING',
       title:'Ab initio',
       description:'After two online editions, Graffiti returned to the Symbiosis Infotech Campus in 2023. SCIT’s recap describes “Ab initio” as a new beginning.',
-      archiveUrl:'https://web.archive.org/web/*/https://blog.scit.edu/students-blog/graffiti-2023/'
+      archiveUrl:'https://web.archive.org/web/20230127174050/https://graffiti.scit.edu/'
     },
     'theme-02':{
       year:'2020',

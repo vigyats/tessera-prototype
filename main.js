@@ -58,13 +58,18 @@
       else location.href=dest;
       if(navLoader){navLoader.classList.remove('visible');navLoader.setAttribute('aria-hidden','true');navLoader.inert=true;}
       navBusy=false;
-    },1000);
+    },260);
   }
   document.querySelectorAll('.site-nav-list a, .brand.logo-frame').forEach(function(link){
     link.addEventListener('click',function(event){
       event.preventDefault();
       openWithLoader(link);
     });
+  });
+  document.querySelectorAll('.team-member').forEach(function(card){
+    var profile=card.querySelector('a[href*="linkedin.com"]');
+    var name=card.querySelector('h4');
+    if(profile&&name)profile.setAttribute('aria-label','Open '+name.textContent.trim()+' on LinkedIn');
   });
 
   /* Active-state underline: highlight the link matching the current page */

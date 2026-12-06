@@ -1,4 +1,4 @@
-# Graffiti 2027 — static website
+# Graffiti 2027: static website
 
 Upload-ready HTML, CSS and JavaScript. No Python, Flask, Node.js, npm, database or build step is needed on your college server.
 

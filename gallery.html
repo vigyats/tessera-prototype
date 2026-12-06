@@ -1,25 +1,45 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0d11">
-<meta name="description" content="Gallery at Graffiti 2027 — SCIT's techno-management fest.">
+<meta name="description" content="Gallery at Graffiti 2027, SCIT's techno-management fest.">
 <title>Gallery · Graffiti 2027</title>
-<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=mobile-nav-5"><script defer src="./main.js?v=mobile-nav-2"></script>
-</head><body>
+<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=mobile-nav-5"><script defer src="./main.js?v=mobile-nav-2"></script><link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/scitgraffiti/graffiti26_assets@main/gallery/1.jpg"><link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/scitgraffiti/graffiti26_assets@main/gallery/2.jpg"><link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/scitgraffiti/graffiti26_assets@main/gallery/3.jpg"><link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/scitgraffiti/graffiti26_assets@main/gallery/4.jpg"><link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/scitgraffiti/graffiti26_assets@main/gallery/5.jpg"><link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/scitgraffiti/graffiti26_assets@main/gallery/6.jpg">
+</head><body class="gallery-page gallery-loading">
+<div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="starscape" aria-hidden="true"></div>
 <header>
   <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home"><img src="./images/favicon.png" width="190" height="190" alt="Graffiti"></a>
   <nav class="site-nav" id="site-navigation" aria-label="Main navigation"><ul class="site-nav-list"><li><a href="./home.html" data-target="_self">Home</a></li><li><a href="about.html" data-target="_self">About</a></li><li><a href="events.html" data-target="_self">Events</a></li><li><a href="gallery.html" data-target="_self">Gallery</a></li><li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li></ul></nav>
   <a class="institution logo-frame" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer" aria-label="Visit SCIT"><img src="./images/scit.png" width="168" height="40" alt="Symbiosis Centre for Information Technology"></a>
   <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </header>
-<main>
-  <div class="introduction" style="max-width:720px;margin:0 auto;padding:40px 6%;text-align:center">
-    <div class="eyebrow"><span class="small-cross">+</span> GRAFFITI / GALLERY</div>
-    <h1>Gallery</h1>
-    <p class="intro-copy">Moments from the mark. A gallery of expressions coming soon.</p>
-    <p class="intro-copy">The gallery is reveal coming soon. Stay close — the next expression is taking shape.</p>
-  </div>
+<main class="gallery-main">
+  <section class="gallery-section" aria-label="Graffiti 2026 photo gallery">
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <noscript><p class="gallery-message">Enable JavaScript to browse the photo gallery.</p></noscript>
+  </section>
 </main>
-<footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a></nav></footer>
+<dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Graffiti photo viewer">
+  <div class="gallery-viewer">
+    <div class="gallery-viewer-top">
+      <span class="gallery-viewer-edition">GRAFFITI / 2026</span>
+      <span class="gallery-viewer-count" id="gallery-viewer-count">01 / 47</span>
+      <button class="gallery-viewer-close" id="gallery-viewer-close" type="button" aria-label="Close photo viewer">×</button>
+    </div>
+    <div class="gallery-viewer-stage" id="gallery-viewer-stage">
+      <button class="gallery-viewer-arrow gallery-viewer-previous" id="gallery-previous" type="button" aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+      <figure class="gallery-viewer-photo">
+        <img id="gallery-viewer-image" alt="">
+        <figcaption><span>FRAME</span><b id="gallery-viewer-title"></b></figcaption>
+      </figure>
+      <button class="gallery-viewer-arrow gallery-viewer-next" id="gallery-next" type="button" aria-label="Next photo"><span aria-hidden="true">→</span></button>
+    </div>
+    <div class="gallery-viewer-bottom">
+      <p class="gallery-download-status" id="gallery-download-status" role="status" aria-live="polite"></p>
+      <button class="gallery-download" id="gallery-download" type="button"><span aria-hidden="true">↓</span> DOWNLOAD PHOTO</button>
+    </div>
+  </div>
+</dialog>
+<footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a><a href="tel:+918010591120">Ishwari · +91 8010591120</a></nav></footer>
 <div id="nav-loader" class="nav-loader" role="status" aria-live="polite" aria-hidden="true">
   <div class="nav-loader-inner">
     <img class="nav-loader-logo" src="./images/favicon.png" width="260" height="260" alt="Graffiti">

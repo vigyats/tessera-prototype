@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAFFITI | SCIT College Fest</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@300;400;600;800&family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PRELOADER ===== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-logo-wrap">
+        <img src="graffiti.png" alt="GRAFFITI" class="preloader-logo" />
+      </div>
+      <h2 class="preloader-title">GRAFFITI</h2>
+      <div class="preloader-sub">SCIT COLLEGE FEST</div>
+      <div class="preloader-progress">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <span class="preloader-pct" id="preloader-pct">0%</span>
+    </div>
+    <div class="preloader-overlay"></div>
+  </div>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand" id="nav-brand">
+        <img src="scit.png" alt="SCIT" class="nav-logo-img" />
+        <span class="nav-logo-text">SCIT</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#events" class="nav-link">Events</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#schedule" class="nav-link">Schedule</a></li>
+        <li><a href="#team" class="nav-link">Team</a></li>
+        <li><a href="#sponsors" class="nav-link">Sponsors</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#tickets" class="nav-cta">Get Tickets</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-canvas-wrap">
+      <canvas id="hero3d"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-kicker">
+        <span class="kicker-line"></span>
+        <span>SCIT COLLEGE · PUNE</span>
+        <span class="kicker-line"></span>
+      </div>
+      <h1 class="hero-title">GRAFFITI</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-description">Where Art Meets Chaos.<br>Three days of creative explosion at SCIT.</p>
+      <div class="hero-meta">
+        <div class="meta-item">
+          <span class="meta-val">3</span>
+          <span class="meta-lbl">Days</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-val">15+</span>
+          <span class="meta-lbl">Events</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-val">5K+</span>
+          <span class="meta-lbl">Footfall</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#events" class="btn btn-primary">Explore Events</a>
+        <a href="#tickets" class="btn btn-secondary">Get Tickets</a>
+      </div>
+      <div class="hero-scroll">
+        <span>Scroll down</span>
+        <div class="scroll-indicator"></div>
+      </div>
+    </div>
+    <div class="hero-glow-wrap">
+      <div class="hero-glow glow-1"></div>
+      <div class="hero-glow glow-2"></div>
+      <div class="hero-glow glow-3"></div>
+    </div>
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">About Us</span>
+        <h2 class="section-title">The Story Behind <span class="grad-text">GRAFFITI</span></h2>
+        <div class="section-divider"></div>
+        <p class="section-desc">SCIT's flagship cultural fest, born from a love of art, music, and unfiltered expression.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-image reveal-left">
+          <div class="about-img-frame">
+            <img src="tessera.jpeg" alt="TESSERA Theme" class="about-img" />
+            <div class="img-glow"></div>
+          </div>
+          <div class="about-badge">
+            <span class="badge-dot"></span>
+            <span>Inspired by TESSERA</span>
+          </div>
+        </div>
+        <div class="about-content reveal-right">
+          <h3>More than just a fest</h3>
+          <p>GRAFFITI is SCIT's annual cultural extravaganza — a canvas where students paint their passions across music, dance, drama, gaming, fashion, and art. Inspired by the energy of Mood Indigo, we bring the city together for three unforgettable days of creative chaos.</p>
+          <div class="about-features">
+            <div class="feature reveal">
+              <div class="feature-icon">🎨</div>
+              <div>
+                <h4>Art & Expression</h4>
+                <p>Graffiti walls, live painting, and digital art exhibitions.</p>
+              </div>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-icon">🎵</div>
+              <div>
+                <h4>Live Music</h4>
+                <p>DJ nights, band battles, and open-mic stages.</p>
+              </div>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-icon">🎭</div>
+              <div>
+                <h4>Performance</h4>
+                <p>Dance-offs, drama skits, and fashion runways.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== EVENTS ===== -->
+  <section id="events" class="section events bg-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Events</span>
+        <h2 class="section-title">Events <span class="grad-text">Lineup</span></h2>
+        <div class="section-divider accent"></div>
+      </div>
+      <div class="events-grid" id="events-grid">
+        <!-- injected by JS -->
+      </div>
+      <div class="events-cta reveal" style="margin-top: 60px; text-align: center;">
+        <a href="#tickets" class="btn btn-primary btn-lg">Get Festival Pass</a>
+      </div>
+    </div>
+  </section>
+  <!-- ===== COUNTDOWN ===== -->
+  <section class="section countdown">
+    <div class="container">
+      <div class="countdown-card reveal">
+        <h2 class="countdown-title">Fest Begins In</h2>
+        <div class="countdown-display" id="countdown">
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-days">00</span>
+            <span class="cd-lbl">Days</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-hours">00</span>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-mins">00</span>
+            <span class="cd-lbl">Mins</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-val" id="cd-secs">00</span>
+            <span class="cd-lbl">Secs</span>
+          </div>
+        </div>
+        <div class="countdown-note">Mark your calendars. Don't miss the chaos.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== TICKETS ===== -->
+  <section id="tickets" class="section tickets">
+    <div class="container">
+      <div class="section-header reveal" style="text-align: center; margin-bottom: 50px;">
+        <span class="section-badge">Passes</span>
+        <h2 class="section-title">Grab Your <span class="grad-text">Ticket</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="tickets-grid reveal">
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <span class="ticket-tag">Most Popular</span>
+            <h3>General Pass</h3>
+          </div>
+          <div class="ticket-price">₹499</div>
+          <div class="ticket-desc">Access to all events &amp; zones</div>
+          <ul class="ticket-features">
+            <li><span class="tick">✓</span> Entry to all days</li>
+            <li><span class="tick">✓</span> Food &amp; gaming zone</li>
+            <li><span class="tick">✓</span> Event participation</li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-block">Get Pass</a>
+        </div>
+        <div class="ticket-card featured">
+          <div class="ticket-header">
+            <span class="ticket-tag featured-tag">VIP</span>
+            <h3>VIP Pass</h3>
+          </div>
+          <div class="ticket-price">₹899</div>
+          <div class="ticket-desc">Premium experience with perks</div>
+          <ul class="ticket-features">
+            <li><span class="tick">✓</span> Everything in General</li>
+            <li><span class="tick">✓</span> Exclusive merch kit</li>
+            <li><span class="tick">✓</span> Fast-track entry</li>
+            <li><span class="tick">✓</span> VIP lounge access</li>
+          </ul>
+          <a href="#" class="btn btn-gradient btn-block">Get VIP Pass</a>
+        </div>
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <span class="ticket-tag">Group</span>
+            <h3>Group Pass</h3>
+          </div>
+          <div class="ticket-price">₹1299</div>
+          <div class="ticket-desc">For a squad of 4 friends</div>
+          <ul class="ticket-features">
+            <li><span class="tick">✓</span> 4 General passes</li>
+            <li><span class="tick">✓</span> Group photo booth</li>
+            <li><span class="tick">✓</span> Reserved seating</li>
+          </ul>
+          <a href="#" class="btn btn-primary btn-block">Get Group Pass</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery" class="section gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Moments</span>
+        <h2 class="section-title">Gallery <span class="grad-text">Highlights</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHEDULE ===== -->
+  <section id="schedule" class="section schedule bg-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Timeline</span>
+        <h2 class="section-title">Schedule <span class="grad-text">At a Glance</span></h2>
+        <div class="section-divider accent"></div>
+      </div>
+      <div class="timeline" id="timeline">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM ===== -->
+  <section id="team" class="section team">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Crew</span>
+        <h2 class="section-title">Organizing <span class="grad-text">Team</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="team-grid" id="team-grid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+  <!-- ===== SPONSORS ===== -->
+  <section id="sponsors" class="section sponsors bg-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Partners</span>
+        <h2 class="section-title">Our <span class="grad-text">Sponsors</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="sponsor-grid reveal" id="sponsor-grid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="contact-wrapper reveal">
+        <div class="contact-info">
+          <h2 class="section-title">Get In <span class="grad-text">Touch</span></h2>
+          <div class="section-divider"></div>
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <div>
+              <strong>SCIT Campus</strong>
+              <span>Main Auditorium, Pune</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <span>graffiti@scit.edu</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <span>+91 98765 43210</span>
+            </div>
+          </div>
+          <div class="socials">
+            <a href="#"><span class="soc">IN</span></a>
+            <a href="#"><span class="soc">TT</span></a>
+            <a href="#"><span class="soc">YT</span></a>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="john@scit.edu" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="How can we help?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gradient">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner reveal">
+        <img src="graffiti.png" alt="GRAFFITI" class="footer-logo" />
+        <p class="footer-tag">Where Art Meets Chaos · SCIT College Fest</p>
+        <p class="footer-copy">&copy; 2026 SCIT GRAFFITI Fest. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== GALLERY MODAL ===== -->
+  <div class="modal" id="gallery-modal">
+    <div class="modal-content">
+      <span class="close-modal" id="close-modal">×</span>
+      <img class="modal-img" id="modal-img" src="" alt="" />
+      <p class="modal-cap" id="modal-cap"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

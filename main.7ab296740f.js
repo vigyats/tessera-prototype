@@ -6,7 +6,7 @@
   media.addEventListener('change',e=>{window.worldPaused=e.matches;updateMotion();});updateMotion();
   const dialog=document.getElementById('secret-dialog');
   if(dialog){
-    document.querySelectorAll('[data-secret]').forEach(button=>button.addEventListener('click',()=>{const theme=button.dataset.secret==='theme';document.getElementById('secret-title').innerHTML=theme?'A world in motion.':'New minds.<br>Same wild spirit.';document.getElementById('secret-copy').textContent=theme?'Tessera is here — a thousand colorful pieces coming together in one impossible flight. The next expression is already in motion.':'A new team is leaving its mark on Graffiti 2027. Names and faces will be revealed soon. Stay close — the next chapter is taking shape.';dialog.showModal();}));
+    document.querySelectorAll('[data-secret]').forEach(button=>button.addEventListener('click',()=>{const theme=button.dataset.secret==='theme';document.getElementById('secret-title').innerHTML=theme?'A world in motion.':'New minds.<br>Same wild spirit.';document.getElementById('secret-copy').textContent=theme?'Tessera is here, with a thousand colorful pieces coming together in one impossible flight. The next expression is already in motion.':'A new team is leaving its mark on Graffiti 2027. Names and faces will be revealed soon. Stay close. The next chapter is taking shape.';dialog.showModal();}));
     document.querySelectorAll('.dialog-close,.dialog-done').forEach(button=>button.addEventListener('click',()=>dialog.close()));
     dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
   }
@@ -75,7 +75,7 @@
       year:'2020',
       chapter:'SCIT’S 20TH YEAR',
       title:'Venti-Cosmo',
-      description:'For SCIT’s 20th year, the edition fused “venti” (twenty) with “cosmo” (the infinite, uncharted)—a celebration of the future still to come.',
+      description:'For SCIT’s 20th year, the edition fused “venti” (twenty) with “cosmo” (the infinite, uncharted) to celebrate the future.',
       url:'https://web.archive.org/web/20200812235227/https://graffiti.scit.edu/index.html'
     }
   };

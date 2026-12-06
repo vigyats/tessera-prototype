@@ -1,31 +1,179 @@
+
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0d11">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d11">
 <meta name="description" content="Discover SCIT, the story of Graffiti, the Tessera idea, and the team behind Graffiti 2027.">
 <title>About · Graffiti 2027</title>
-<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=about-social-1"><script defer src="./main.js?v=mobile-nav-2"></script>
-</head><body class="about-page">
+
+<link rel="icon" href="./images/favicon.png">
+<link rel="stylesheet" href="./style.css?v=about-team-links-2">
+<script defer src="./main.js?v=team-links-2"></script>
+
+<style>
+/* =====================================
+   TEAM SOCIAL GHOST BUTTONS
+===================================== */
+
+
+.team-social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.team-social-btn {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100px;
+  min-width: 100px;
+  height: 34px;
+  padding: 0 10px !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 6px !important;
+  background: rgba(255,255,255,.025) !important;
+  color: #f5f5f5 !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .2px;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: all .25s ease;
+}
+
+.team-social-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+
+@media (max-width: 760px) {
+  .team-social-links {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .team-social-btn {
+    width: 100% !important;
+    height: 40px !important;
+    min-width: unset !important;
+    font-size: 11px !important;
+    justify-content: center;
+  }
+  .team-social-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.team-social-btn.linkedin-ghost {
+  border-color: rgba(10,102,194,.55) !important;
+  color: #8fc8ff !important;
+}
+
+.team-social-btn.linkedin-ghost:hover {
+  background: rgba(10,102,194,.13) !important;
+  border-color: #0a66c2 !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+.team-social-btn.instagram-ghost {
+  border-color: rgba(225,48,108,.45) !important;
+  color: #f3a1c0 !important;
+}
+
+.team-social-btn.instagram-ghost:hover {
+  background: rgba(225,48,108,.10) !important;
+  border-color: #e1306c !important;
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+
+.team-social-btn span {
+  font-size: 12px;
+}
+
+/* Aditya avatar fallback */
+.team-avatar-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body class="about-page">
+
 <header>
-  <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home"><img src="./images/favicon.png" width="190" height="190" alt="Graffiti"></a>
-  <nav class="site-nav" id="site-navigation" aria-label="Main navigation"><ul class="site-nav-list"><li><a href="./home.html" data-target="_self">Home</a></li><li><a href="about.html" data-target="_self">About</a></li><li><a href="events.html" data-target="_self">Events</a></li><li><a href="gallery.html" data-target="_self">Gallery</a></li><li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li></ul></nav>
-  <a class="institution logo-frame" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer" aria-label="Visit SCIT"><img src="./images/scit.png" width="168" height="40" alt="Symbiosis Centre for Information Technology"></a>
-  <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home">
+    <img src="./images/favicon.png" width="190" height="190" alt="Graffiti">
+  </a>
+
+  <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+    <ul class="site-nav-list">
+      <li><a href="./home.html" data-target="_self">Home</a></li>
+      <li><a href="about.html" data-target="_self">About</a></li>
+      <li><a href="events.html" data-target="_self">Events</a></li>
+      <li><a href="gallery.html" data-target="_self">Gallery</a></li>
+      <li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li>
+    </ul>
+  </nav>
+
+  <a class="institution logo-frame" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer" aria-label="Visit SCIT">
+    <img src="./images/scit.png" width="168" height="40" alt="Symbiosis Centre for Information Technology">
+  </a>
+
+  <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
 </header>
+
 <main class="about-main">
+
+  <!-- ABOUT HERO -->
+
   <section class="about-hero" aria-labelledby="about-title">
     <div class="about-hero-copy">
-      <div class="eyebrow"><span class="small-cross">+</span> GRAFFITI / OUR STORY</div>
+      <div class="eyebrow">
+        <span class="small-cross">+</span> GRAFFITI / OUR STORY
+      </div>
+
       <h1 id="about-title">A new mark.<br><em>A shared canvas.</em></h1>
-      <p class="about-lede">Where technology, culture and creative expression meet. Graffiti is SCIT's annual student-led festival—and every edition gives the campus a new story to make together.</p>
+
+      <p class="about-lede">
+        Where technology, culture and creative expression meet.
+        Graffiti is SCIT's annual student-led festival. Every edition
+        gives the campus a new story to make together.
+      </p>
+
       <div class="about-hero-actions">
         <a href="#scit">Discover SCIT <span aria-hidden="true">↓</span></a>
         <a href="#team">Meet the team <span aria-hidden="true">↗</span></a>
       </div>
     </div>
+
     <div class="about-hero-art">
       <img src="./images/favicon.png" alt="Graffiti logo">
     </div>
   </section>
+
+  <!-- PAGE INDEX -->
 
   <nav class="about-index" aria-label="About this page">
     <a href="#scit"><span>01</span> SCIT</a>
@@ -34,16 +182,31 @@
     <a href="#team"><span>04</span> THE TEAM</a>
   </nav>
 
+  <!-- SCIT -->
+
   <section class="about-section about-scit" id="scit" aria-labelledby="scit-title">
     <div class="about-section-content">
+
       <div class="about-section-heading">
         <div>
           <h2 id="scit-title">Meet <em>SCIT.</em></h2>
         </div>
-        <a class="about-source-link" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer">Explore SCIT <span aria-hidden="true">↗</span></a>
+
+        <a class="about-source-link" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer">
+          Explore SCIT <span aria-hidden="true">↗</span>
+        </a>
       </div>
+
       <div class="about-scit-grid">
-        <p>Symbiosis Centre for Information Technology (SCIT) is a constituent of Symbiosis International (Deemed University) and a specialist IT business school. For more than 25 years, it has brought technology and business together through education, research and industry engagement—shaping future-ready, value-based techno-managers.</p>
+        <p>
+          Symbiosis Centre for Information Technology (SCIT) is a
+          constituent of Symbiosis International (Deemed University)
+          and a specialist IT business school. For more than 25 years,
+          it has brought technology and business together through
+          education, research and industry engagement, shaping
+          future-ready, value-based techno-managers.
+        </p>
+
         <div class="about-fact-card">
           <img src="./images/scit.png" alt="Symbiosis Centre for Information Technology" width="168" height="40">
           <span class="about-fact-rule" aria-hidden="true"></span>
@@ -51,119 +214,718 @@
           <small>SCIT's world is where Graffiti finds its home.</small>
         </div>
       </div>
+
     </div>
   </section>
 
+  <!-- GRAFFITI -->
+
   <section class="about-section about-festival" id="festival" aria-labelledby="festival-title">
     <div class="about-section-content">
+
       <div class="about-section-heading">
         <div>
           <h2 id="festival-title">This is <em>Graffiti.</em></h2>
         </div>
-        <a class="about-source-link" href="https://blog.scit.edu/students-blog/graffiti-2026-empowering-expression-and-excellence-at-scit/" target="_blank" rel="noopener noreferrer">Read the 2026 recap <span aria-hidden="true">↗</span></a>
+
+        <a class="about-source-link" href="https://blog.scit.edu/students-blog/graffiti-2026-empowering-expression-and-excellence-at-scit/" target="_blank" rel="noopener noreferrer">
+          Read the 2026 recap <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <p class="about-section-lede">A student-led festival with room for every kind of talent: technical challenges, cultural showcases, big performances and the unexpected moments in between.</p>
+
+      <p class="about-section-lede">
+        A student-led festival with room for every kind of talent:
+        technical challenges, cultural showcases, big performances
+        and the unexpected moments in between.
+      </p>
+
       <div class="about-festival-note">
         <span class="about-festival-year">2026 <i> / </i> TWO DAYS</span>
-        <p>The last edition brought together cybersecurity challenges, theatre, dance, music, creative showcases, Model United Nations and more. Graffiti 2027 is a new chapter; its theme and event details are still to come.</p>
-        <span class="about-festival-stamp" aria-hidden="true">SCIT<br>×<br>GRAFFITI</span>
+
+        <p>
+          The last edition brought together cybersecurity challenges,
+          theatre, dance, music, creative showcases, Model United Nations
+          and more.
+        </p>
+
+        <span class="about-festival-stamp" aria-hidden="true">
+          SCIT<br>×<br>GRAFFITI
+        </span>
       </div>
+
     </div>
   </section>
 
+  <!-- TESSERA -->
+
   <section class="about-tessera" id="tessera" aria-labelledby="tessera-title">
+
     <div class="about-tessera-art">
       <img src="./images/tessera.png" alt="" aria-hidden="true">
     </div>
+
     <div class="about-tessera-copy">
       <h2 id="tessera-title">Say hello to <em>Tessera.</em></h2>
-      <blockquote>“Every picture creates a bigger picture.”</blockquote>
-      <p>Tessera is the spirit of this edition: different pieces, each with its own color and character, finding their place in something bigger. A little like a festival—and the people who make it.</p>
+
+      <blockquote>“Every Piece Shapes the picture”</blockquote>
+
+      <p>
+        Tessera is the spirit of this edition: different pieces,
+        each with its own color and character, finding their place
+        in something bigger. It reflects the people who make a
+        festival what it is.
+      </p>
     </div>
+
   </section>
+
+  <!-- TEAM -->
 
   <section class="about-section about-team" id="team" aria-labelledby="team-title">
     <div class="about-team-content">
+
       <div class="about-team-heading">
         <h2 id="team-title">Many hands.<br><em>One new chapter.</em></h2>
-        <p class="about-team-intro">Meet the student teams behind Graffiti 2027, from the main coordinators to the core crew. Portraits will be added when they are ready.</p>
       </div>
 
+      <!-- MAIN COORDINATORS -->
+
       <section class="team-tier" aria-labelledby="coordinator-team-title">
-        <div class="team-tier-heading"><span>01</span><h3 id="coordinator-team-title">Main coordinators</h3></div>
+
+        <div class="team-tier-heading">
+          <h3 id="coordinator-team-title">Main coordinators</h3>
+        </div>
+
         <div class="team-grid">
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">AJ</span><div><h4>Aditya Jewalikar</h4><p>PR, Finance &amp; Marketing</p><div class="team-member-links"><a href="https://www.linkedin.com/in/aditya-jewalikar/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="tel:+917745018509">Call +91 77450 18509</a></div></div></article>
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">HK</span><div><h4>Harsh Kumar Jain</h4><p>Sponsorship</p><div class="team-member-links"><a href="https://www.linkedin.com/in/harshkumarjain/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="tel:+918169125461">Call +91 81691 25461</a></div></div></article>
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">ID</span><div><h4>Ishwari Deshmukh</h4><p>Events, Creatives &amp; Web &amp; Media</p><a href="https://www.linkedin.com/in/ishwari-deshmukh-17229024b/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
+
+          <!-- ADITYA JEWALIKAR -->
+
+          <article class="team-member" data-linkedin="https://www.linkedin.com/in/harshkumarjain/">
+            <span class="team-avatar team-avatar--photo">
+            <img src="./images/team/aditya-jewalikar.webp" alt="Portrait of aditya jewalikar" loading="lazy" decoding="async">
+
+            </span>
+
+            <div>
+              <h4>Aditya Jewalikar</h4>
+              <p>PR, Marketing &amp; Finance</p>
+               <div class="team-member-links">
+                <a href="tel:+91774050185">Call +91 77450 185</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- HARSH KUMAR JAIN -->
+
+          <article class="team-member" data-linkedin="https://www.linkedin.com/in/harshkumarjain/">
+            <span class="team-avatar team-avatar--photo">
+              <img src="./images/team/harsh-kumar-jain.webp" alt="Portrait of Harsh Kumar Jain" loading="lazy" decoding="async">
+            </span>
+
+            <div>
+              <h4>Harsh Kumar Jain</h4>
+              <p>Sponsorship</p>
+
+              <div class="team-member-links">
+                <a href="tel:+918169125461">Call +91 81691 25461</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ISHWARI DESHMUKH -->
+
+          <article class="team-member">
+            <span class="team-avatar team-avatar--photo">
+              <img src="./images/team/ishwari-deshmukh.webp" alt="Portrait of Ishwari Deshmukh" loading="lazy" decoding="async">
+            </span>
+
+            <div>
+              <h4>Ishwari Deshmukh</h4>
+              <p>Events, Creatives &amp; Web &amp; Media</p>
+
+              <div class="team-member-links">
+                <a href="tel:+918010591120">Call +91 8010591120</a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </section>
 
-      <section class="team-tier" aria-labelledby="spoc-team-title">
-        <div class="team-tier-heading"><span>02</span><h3 id="spoc-team-title">Division SPOCs</h3></div>
+      <!-- DOMAIN SPOCS -->
+
+      <section class="team-tier" aria-labelledby="domain-spoc-team-title">
+
+        <div class="team-tier-heading">
+          <h3 id="domain-spoc-team-title">Domain SPOCs</h3>
+        </div>
+
         <div class="team-grid">
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">KD</span><div><h4>Kshitij Dubey</h4><p>PR</p><a href="https://www.linkedin.com/in/kshitij257/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">KS</span><div><h4>Kevin Shah</h4><p>Sponsorship</p><a href="https://www.linkedin.com/in/kevinshah824/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">KT</span><div><h4>Kartik Tiwari</h4><p>Web &amp; Media</p><a href="https://www.linkedin.com/in/kartik666/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">AD</span><div><h4>Amee Desai</h4><p>Events</p><a href="https://www.linkedin.com/in/amee-desai-34a861258/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          <article class="team-member"><span class="team-avatar" aria-hidden="true">DV</span><div><h4>Divyanshi Verma</h4><p>Creatives</p><a href="https://www.linkedin.com/in/divyanshi-verma-94781b368/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
+
+          <!-- KSHITIJ -->
+
+          <article class="team-member">
+            <span class="team-avatar team-avatar--photo">
+              <img src="./images/team/kshitij-dubey.webp" alt="Portrait of Kshitij Dubey" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h4>Kshitij Dubey</h4>
+              <p>PR</p>
+            </div>
+          </article>
+
+          <!-- KEVIN -->
+
+          <article class="team-member">
+            <span class="team-avatar team-avatar--photo team-avatar--zoom">
+              <img src="./images/team/kevin-shah.webp" alt="Portrait of Kevin Shah" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h4>Kevin Shah</h4>
+              <p>Sponsorship</p>
+            </div>
+          </article>
+
+          <!-- KARTIK -->
+
+          <article class="team-member">
+            <span class="team-avatar team-avatar--photo">
+              <img src="./images/team/kartik-tiwari.webp" alt="Portrait of Kartik Tiwari" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h4>Kartik Tiwari</h4>
+              <p>Web &amp; Media</p>
+            </div>
+          </article>
+
+          <!-- DIVYANSHI -->
+
+          <article class="team-member">
+            <span class="team-avatar team-avatar--photo team-avatar--zoom">
+              <img src="./images/team/divyanshi-verma.webp" alt="Portrait of Divyanshi Verma" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h4>Divyanshi Verma</h4>
+              <p>Creatives</p>
+            </div>
+          </article>
+
+          <!-- AMEE -->
+
+          <article class="team-member">
+            <span class="team-avatar team-avatar--photo">
+              <img src="./images/team/amee-desai.webp" alt="Portrait of Amee Desai" loading="lazy" decoding="async">
+            </span>
+            <div>
+              <h4>Amee Desai</h4>
+              <p>Events</p>
+            </div>
+          </article>
+
         </div>
       </section>
+
+      <!-- CORE TEAM -->
 
       <section class="team-tier" aria-labelledby="core-team-title">
-        <div class="team-tier-heading"><span>03</span><h3 id="core-team-title">Core team</h3></div>
+
+        <div class="team-tier-heading">
+          <h3 id="core-team-title">Core team</h3>
+        </div>
+
         <div class="team-divisions">
-          <section class="team-division" aria-labelledby="core-web-title"><h4 id="core-web-title"><span class="team-division-index">01 / DIVISION</span><span class="team-division-title">Web &amp; Media</span><span class="team-division-count">04 MEMBERS</span></h4><div class="team-grid">
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">DR</span><div><h4>Deepraj Roy</h4><p>Core Team · Web &amp; Media</p><a href="https://www.linkedin.com/in/deeprajroy64/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">MR</span><div><h4>Mohd Farzeen Rais</h4><p>Core Team · Web &amp; Media</p><a href="https://www.linkedin.com/in/mohd-farzeen-rais-87b804414/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">ST</span><div><h4>Sanvi Tayade</h4><p>Core Team · Web &amp; Media</p><a href="https://www.linkedin.com/in/sanvi-tayade-53st24/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">VS</span><div><h4>Vigyat Singh</h4><p>Core Team · Web &amp; Media</p><a href="https://www.linkedin.com/in/vigyat-singh/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          </div></section>
-          <section class="team-division" aria-labelledby="core-pr-title"><h4 id="core-pr-title"><span class="team-division-index">02 / DIVISION</span><span class="team-division-title">PR</span><span class="team-division-count">04 MEMBERS</span></h4><div class="team-grid">
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">AS</span><div><h4>Anushka Sinha</h4><p>Core Team · PR</p><a href="https://www.linkedin.com/in/anushka-sinha-a68214264/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">JR</span><div><h4>Jahanvi Rawat</h4><p>Core Team · PR</p><a href="https://www.linkedin.com/in/jahanvi-rawat-2101772b9/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">KC</span><div><h4>Krishna Chinchmalatpure</h4><p>Core Team · PR</p><a href="https://www.linkedin.com/in/krishna-chinchmalatpure-605047250/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">VB</span><div><h4>Vivek Bhatt</h4><p>Core Team · PR</p><a href="https://www.linkedin.com/in/vivek-bhatt-85a07a125/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          </div></section>
-          <section class="team-division" aria-labelledby="core-sponsorship-title"><h4 id="core-sponsorship-title"><span class="team-division-index">03 / DIVISION</span><span class="team-division-title">Sponsorship</span><span class="team-division-count">04 MEMBERS</span></h4><div class="team-grid">
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">AS</span><div><h4>Aastha Singh</h4><p>Core Team · Sponsorship</p><a href="https://www.linkedin.com/in/aastha-singh28/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">PS</span><div><h4>Purvesh Sahane</h4><p>Core Team · Sponsorship</p><a href="https://www.linkedin.com/in/purvesh-sahane/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">PS</span><div><h4>Pranjal Singh</h4><p>Core Team · Sponsorship</p><a href="https://www.linkedin.com/in/pranjalsingh08/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">AD</span><div><h4>Ana Dhun</h4><p>Core Team · Sponsorship</p><a href="https://www.linkedin.com/in/ana-dhun-b9b3603a7/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          </div></section>
-          <section class="team-division" aria-labelledby="core-events-title"><h4 id="core-events-title"><span class="team-division-index">04 / DIVISION</span><span class="team-division-title">Events</span><span class="team-division-count">02 MEMBERS</span></h4><div class="team-grid">
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">GS</span><div><h4>Garima Suneja</h4><p>Core Team · Events</p><a href="https://www.linkedin.com/in/garima-suneja-aa7a1b233/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">TM</span><div><h4>Tirtharaj Mandal</h4><p>Core Team · Events</p><a href="https://www.linkedin.com/in/tirtharaj-mandal-53a5a51b2/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          </div></section>
-          <section class="team-division" aria-labelledby="core-creatives-title"><h4 id="core-creatives-title"><span class="team-division-index">05 / DIVISION</span><span class="team-division-title">Creatives</span><span class="team-division-count">03 MEMBERS</span></h4><div class="team-grid">
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">MS</span><div><h4>Madhumitha S R</h4><p>Core Team · Creatives</p><a href="https://www.linkedin.com/in/s-r-madhumitha-436416212/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">RR</span><div><h4>Rutuja Dasharath Rode</h4><p>Core Team · Creatives</p><a href="https://www.linkedin.com/in/rutuja-rode-2712r3718/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-            <article class="team-member"><span class="team-avatar" aria-hidden="true">MP</span><div><h4>Mohak Pal</h4><p>Core Team · Creatives</p><a href="https://www.linkedin.com/in/mohak-pal-571841416/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></article>
-          </div></section>
+
+          <!-- PR -->
+
+          <section class="team-division" aria-labelledby="core-pr-title">
+
+            <h4 id="core-pr-title">
+              <span class="team-division-title">PR</span>
+            </h4>
+
+            <div class="team-grid">
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo team-avatar--zoom">
+                  <img src="./images/team/anushka-sinha.webp" alt="Portrait of Anushka Sinha" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Anushka Sinha</h4>
+                  <p>Core Team · PR</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo team-avatar--zoom">
+                  <img src="./images/team/jahanvi-rawat.webp" alt="Portrait of Jahanvi Rawat" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Jahanvi Rawat</h4>
+                  <p>Core Team · PR</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/krishna-chinchmalatpure.webp" alt="Portrait of Krishna Chinchmalatpure" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Krishna Chinchmalatpure</h4>
+                  <p>Core Team · PR</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/vivek-bhatt.webp" alt="Portrait of Vivek Bhatt" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Vivek Bhatt</h4>
+                  <p>Core Team · PR</p>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- SPONSORSHIP -->
+
+          <section class="team-division" aria-labelledby="core-sponsorship-title">
+
+            <h4 id="core-sponsorship-title">
+              <span class="team-division-title">Sponsorship</span>
+            </h4>
+
+            <div class="team-grid">
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/aastha-singh.webp" alt="Portrait of Aastha Singh" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Aastha Singh</h4>
+                  <p>Core Team · Sponsorship</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/purvesh-sahane.webp" alt="Portrait of Purvesh Sahane" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Purvesh Sahane</h4>
+                  <p>Core Team · Sponsorship</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/pranjal-singh.webp" alt="Portrait of Pranjal Singh" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Pranjal Singh</h4>
+                  <p>Core Team · Sponsorship</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/ana-dhun.webp" alt="Portrait of Ana Dhun" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Ana Dhun</h4>
+                  <p>Core Team · Sponsorship</p>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- WEB AND MEDIA -->
+
+          <section class="team-division" aria-labelledby="core-web-title">
+
+            <h4 id="core-web-title">
+              <span class="team-division-title">Web &amp; Media</span>
+            </h4>
+
+            <div class="team-grid">
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/deepraj-roy.webp" alt="Portrait of Deepraj Roy" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Deepraj Roy</h4>
+                  <p>Core Team · Web &amp; Media</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/mohd-farzeen-rais.webp" alt="Portrait of Mohd Farzeen Rais" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Mohd Farzeen Rais</h4>
+                  <p>Core Team · Web &amp; Media</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/sanvi-tayade.webp" alt="Portrait of Sanvi Tayade" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Sanvi Tayade</h4>
+                  <p>Core Team · Web &amp; Media</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/vigyat-singh.webp?v=team-photo-2" alt="Portrait of Vigyat Singh" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Vigyat Singh</h4>
+                  <p>Core Team · Web &amp; Media</p>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- CREATIVES -->
+
+          <section class="team-division" aria-labelledby="core-creatives-title">
+
+            <h4 id="core-creatives-title">
+              <span class="team-division-title">Creatives</span>
+            </h4>
+
+            <div class="team-grid">
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo team-avatar--zoom">
+                  <img src="./images/team/madhumitha-s-r.webp" alt="Portrait of Madhumitha S R" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Madhumitha S R</h4>
+                  <p>Core Team · Creatives</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo team-avatar--zoom">
+                  <img src="./images/team/rutuja-dasharath-rode.webp?v=team-photo-2" alt="Portrait of Rutuja Dasharath Rode" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Rutuja Dasharath Rode</h4>
+                  <p>Core Team · Creatives</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/mohak-pal.webp" alt="Portrait of Mohak Pal" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Mohak Pal</h4>
+                  <p>Core Team · Creatives</p>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- EVENTS -->
+
+          <section class="team-division" aria-labelledby="core-events-title">
+
+            <h4 id="core-events-title">
+              <span class="team-division-title">Events</span>
+            </h4>
+
+            <div class="team-grid">
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo">
+                  <img src="./images/team/garima-suneja.webp" alt="Portrait of Garima Suneja" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Garima Suneja</h4>
+                  <p>Core Team · Events</p>
+                </div>
+              </article>
+
+              <article class="team-member">
+                <span class="team-avatar team-avatar--photo team-avatar--zoom">
+                  <img src="./images/team/tirtharaj-mandal.webp" alt="Portrait of Tirtharaj Mandal" loading="lazy" decoding="async">
+                </span>
+                <div>
+                  <h4>Tirtharaj Mandal</h4>
+                  <p>Core Team · Events</p>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
         </div>
       </section>
 
+      <!-- SOCIAL FOLLOW -->
+
       <section class="about-social" aria-labelledby="about-social-title">
+
         <div class="about-social-copy">
           <h3 id="about-social-title">Follow <em>Graffiti.</em></h3>
-          <p>Event updates, campus moments, and the latest reveals—straight from the Graffiti community.</p>
+          <p>Event updates, campus moments, and the latest reveals from the Graffiti community.</p>
         </div>
+
         <div class="about-social-links">
+
           <a class="about-social-link instagram" href="https://www.instagram.com/scitgraffiti/" target="_blank" rel="noopener noreferrer" aria-label="Follow Graffiti on Instagram, @scitgraffiti">
-            <span class="about-social-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.6" r="1.1" fill="currentColor"/></svg></span>
-            <span class="about-social-details"><strong>Instagram</strong><small>@scitgraffiti</small></span>
+
+            <span class="about-social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="17.6" cy="6.6" r="1.1" fill="currentColor"/>
+              </svg>
+            </span>
+
+            <span class="about-social-details">
+              <strong>Instagram</strong>
+              <small>@scitgraffiti</small>
+            </span>
+
             <b class="about-social-arrow" aria-hidden="true">↗</b>
+
           </a>
+
         </div>
       </section>
+
     </div>
   </section>
+
 </main>
-<footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a></nav></footer>
+
+<!-- FOOTER -->
+
+<footer>
+  <span>© GRAFFITI 2027 · SCIT</span>
+
+  <nav class="footer-coordinators" aria-label="Team contact numbers">
+    <span class="footer-coordinators-label">TEAM CONTACTS</span>
+    <a href="tel:+917745018509">Aditya · +91 77450 18509</a>
+    <a href="tel:+918169125461">Harsh · +91 81691 25461</a>
+    <a href="tel:+918010591120">Ishwari · +91 8010591120</a>
+  </nav>
+</footer>
+
+<!-- PAGE LOADER -->
+
 <div id="nav-loader" class="nav-loader" role="status" aria-live="polite" aria-hidden="true">
+
   <div class="nav-loader-inner">
+
     <img class="nav-loader-logo" src="./images/favicon.png" width="260" height="260" alt="Graffiti">
-    <p class="nav-loader-label">LOADING <span id="nav-loader-target"></span></p>
-    <div class="nav-loader-track" aria-hidden="true"><span></span></div>
+
+    <p class="nav-loader-label">
+      LOADING <span id="nav-loader-target"></span>
+    </p>
+
+    <div class="nav-loader-track" aria-hidden="true">
+      <span></span>
+    </div>
+
   </div>
+
 </div>
-</body></html>
+
+<!-- SOCIAL LINKS SCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const profiles = {
+    "Aditya Jewalikar": {
+      instagram: "https://www.instagram.com/aditya._.08?cnvx=MThuZXluZ3hsMml3aw=="
+    },
+    "Harsh Kumar Jain": {
+      linkedin: "https://www.linkedin.com/in/harshkumarjain/",
+      instagram: "https://www.instagram.com/harrrshjjain?bqrl=NDdjcXE1bGY2Zmc2&utm_source=qr"
+    },
+    "Ishwari Deshmukh": {
+      linkedin: "https://www.linkedin.com/in/ishwari-deshmukh-17229024b/"
+    },
+    "Kshitij Dubey": {
+      linkedin: "https://www.linkedin.com/in/kshitij257/"
+    },
+    "Kevin Shah": {
+      linkedin: "https://www.linkedin.com/in/kevinshah824/",
+      instagram: "https://www.instagram.com/kevinshh311?hvrq=amxzcW42eWE4bjQ3&utm_source=qr"
+    },
+    "Kartik Tiwari": {
+      linkedin: "https://www.linkedin.com/in/kartik666/"
+    },
+    "Divyanshi Verma": {
+      linkedin: "https://www.linkedin.com/in/divyanshi-verma-94781b368/",
+      instagram: "https://www.instagram.com/_._divya._?fqnt=cG1jbXZpMnc1ZHNk"
+    },
+    "Amee Desai": {
+      linkedin: "https://www.linkedin.com/in/amee-desai-34a861258/"
+    },
+    "Anushka Sinha": {
+      linkedin: "https://www.linkedin.com/in/anushka-sinha-a68214264/",
+      instagram: "https://www.instagram.com/lolimanushka?gwpx=eTViODNhbDJtbmgz"
+    },
+    "Jahanvi Rawat": {
+      linkedin: "https://www.linkedin.com/in/jahanvi-rawat-2101772b9/"
+    },
+    "Krishna Chinchmalatpure": {
+      linkedin: "https://www.linkedin.com/in/krishna-chinchmalatpure-605047250/"
+    },
+    "Vivek Bhatt": {
+      linkedin: "https://www.linkedin.com/in/vivek-bhatt-85a07a125/",
+      instagram: "https://www.instagram.com/vivi.in.wild?gwpx=NzEzeWs2dW01ZmZt"
+    },
+    "Aastha Singh": {
+      linkedin: "https://www.linkedin.com/in/aastha-singh28/"
+    },
+    "Purvesh Sahane": {
+      linkedin: "https://www.linkedin.com/in/purvesh-sahane/"
+    },
+    "Pranjal Singh": {
+      linkedin: "https://www.linkedin.com/in/pranjalsingh08/",
+      instagram: "https://www.instagram.com/pranjal_singh.87?knvt=emJ2eDNqd3BseXFh&utm_source=qr"
+    },
+    "Ana Dhun": {
+      linkedin: "https://www.linkedin.com/in/ana-dhun-b9b3603a7/"
+    },
+    "Deepraj Roy": {
+      linkedin: "https://www.linkedin.com/in/deeprajroy64/"
+    },
+    "Mohd Farzeen Rais": {
+      linkedin: "https://www.linkedin.com/in/mohd-farzeen-rais-87b804414/",
+      instagram: "https://www.instagram.com/prime_shots_?fqnt=MWdoeWg5bGF2emk3Mg%3D%3D&utm_source=qr"
+    },
+    "Sanvi Tayade": {
+      linkedin: "https://www.linkedin.com/in/sanvi-tayade-53st24/",
+      instagram: "https://www.instagram.com/sanvi_t001/?hl=en"
+    },
+    "Vigyat Singh": {
+      linkedin: "https://www.linkedin.com/in/vigyat-singh/",
+      instagram: "https://www.instagram.com/_vigyat?bqrl=ZzVyd3NrZnJhMGo4&utm_source=qr"
+    },
+    "Madhumitha S R": {
+      linkedin: "https://www.linkedin.com/in/s-r-madhumitha-436416212/",
+      instagram: "https://www.instagram.com/_madhuuuuu.__?avpt=c2RiajY1MjVyZGd5"
+    },
+    "Rutuja Dasharath Rode": {
+      linkedin: "https://www.linkedin.com/in/rutuja-rode-2712r3718/",
+      instagram: "https://www.instagram.com/rutuja_dasharath27?lqvp=MWRiaHdkMXV2ODhs&utm_source=qr"
+    },
+    "Mohak Pal": {
+      linkedin: "https://www.linkedin.com/in/mohak-pal-571841416/"
+    },
+    "Garima Suneja": {
+      linkedin: "https://www.linkedin.com/in/garima-suneja-aa7a1b233/",
+      instagram: "https://www.instagram.com/_its_garima39?cnvx=cWsycDhiZjlxdjBh&utm_source=qr"
+    },
+    "Tirtharaj Mandal": {
+      linkedin: "https://www.linkedin.com/in/tirtharaj-mandal-53a5a51b2/",
+      instagram: "https://www.instagram.com/tirthaa_raj?hvrq=bWdtOTl6dXZhNjkz&utm_source=qr"
+    }
+  };
+
+  
+function createButton(label, url, className) {
+  const button = document.createElement("a");
+
+  button.href = url;
+  button.target = "_blank";
+  button.rel = "noopener noreferrer";
+  button.className = "team-social-btn " + className;
+
+  const linkedinIcon = `
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.44c.98 0 1.79-.77 1.79-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+    </svg>`;
+
+  const instagramIcon = `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+    </svg>`;
+
+  const icon = label === "LinkedIn" ? linkedinIcon : instagramIcon;
+
+  button.innerHTML = `${icon}<span>${label}</span>`;
+
+  return button;
+}
+
+
+  document.querySelectorAll(".team-member").forEach(member => {
+
+    const heading = member.querySelector("h4");
+    if (!heading) return;
+
+    const name = heading.textContent.trim();
+    const profile = profiles[name];
+
+    if (!profile) return;
+
+    const content = Array.from(member.children).find(
+      child => child.tagName === "DIV"
+    );
+
+    if (!content) return;
+
+    // Remove previously generated buttons
+    content.querySelector(".team-social-links")?.remove();
+
+    const container = document.createElement("div");
+    container.className = "team-social-links";
+
+    if (profile.linkedin) {
+      container.appendChild(
+        createButton("LinkedIn", profile.linkedin, "linkedin-ghost")
+      );
+    }
+
+    if (profile.instagram) {
+      container.appendChild(
+        createButton("Instagram", profile.instagram, "instagram-ghost")
+      );
+    }
+
+    if (container.children.length) {
+      content.appendChild(container);
+    }
+
+  });
+
+});
+
+
+// Prevent team-card click handlers from hijacking social links
+document.addEventListener("click", function(event) {
+
+  const socialButton = event.target.closest(".team-social-btn");
+
+  if (socialButton) {
+    event.stopPropagation();
+  }
+
+}, true);
+</script>
+
+</body>
+</html>

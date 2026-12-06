@@ -127,7 +127,8 @@
 
     const orbitTilt=.24;
     const tiles=[];
-    const tileCount=compactLayout?12:48;
+    const mobileStonePositions=[[-1.3,-.14],[1.04,-.14],[1.4,-.34],[-.92,-.48],[.95,-.48]];
+    const tileCount=compactLayout?mobileStonePositions.length:48;
     for(let i=0;i<tileCount;i++){
       const angle=(i/tileCount)*Math.PI*2+(random(i+1)-.5)*(Math.PI*2/tileCount*.55);
       const group=new THREE.Group();
@@ -141,15 +142,17 @@
       );
       stone.scale.copy(baseScale);
       stone.rotation.set(random(i+71)*Math.PI,random(i+83)*Math.PI,random(i+97)*Math.PI);
-      tiles.push({
+      const tile={
         group,stone,baseScale,angle,phase:i*.63,
         radius:.94+random(i+109)*.13,
         rotation:stone.rotation.clone()
-      });
+      };
+      stone.userData.dragItem=tile;
+      tiles.push(tile);
     }
 
     const innerStones=[];
-    const innerStoneCount=compactLayout?3:16;
+    const innerStoneCount=compactLayout?0:16;
     for(let i=0;i<innerStoneCount;i++){
       const angle=(i/innerStoneCount)*Math.PI*2+(random(i+251)-.5)*.11;
       const group=new THREE.Group();
@@ -160,16 +163,18 @@
       const baseScale=new THREE.Vector3(scale*1.15,scale*.86,scale*.78);
       stone.scale.copy(baseScale);
       stone.rotation.set(random(i+293)*Math.PI,random(i+307)*Math.PI,random(i+313)*Math.PI);
-      innerStones.push({
+      const innerStone={
         group,stone,baseScale,angle,
         radius:.61+random(i+317)*.055,
         rotation:stone.rotation.clone(),
         phase:i*.77
-      });
+      };
+      stone.userData.dragItem=innerStone;
+      innerStones.push(innerStone);
     }
 
     const gems=[];
-    const gemCount=compactLayout?4:18;
+    const gemCount=compactLayout?0:18;
     for(let i=0;i<gemCount;i++){
       const angle=(i/gemCount)*Math.PI*2+(random(i+127)-.5)*.07;
       const group=new THREE.Group();
@@ -179,12 +184,32 @@
       const scale=.035+random(i+163)*.035;
       const baseScale=new THREE.Vector3(scale*1.2,scale,scale*.8);
       stone.scale.copy(baseScale);
-      gems.push({group,stone,baseScale,angle,phase:i*1.13,radius:.78+random(i+179)*.12});
+      const gem={group,stone,baseScale,angle,phase:i*1.13,radius:.78+random(i+179)*.12};
+      stone.userData.dragItem=gem;
+      gems.push(gem);
     }
+
+    const dragItems=[...tiles,...innerStones,...gems];
+    const raycastMeshes=dragItems.map(item=>item.stone);
+    const raycaster=new THREE.Raycaster();
+    const pointer=new THREE.Vector2();
+    const dragPlane=new THREE.Plane();
+    const dragNormal=new THREE.Vector3();
+    const dragIntersection=new THREE.Vector3();
+    const dragWorldPosition=new THREE.Vector3();
+    const returningStones=new Map();
+    const collisionStates=new Map(dragItems.map(item=>[item,{
+      offset:new THREE.Vector3(),
+      velocity:new THREE.Vector3(),
+      target:new THREE.Vector3()
+    }]));
+    const collisionDelta=new THREE.Vector3();
+    let activeDrag=null;
 
     const orbitLines=[];
     const unitCircle=new THREE.EllipseCurve(0,0,1,1,0,Math.PI*2,false,0).getPoints(240);
-    for(const scale of [1,.84,.64]){
+    const orbitScales=compactLayout?[]:[1,.84,.64];
+    for(const scale of orbitScales){
       const points=unitCircle.map(point=>new THREE.Vector3(
         point.x,point.y*Math.cos(orbitTilt),point.y*Math.sin(orbitTilt)
       ));
@@ -197,13 +222,21 @@
       orbitLines.push({line,scale});
     }
 
-    const dustCount=compactLayout?42:180;
+    const dustCount=compactLayout?12:180;
     const dustPositions=new Float32Array(dustCount*3);
     const dustOrbit=[];
     for(let i=0;i<dustCount;i++){
-      const angle=random(i+191)*Math.PI*2;
-      const radius=.91+random(i+223)*.22;
-      dustOrbit.push({angle,radius});
+      if(compactLayout){
+        dustOrbit.push({
+          x:(random(i+191)-.5)*2.5,
+          y:(random(i+223)-.5)*2.3,
+          z:(random(i+251)-.5)*.45
+        });
+      }else{
+        const angle=random(i+191)*Math.PI*2;
+        const radius=.91+random(i+223)*.22;
+        dustOrbit.push({angle,radius});
+      }
     }
     const dustGeometry=new THREE.BufferGeometry();
     dustGeometry.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
@@ -219,6 +252,48 @@
     let introStartedAt=null;
     let pointerX=0,targetX=0;
     let ready=false,contextLost=false;
+    function positionItem(item,x,y,z){
+      if(activeDrag&&activeDrag.item===item)return;
+      const returning=returningStones.get(item);
+      if(returning){
+        const progress=Math.min((performance.now()-returning.started)/760,1);
+        const eased=progress*progress*(3-2*progress);
+        item.group.position.set(
+          returning.from.x+(x-returning.from.x)*eased,
+          returning.from.y+(y-returning.from.y)*eased,
+          returning.from.z+(z-returning.from.z)*eased
+        );
+        if(progress>=1)returningStones.delete(item);
+      }else{
+        item.group.position.set(x,y,z);
+      }
+      item.group.position.add(collisionStates.get(item).offset);
+    }
+    function updateStoneContacts(){
+      collisionStates.forEach(state=>state.target.set(0,0,0));
+      if(!activeDrag)return;
+      const dragged=activeDrag.item;
+      const draggedRadius=Math.max(dragged.baseScale.x,dragged.baseScale.y,dragged.baseScale.z)*1.12;
+      for(const item of dragItems){
+        if(item===dragged)continue;
+        const state=collisionStates.get(item);
+        collisionDelta.copy(item.group.position).sub(dragged.group.position);
+        const distance=collisionDelta.length();
+        const itemRadius=Math.max(item.baseScale.x,item.baseScale.y,item.baseScale.z)*1.12;
+        const overlap=draggedRadius+itemRadius-distance;
+        if(overlap>0){
+          if(distance>0)collisionDelta.multiplyScalar(1/distance);
+          else collisionDelta.set(1,0,0);
+          state.target.copy(collisionDelta).multiplyScalar(overlap);
+        }
+      }
+    }
+    function hasCollisionMotion(){
+      for(const state of collisionStates.values()){
+        if(state.target.lengthSq()>.000001||state.offset.lengthSq()>.000001||state.velocity.lengthSq()>.000001)return true;
+      }
+      return false;
+    }
     function entryProgress(delay){
       if(reduced.matches)return 1;
       if(introStartedAt===null)return 0;
@@ -236,36 +311,41 @@
       const radiusY=Math.min(2.42,verticalView*verticalOrbitScale);
       orbitLines.forEach(({line,scale})=>line.scale.set(radiusX*scale,radiusY*scale,radiusY*scale));
       const dustAttribute=dustGeometry.attributes.position;
-      dustOrbit.forEach(({angle,radius},index)=>{
-        const ringRadius=radius*1.04;
-        dustAttribute.setXYZ(
-          index,
-          Math.cos(angle)*radiusX*ringRadius,
-          Math.sin(angle)*radiusY*ringRadius*Math.cos(orbitTilt),
-          Math.sin(angle)*radiusY*ringRadius*Math.sin(orbitTilt)
-        );
+      dustOrbit.forEach((point,index)=>{
+        if(compactLayout){
+          dustAttribute.setXYZ(index,point.x*radiusX,point.y*radiusY,point.z);
+        }else{
+          const ringRadius=point.radius*1.04;
+          dustAttribute.setXYZ(
+            index,
+            Math.cos(point.angle)*radiusX*ringRadius,
+            Math.sin(point.angle)*radiusY*ringRadius*Math.cos(orbitTilt),
+            Math.sin(point.angle)*radiusY*ringRadius*Math.sin(orbitTilt)
+          );
+        }
       });
       dustAttribute.needsUpdate=true;
-      tiles.forEach(tile=>{
+      tiles.forEach((tile,index)=>{
         const a=tile.angle;
-        tile.group.position.set(
-          Math.cos(a)*radiusX*tile.radius,
-          Math.sin(a)*radiusY*tile.radius*Math.cos(orbitTilt),
-          Math.sin(a)*radiusY*tile.radius*Math.sin(orbitTilt)
+        const mobilePosition=mobileStonePositions[index];
+        positionItem(tile,
+          compactLayout?mobilePosition[0]*radiusX:Math.cos(a)*radiusX*tile.radius,
+          compactLayout?mobilePosition[1]*radiusY:Math.sin(a)*radiusY*tile.radius*Math.cos(orbitTilt),
+          compactLayout?0:Math.sin(a)*radiusY*tile.radius*Math.sin(orbitTilt)
         );
         tile.group.rotation.set(0,0,0);
       });
       innerStones.forEach(stone=>{
         const radiusX=Math.min(4.05,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*camera.aspect*horizontalOrbitScale);
         const radiusY=Math.min(2.42,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*verticalOrbitScale);
-        stone.group.position.set(
+        positionItem(stone,
           Math.cos(stone.angle)*radiusX*stone.radius,
           Math.sin(stone.angle)*radiusY*stone.radius*Math.cos(orbitTilt),
           Math.sin(stone.angle)*radiusY*stone.radius*Math.sin(orbitTilt)
         );
       });
       gems.forEach(item=>{
-        item.group.position.set(
+        positionItem(item,
           Math.cos(item.angle)*radiusX*item.radius,
           Math.sin(item.angle)*radiusY*item.radius*Math.cos(orbitTilt),
           Math.sin(item.angle)*radiusY*item.radius*Math.sin(orbitTilt)
@@ -277,53 +357,60 @@
       const time=elapsed;
       const drift=window.worldPaused||reduced.matches?0:time;
       tiles.forEach((tile,index)=>{
-        const angle=tile.angle-drift*.024;
+        const angle=tile.angle-drift*.045;
         const entry=entryProgress(index*.022);
         const radiusX=Math.min(4.05,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*camera.aspect*horizontalOrbitScale);
         const radiusY=Math.min(2.42,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*verticalOrbitScale);
+        const mobilePosition=mobileStonePositions[index];
         const entryRadius=.08+entry*(tile.radius-.08);
-        tile.group.position.x=Math.cos(angle)*radiusX*entryRadius;
-        tile.group.position.y=Math.sin(angle)*radiusY*entryRadius*Math.cos(orbitTilt);
-        tile.group.position.z=Math.sin(angle)*radiusY*entryRadius*Math.sin(orbitTilt);
+        positionItem(
+          tile,
+          compactLayout?mobilePosition[0]*radiusX+Math.cos(drift*.42+tile.phase)*.035*entry:Math.cos(angle)*radiusX*entryRadius,
+          compactLayout?mobilePosition[1]*radiusY+Math.sin(drift*.5+tile.phase)*.035*entry:Math.sin(angle)*radiusY*entryRadius*Math.cos(orbitTilt),
+          compactLayout?Math.sin(drift*.4+tile.phase)*.06*entry:Math.sin(angle)*radiusY*entryRadius*Math.sin(orbitTilt)
+        );
         tile.stone.rotation.set(
-          tile.rotation.x+drift*.07,
-          tile.rotation.y+drift*.11,
-          tile.rotation.z+drift*.05
+          tile.rotation.x+drift*.1,
+          tile.rotation.y+drift*.14,
+          tile.rotation.z+drift*.07
         );
         tile.stone.scale.copy(tile.baseScale).multiplyScalar(.001+entry*.999);
       });
       innerStones.forEach((stone,index)=>{
-        const angle=stone.angle-drift*.038;
+        const angle=stone.angle-drift*.06;
         const entry=entryProgress(.12+index*.032);
         const radiusX=Math.min(4.05,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*camera.aspect*horizontalOrbitScale);
         const radiusY=Math.min(2.42,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*verticalOrbitScale);
         const entryRadius=.12+entry*(stone.radius-.12);
-        stone.group.position.set(
+        positionItem(
+          stone,
           Math.cos(angle)*radiusX*entryRadius,
           Math.sin(angle)*radiusY*entryRadius*Math.cos(orbitTilt),
           Math.sin(angle)*radiusY*entryRadius*Math.sin(orbitTilt)
         );
         stone.stone.rotation.set(
-          stone.rotation.x+drift*.12,
-          stone.rotation.y+drift*.16,
-          stone.rotation.z+drift*.08
+          stone.rotation.x+drift*.15,
+          stone.rotation.y+drift*.2,
+          stone.rotation.z+drift*.1
         );
         stone.stone.scale.copy(stone.baseScale).multiplyScalar(.001+entry*.999);
       });
       gems.forEach((item,index)=>{
-        const angle=item.angle-drift*.034;
+        const angle=item.angle-drift*.052;
         const entry=entryProgress(.2+index*.035);
         const radiusX=Math.min(4.05,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*camera.aspect*horizontalOrbitScale);
         const radiusY=Math.min(2.42,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*verticalOrbitScale);
         const entryRadius=.1+entry*(item.radius-.1);
-        item.group.position.set(
+        positionItem(
+          item,
           Math.cos(angle)*radiusX*item.radius*entryRadius,
           Math.sin(angle)*radiusY*item.radius*entryRadius*Math.cos(orbitTilt),
           Math.sin(angle)*radiusY*item.radius*entryRadius*Math.sin(orbitTilt)
         );
-        item.stone.rotation.set(drift*.09+item.phase,drift*.12, item.phase+drift*.05);
+        item.stone.rotation.set(drift*.11+item.phase,drift*.15, item.phase+drift*.07);
         item.stone.scale.copy(item.baseScale).multiplyScalar(.001+entry*.999);
       });
+      updateStoneContacts();
       composition.rotation.y=pointerX*.04;
       composition.rotation.x=0;
       composition.rotation.z=0;
@@ -345,9 +432,22 @@
       const dt=Math.min((now-last)/1000,.05);
       last=now;
       if(!window.worldPaused&&!reduced.matches)elapsed+=dt;
-      pointerX+=(targetX-pointerX)*(1-Math.exp(-4*dt));
-      if(now-lastDraw>=1000/30){lastDraw=now;draw();}
-      if(!window.worldPaused&&!reduced.matches||Math.abs(pointerX-targetX)>.001){
+      pointerX+=(targetX-pointerX)*(1-Math.exp(-6*dt));
+      if(activeDrag){
+        activeDrag.item.group.position.lerp(activeDrag.targetPosition,1-Math.exp(-24*dt));
+      }
+      collisionStates.forEach(state=>{
+        collisionDelta.copy(state.target).sub(state.offset);
+        state.velocity.addScaledVector(collisionDelta,64*dt);
+        state.velocity.multiplyScalar(Math.exp(-16*dt));
+        state.offset.addScaledVector(state.velocity,dt);
+        if(state.target.lengthSq()<.000001&&state.offset.lengthSq()<.000001&&state.velocity.lengthSq()<.000001){
+          state.offset.set(0,0,0);
+          state.velocity.set(0,0,0);
+        }
+      });
+      if(now-lastDraw>=1000/60){lastDraw=now;draw();}
+      if(!window.worldPaused&&!reduced.matches||Math.abs(pointerX-targetX)>.001||returningStones.size>0||activeDrag||hasCollisionMotion()){
         raf=requestAnimationFrame(tick);
       }
     }
@@ -357,19 +457,87 @@
       last=performance.now();
       if(!document.hidden&&!contextLost){
         draw();
-        if(!window.worldPaused&&!reduced.matches)raf=requestAnimationFrame(tick);
+        if(!window.worldPaused&&!reduced.matches||returningStones.size>0||activeDrag||hasCollisionMotion())raf=requestAnimationFrame(tick);
       }
     }
     document.addEventListener('graffiti:experience-start',()=>{
       introStartedAt=elapsed;
       start();
     });
-    mount.addEventListener('pointermove',event=>{
+    function updatePointer(event){
       const rect=mount.getBoundingClientRect();
-      targetX=((event.clientX-rect.left)/rect.width-.5)*2;
-      if(!window.worldPaused&&!raf)start();
+      if(!rect.width||!rect.height)return;
+      pointer.set(
+        ((event.clientX-rect.left)/rect.width)*2-1,
+        1-((event.clientY-rect.top)/rect.height)*2
+      );
+      targetX=pointer.x;
+    }
+    mount.addEventListener('pointerdown',event=>{
+      if(event.button!==0&&event.pointerType==='mouse')return;
+      updatePointer(event);
+      raycaster.setFromCamera(pointer,camera);
+      composition.updateMatrixWorld(true);
+      const hit=raycaster.intersectObjects(raycastMeshes,false)[0];
+      if(!hit)return;
+      const item=hit.object.userData.dragItem;
+      if(!item)return;
+      item.group.getWorldPosition(dragWorldPosition);
+      camera.getWorldDirection(dragNormal);
+      dragPlane.setFromNormalAndCoplanarPoint(dragNormal,dragWorldPosition);
+      if(!raycaster.ray.intersectPlane(dragPlane,dragIntersection))return;
+      composition.worldToLocal(dragIntersection);
+      returningStones.delete(item);
+      const collisionState=collisionStates.get(item);
+      collisionState.offset.set(0,0,0);
+      collisionState.velocity.set(0,0,0);
+      collisionState.target.set(0,0,0);
+      activeDrag={
+        item,
+        pointerId:event.pointerId,
+        offset:item.group.position.clone().sub(dragIntersection),
+        targetPosition:item.group.position.clone()
+      };
+      mount.classList.add('is-stone-dragging');
+      mount.classList.remove('is-stone-hovered');
+      renderer.domElement.setPointerCapture(event.pointerId);
+      event.preventDefault();
     });
-    mount.addEventListener('pointerleave',()=>{targetX=0;if(!raf)start();});
+    mount.addEventListener('pointermove',event=>{
+      updatePointer(event);
+      if(activeDrag&&activeDrag.pointerId===event.pointerId){
+        raycaster.setFromCamera(pointer,camera);
+        if(raycaster.ray.intersectPlane(dragPlane,dragIntersection)){
+          composition.updateMatrixWorld(true);
+          composition.worldToLocal(dragIntersection);
+          activeDrag.targetPosition.copy(dragIntersection.add(activeDrag.offset));
+        }
+      }else if(!activeDrag){
+        raycaster.setFromCamera(pointer,camera);
+        composition.updateMatrixWorld(true);
+        mount.classList.toggle('is-stone-hovered',raycaster.intersectObjects(raycastMeshes,false).length>0);
+      }
+      if(!raf)start();
+    });
+    function finishDrag(event){
+      if(!activeDrag||activeDrag.pointerId!==event.pointerId)return;
+      returningStones.set(activeDrag.item,{
+        from:activeDrag.item.group.position.clone(),
+        started:performance.now()
+      });
+      collisionStates.get(activeDrag.item).target.set(0,0,0);
+      activeDrag=null;
+      mount.classList.remove('is-stone-dragging');
+      if(!raf)start();
+    }
+    mount.addEventListener('pointerup',finishDrag);
+    mount.addEventListener('pointercancel',finishDrag);
+    mount.addEventListener('lostpointercapture',finishDrag);
+    mount.addEventListener('pointerleave',()=>{
+      if(!activeDrag)mount.classList.remove('is-stone-hovered');
+      targetX=0;
+      if(!raf)start();
+    });
     window.addEventListener('world-motion',start);
     reduced.addEventListener('change',start);
     document.addEventListener('visibilitychange',start);

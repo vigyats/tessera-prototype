@@ -455,16 +455,16 @@ body.homepage-theme .art-viewport{isolation:isolate}
 
 /* A tactile archive reveal. */
 .homepage-theme #world{transition:opacity .3s ease}
-.theme-memory-veil{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#061012a6 0,#03090cbd 68%,#020609dd 100%);opacity:0;transition:opacity .55s ease}
+.theme-memory-veil{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#000000ed 0,#000000f5 68%,#000000fc 100%);opacity:0;transition:opacity .55s ease}
 .homepage-theme.archive-active .theme-memory-veil{opacity:1}
-.scene-facets{pointer-events:auto}
+.scene-facets{pointer-events:auto;filter:brightness(.62)}
 .scene-facets .facet[data-theme-key]{cursor:pointer;pointer-events:visiblePainted;transform-box:fill-box;transform-origin:center;transition:fill .35s ease,stroke .35s ease,filter .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
 .scene-facets .facet[data-theme-key]:hover,.scene-facets .facet[data-theme-key]:focus-visible,.scene-facets .facet[data-theme-key].is-selected{fill:#010305!important;stroke:#e0bc68!important;stroke-width:3!important;filter:drop-shadow(0 0 9px #d1a342b3);transform:scale(1.13);outline:none}
 .scene-facets .facet[data-theme-key]:focus-visible{stroke:#fff1b8!important;stroke-width:4!important}
 .homepage-theme.archive-active .scene-facets:not(.scene-facets--active){opacity:.12;filter:grayscale(1) brightness(.42)}
 .scene-facets.scene-facets--active{opacity:1;filter:drop-shadow(0 0 18px #dca53b99)}
 .scene-facets.scene-facets--active .facet[data-theme-key]:not(.is-selected){fill:#030708!important;stroke:#c3a45fbb}
-.theme-memory-card{position:absolute;z-index:6;left:50%;top:50%;width:min(360px,calc(100% - 44px));box-sizing:border-box;padding:50px 30px 24px;transform:translate(-50%,-50%);border:1px solid #e0bd6c;background:linear-gradient(145deg,#03080afc,#050c0efc 63%,#080d0efc);box-shadow:0 24px 80px #000d,0 0 0 1px #e6c46b30,0 0 48px #c79a3c38,inset 0 0 30px #e8cb7c0c;backdrop-filter:blur(18px);text-align:left;color:#f5e9cf;pointer-events:auto;animation:archive-card-arrive .42s cubic-bezier(.16,.76,.25,1) both}
+.theme-memory-card{position:absolute;z-index:6;left:50%;top:50%;width:min(360px,calc(100% - 44px));box-sizing:border-box;padding:50px 30px 24px;transform:translate(-50%,-50%);border:1px solid #e0bd6c;background:linear-gradient(145deg,#03080a,#050c0e 63%,#080d0e);box-shadow:0 24px 80px #000d,0 0 0 1px #e6c46b30,0 0 48px #c79a3c38,inset 0 0 30px #e8cb7c0c;backdrop-filter:blur(18px);text-align:left;color:#f5e9cf;pointer-events:auto;animation:archive-card-arrive .42s cubic-bezier(.16,.76,.25,1) both}
 .theme-memory-card[hidden]{display:none}
 .theme-memory-card::before,.theme-memory-card::after{content:"";position:absolute;width:18px;height:18px;border-color:#f0ca70;border-style:solid;opacity:1}
 .theme-memory-card::before{top:-1px;left:-1px;border-width:1px 0 0 1px}

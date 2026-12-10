@@ -119,13 +119,13 @@
 <body class="about-page">
 
 <header>
-  <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home">
+  <a class="brand logo-frame" href="./" data-target="_self" aria-label="Graffiti home">
     <img src="./images/favicon.png" width="190" height="190" alt="Graffiti">
   </a>
 
   <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
     <ul class="site-nav-list">
-      <li><a href="./home.html" data-target="_self">Home</a></li>
+      <li><a href="./" data-target="_self">Home</a></li>
       <li><a href="about.html" data-target="_self">About</a></li>
       <li><a href="events.html" data-target="_self">Events</a></li>
       <li><a href="gallery.html" data-target="_self">Gallery</a></li>
@@ -176,45 +176,56 @@
   <!-- PAGE INDEX -->
 
   <nav class="about-index" aria-label="About this page">
-    <a href="#scit"><span>01</span> SCIT</a>
-    <a href="#festival"><span>02</span> GRAFFITI</a>
-    <a href="#tessera"><span>03</span> TESSERA</a>
+    <a href="#tessera"><span>01</span> TESSERA</a>
+    <a href="#scit"><span>02</span> SCIT</a>
+    <a href="#festival"><span>03</span> GRAFFITI</a>
     <a href="#team"><span>04</span> THE TEAM</a>
   </nav>
 
-  <!-- SCIT -->
+  <!-- TESSERA -->
+  <section class="about-tessera" id="tessera" aria-labelledby="tessera-title">
+    <div class="about-tessera-art">
+      <img src="./images/tessera.png" alt="" aria-hidden="true">
+    </div>
+    <div class="about-tessera-copy">
+      <h2 id="tessera-title">Say "hello" to <em>Tessera!</em></h2>
+      <blockquote>“Every Piece Shapes the picture”</blockquote>
+      <p>
+        Tessera is the spirit of this edition: different pieces,
+        each with its own color and character, finding their place
+        in something bigger. It reflects the people who make a
+        festival what it is.
+      </p>
+    </div>
+  </section>
 
+  <!-- SCIT -->
   <section class="about-section about-scit" id="scit" aria-labelledby="scit-title">
     <div class="about-section-content">
-
       <div class="about-section-heading">
         <div>
-          <h2 id="scit-title">Meet <em>SCIT.</em></h2>
+          <h2 id="scit-title">This is <em>SCIT.</em></h2>
         </div>
-
-        <a class="about-source-link" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer">
-          Explore SCIT <span aria-hidden="true">↗</span>
-        </a>
       </div>
 
       <div class="about-scit-grid">
-        <p>
-          Symbiosis Centre for Information Technology (SCIT) is a
-          constituent of Symbiosis International (Deemed University)
-          and a specialist IT business school. For more than 25 years,
-          it has brought technology and business together through
-          education, research and industry engagement, shaping
-          future-ready, value-based techno-managers.
+        <p class="about-section-lede">
+          Symbiosis Centre for Information Technology (SCIT), Pune, is where
+          Graffiti was born and where every edition comes to life on campus.
+          Its student community brings different interests and perspectives
+          together, turning the campus into a space for learning, collaboration,
+          and celebration. Every edition of Graffiti adds to that shared story,
+          showcasing the creativity and energy of the people who make SCIT a
+          community.
         </p>
-
-        <div class="about-fact-card">
-          <img src="./images/scit.png" alt="Symbiosis Centre for Information Technology" width="168" height="40">
-          <span class="about-fact-rule" aria-hidden="true"></span>
-          <strong>Technology <em>×</em> business</strong>
-          <small>SCIT's world is where Graffiti finds its home.</small>
-        </div>
+        <img
+          src="./images/scit.png"
+          alt="Symbiosis Centre for Information Technology"
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
       </div>
-
     </div>
   </section>
 
@@ -254,29 +265,6 @@
       </div>
 
     </div>
-  </section>
-
-  <!-- TESSERA -->
-
-  <section class="about-tessera" id="tessera" aria-labelledby="tessera-title">
-
-    <div class="about-tessera-art">
-      <img src="./images/tessera.png" alt="" aria-hidden="true">
-    </div>
-
-    <div class="about-tessera-copy">
-      <h2 id="tessera-title">Say hello to <em>Tessera.</em></h2>
-
-      <blockquote>“Every Piece Shapes the picture”</blockquote>
-
-      <p>
-        Tessera is the spirit of this edition: different pieces,
-        each with its own color and character, finding their place
-        in something bigger. It reflects the people who make a
-        festival what it is.
-      </p>
-    </div>
-
   </section>
 
   <!-- TEAM -->
@@ -325,7 +313,6 @@
             <div>
               <h4>Harsh Kumar Jain</h4>
               <p>Sponsorship</p>
-
               <div class="team-member-links">
                 <a href="tel:+918169125461">Call +91 81691 25461</a>
               </div>
@@ -342,7 +329,6 @@
             <div>
               <h4>Ishwari Deshmukh</h4>
               <p>Events, Creatives &amp; Web &amp; Media</p>
-
               <div class="team-member-links">
                 <a href="tel:+918010591120">Call +91 8010591120</a>
               </div>
@@ -451,7 +437,7 @@
                 </span>
                 <div>
                   <h4>Anushka Sinha</h4>
-                  <p>Core Team · PR</p>
+                  <p>PR</p>
                 </div>
               </article>
 
@@ -461,7 +447,7 @@
                 </span>
                 <div>
                   <h4>Jahanvi Rawat</h4>
-                  <p>Core Team · PR</p>
+                  <p>PR</p>
                 </div>
               </article>
 
@@ -471,7 +457,7 @@
                 </span>
                 <div>
                   <h4>Krishna Chinchmalatpure</h4>
-                  <p>Core Team · PR</p>
+                  <p>PR</p>
                 </div>
               </article>
 
@@ -481,7 +467,7 @@
                 </span>
                 <div>
                   <h4>Vivek Bhatt</h4>
-                  <p>Core Team · PR</p>
+                  <p>PR</p>
                 </div>
               </article>
 
@@ -504,7 +490,7 @@
                 </span>
                 <div>
                   <h4>Aastha Singh</h4>
-                  <p>Core Team · Sponsorship</p>
+                  <p>Sponsorship</p>
                 </div>
               </article>
 
@@ -514,7 +500,7 @@
                 </span>
                 <div>
                   <h4>Purvesh Sahane</h4>
-                  <p>Core Team · Sponsorship</p>
+                  <p>Sponsorship</p>
                 </div>
               </article>
 
@@ -524,7 +510,7 @@
                 </span>
                 <div>
                   <h4>Pranjal Singh</h4>
-                  <p>Core Team · Sponsorship</p>
+                  <p>Sponsorship</p>
                 </div>
               </article>
 
@@ -534,7 +520,7 @@
                 </span>
                 <div>
                   <h4>Ana Dhun</h4>
-                  <p>Core Team · Sponsorship</p>
+                  <p>Sponsorship</p>
                 </div>
               </article>
 
@@ -557,7 +543,7 @@
                 </span>
                 <div>
                   <h4>Deepraj Roy</h4>
-                  <p>Core Team · Web &amp; Media</p>
+                  <p>Web &amp; Media</p>
                 </div>
               </article>
 
@@ -567,7 +553,7 @@
                 </span>
                 <div>
                   <h4>Mohd Farzeen Rais</h4>
-                  <p>Core Team · Web &amp; Media</p>
+                  <p>Web &amp; Media</p>
                 </div>
               </article>
 
@@ -577,7 +563,7 @@
                 </span>
                 <div>
                   <h4>Sanvi Tayade</h4>
-                  <p>Core Team · Web &amp; Media</p>
+                  <p>Web &amp; Media</p>
                 </div>
               </article>
 
@@ -587,7 +573,7 @@
                 </span>
                 <div>
                   <h4>Vigyat Singh</h4>
-                  <p>Core Team · Web &amp; Media</p>
+                  <p>Web &amp; Media</p>
                 </div>
               </article>
 
@@ -610,7 +596,7 @@
                 </span>
                 <div>
                   <h4>Madhumitha S R</h4>
-                  <p>Core Team · Creatives</p>
+                  <p>Creatives</p>
                 </div>
               </article>
 
@@ -620,7 +606,7 @@
                 </span>
                 <div>
                   <h4>Rutuja Dasharath Rode</h4>
-                  <p>Core Team · Creatives</p>
+                  <p>Creatives</p>
                 </div>
               </article>
 
@@ -630,7 +616,7 @@
                 </span>
                 <div>
                   <h4>Mohak Pal</h4>
-                  <p>Core Team · Creatives</p>
+                  <p>Creatives</p>
                 </div>
               </article>
 
@@ -653,7 +639,7 @@
                 </span>
                 <div>
                   <h4>Garima Suneja</h4>
-                  <p>Core Team · Events</p>
+                  <p>Events</p>
                 </div>
               </article>
 
@@ -663,7 +649,7 @@
                 </span>
                 <div>
                   <h4>Tirtharaj Mandal</h4>
-                  <p>Core Team · Events</p>
+                  <p>Events</p>
                 </div>
               </article>
 

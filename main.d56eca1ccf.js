@@ -96,8 +96,8 @@
     'theme-03':{
       year:'2026',
       chapter:'MOVING TOWARDS THE GOLDEN ERA',
-      title:'Alchmy',
-      description:'“Alchmy” looks towards a golden era for Graffiti.',
+      title:'Alchemy',
+      description:'“Alchemy” looks towards a golden era for Graffiti.',
       archiveUrl:'https://web.archive.org/web/20251213192045/https://graffiti.scit.edu/'
     },
     'theme-04':{

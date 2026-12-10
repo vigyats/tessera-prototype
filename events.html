@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0d11">
 <meta name="description" content="Events at Graffiti 2027, SCIT's techno-management fest.">
 <title>Events · Graffiti 2027</title>
-<link rel="icon" href="./images/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap"><link rel="stylesheet" href="./style.css?v=events-clean-1"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./events-games.js?v=events-glass-1"></script>
+<link rel="icon" href="./images/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap"><link rel="stylesheet" href="./style.css?v=events-clean-1"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./events-games.js?v=immersive-games-1"></script>
 <style>
 :root{--sp-black:#040508;--sp-surface:#0a0d16;--sp-surface-2:#0d1120;--sp-line:rgba(148,178,230,0.13);--sp-line-strong:rgba(148,178,230,0.28);--sp-text:#eef2f8;--sp-muted:#8b93a7;--sp-dim:#5b6373;--sp-accent:#7dd3ff;--sp-accent-deep:#3b82c4;--sp-gold:#d9b96a;--sp-gold-soft:#a98d55}
 body.events-page{background:var(--sp-black);color:var(--sp-text);overflow-x:hidden}
@@ -66,27 +66,28 @@ body.events-page .site-nav-list a.is-active{color:var(--sp-accent)}
 .orbit-ring.r1{width:420px;height:420px}
 .orbit-ring.r2{display:none}
 
-/* each orbiting logo — single ring, 12 items, 32s */
+/* each orbiting logo — single ring, 13 evenly spaced items */
 .orbit-item{
   position:absolute;
   top:50%;left:50%;
   transform-origin:0 0;
-  animation:orbit-spin 72s linear infinite;
+  animation:orbit-spin 78s linear infinite;
   pointer-events:none;
   --r:210px
 }
-.orbit-item:nth-child(3) {animation-delay:0s}
-.orbit-item:nth-child(4) {animation-delay:-6s}
-.orbit-item:nth-child(5) {animation-delay:-12s}
-.orbit-item:nth-child(6) {animation-delay:-18s}
-.orbit-item:nth-child(7) {animation-delay:-24s}
-.orbit-item:nth-child(8) {animation-delay:-30s}
-.orbit-item:nth-child(9) {animation-delay:-36s}
-.orbit-item:nth-child(10){animation-delay:-42s}
-.orbit-item:nth-child(11){animation-delay:-48s}
-.orbit-item:nth-child(12){animation-delay:-54s}
-.orbit-item:nth-child(13){animation-delay:-60s}
-.orbit-item:nth-child(14){animation-delay:-66s}
+.orbit-item:nth-child(2) {animation-delay:0s}
+.orbit-item:nth-child(3) {animation-delay:-6s}
+.orbit-item:nth-child(4) {animation-delay:-12s}
+.orbit-item:nth-child(5) {animation-delay:-18s}
+.orbit-item:nth-child(6) {animation-delay:-24s}
+.orbit-item:nth-child(7) {animation-delay:-30s}
+.orbit-item:nth-child(8) {animation-delay:-36s}
+.orbit-item:nth-child(9) {animation-delay:-42s}
+.orbit-item:nth-child(10){animation-delay:-48s}
+.orbit-item:nth-child(11){animation-delay:-54s}
+.orbit-item:nth-child(12){animation-delay:-60s}
+.orbit-item:nth-child(13){animation-delay:-66s}
+.orbit-item:nth-child(14){animation-delay:-72s}
 @keyframes orbit-spin{from{transform:rotate(0deg) translateX(var(--r)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
 
 /* the actual logo pill inside each arm */
@@ -119,8 +120,8 @@ body.events-page .site-nav-list a.is-active{color:var(--sp-accent)}
 .hero-content{display:flex;flex-direction:column;gap:16px}
 .eyebrow{display:flex;align-items:center;gap:12px;font:600 9px var(--mono);letter-spacing:3px;color:var(--sp-accent);text-transform:uppercase}
 .eyebrow::before{content:'';width:22px;height:1px;background:var(--sp-accent);opacity:0.7}
-h1{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);letter-spacing:-1px;color:var(--sp-text)}
-h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);letter-spacing:-1px;display:inline}
+h1{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);letter-spacing:-1px;color:var(--sp-text)}
+h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);letter-spacing:-1px;display:inline}
 
 .events-hero-button{display:inline-flex;align-items:center;gap:10px;width:fit-content;padding:13px 26px;border:0;background:var(--sp-text);color:var(--sp-black);font:700 9px var(--mono);letter-spacing:2px;text-transform:uppercase;border-radius:4px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s}
 .events-hero-button:hover{transform:translateY(-2px);background:#fff;box-shadow:0 14px 34px rgba(125,211,255,0.22)}
@@ -163,7 +164,7 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
 .event-card{
   position:relative;isolation:isolate;
   display:flex;flex-direction:column;
-  height:auto;min-height:340px;
+  height:470px;min-height:470px;
   border:1px solid rgba(255,255,255,0.1);
   border-radius:20px;
   background:rgba(10,14,26,0.45);
@@ -274,6 +275,8 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
 .event-card-body{
   padding:16px 20px 20px;
   display:flex;flex-direction:column;gap:8px;
+  flex:1;
+  min-height:0;
   position:relative;z-index:3
 }
 .card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none;padding-bottom:6px}
@@ -286,40 +289,20 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
 .event-card--diplomacy .event-card-category::before,.event-card--adventure .event-card-category::before{background:#ffc46e}
 .event-card h4{font:700 clamp(18px,2vw,22px)/1.25 var(--sans);color:var(--sp-text);letter-spacing:-0.4px;margin:0;flex:1}
 .card-toggle{
-  flex-shrink:0;width:26px;height:26px;border-radius:50%;
-  border:1px solid rgba(255,255,255,0.1);
-  background:transparent;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;line-height:1;color:var(--sp-dim);
-  transition:transform .35s cubic-bezier(0.4,0,0.2,1),
-             border-color .3s ease,
-             color .3s ease
+  display:none
 }
-.event-card.is-open .card-toggle{
-  transform:rotate(180deg);
-  border-color:rgba(255,255,255,0.22);
-  color:var(--sp-text)
-}
-/* collapsed / expanded description */
 .card-desc{
   display:grid;
-  grid-template-rows:0fr;
-  opacity:0;
-  transition:grid-template-rows .38s cubic-bezier(0.4,0,0.2,1),
-             opacity .3s ease
-}
-.card-desc > p{
-  overflow:hidden;
-  font-size:13px;line-height:1.75;color:var(--sp-muted);margin:0;
-  padding-top:0;
-  transition:padding-top .38s cubic-bezier(0.4,0,0.2,1)
-}
-.event-card.is-open .card-desc{
   grid-template-rows:1fr;
+  min-height:105px;
+  max-height:105px;
   opacity:1
 }
-.event-card.is-open .card-desc > p{
-  padding-top:10px
+.card-desc > p{
+  overflow:auto;
+  font-size:13px;line-height:1.75;color:#fff;margin:0;
+  padding-top:10px;
+  scrollbar-width:thin
 }
 .event-join-btn{
   display:inline-flex;align-items:center;gap:8px;
@@ -327,7 +310,7 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
   color:var(--sp-accent);font:700 9px var(--mono);letter-spacing:2px;
   text-transform:uppercase;text-decoration:none;
   transition:gap .25s,color .25s;
-  margin-top:4px
+  margin-top:auto
 }
 .event-join-btn:hover{gap:14px;color:#b8e6ff}
 
@@ -340,8 +323,8 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
 .event-card--flagship .event-join-btn{color:var(--sp-gold)}
 .event-card--flagship .event-join-btn:hover{color:#f2ddb0}
 .event-card--flagship h4{background:linear-gradient(90deg,#f2e2b6,#d9b96a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.event-card--flagship .card-toggle{border-color:rgba(217,185,106,0.25)}
-.event-card--flagship.is-open .card-toggle{background:rgba(217,185,106,0.12);color:#d9b96a}
+.event-card--flagship .event-card-media{height:270px}
+.event-card--flagship .event-card-media .event-logo{position:absolute;top:60%;left:50%;width:250px;height:250px;max-width:95%;max-height:95%;object-fit:contain;object-position:center;transform:translate(-50%,-50%)}
 
 /* wing-shine SVG overlay for flagship */
 .logo-wing-shine{
@@ -375,7 +358,7 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
 .arcade{position:relative;z-index:1;padding:clamp(48px,7vw,110px) clamp(20px,5vw,64px) 90px}
 .arcade-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--sp-line);margin-bottom:28px}
 .arcade-heading p{font-size:14px;color:var(--sp-muted);max-width:540px;margin:10px 0 0}
-.arcade-console{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.arcade-console{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .arcade-game{position:relative;isolation:isolate;padding:28px;border:1px solid var(--sp-line);border-radius:14px;background:var(--sp-surface)}
 .game-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .game-topline span{font:600 9px var(--mono);letter-spacing:2px;color:var(--sp-dim);text-transform:uppercase}
@@ -390,12 +373,6 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
 .arcade-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border:0;background:var(--sp-text);color:var(--sp-black);font:700 10px var(--mono);letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .arcade-button:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(125,211,255,0.22)}
 .game-feedback{min-height:20px;font:600 11px var(--mono);color:var(--sp-accent);margin-top:12px}
-.player-name-field{display:grid;gap:7px;min-width:190px;color:var(--sp-gold-soft);font:600 8px var(--mono);letter-spacing:2px;text-transform:uppercase}
-.player-name-field input{width:100%;min-height:40px;padding:0 12px;border:1px solid var(--sp-line-strong);border-radius:4px;background:var(--sp-surface-2);color:var(--sp-text);font:500 13px var(--sans)}
-.player-name-field input::placeholder{color:var(--sp-dim)}
-.player-name-field input:focus{border-color:var(--sp-accent);outline:2px solid rgba(125,211,255,0.25);outline-offset:2px}
-.arcade-storage-status{min-height:16px;margin:13px 0;color:var(--sp-dim);font:400 9px/1.5 var(--mono);letter-spacing:1px}
-.leaderboard-game{display:block;margin-top:3px;color:var(--sp-dim);font:600 8px var(--mono);letter-spacing:1px}
 .match-board{position:relative;width:100%;min-height:320px;background:var(--sp-surface-2);border:1px solid var(--sp-line);border-radius:10px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:7px;padding:20px;color:var(--sp-dim);font:10px var(--mono)}
 .match-board:not(:has(.match-tile))::after{content:'TILES APPEAR HERE';letter-spacing:2px}
 .match-tile{position:relative;display:grid;place-items:center;aspect-ratio:1;min-width:58px;max-width:70px;flex:0 1 64px;padding:0;border:1px solid var(--sp-line-strong);border-radius:6px;background:var(--sp-surface);color:var(--sp-muted);font:400 20px/1 var(--sans);cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease,opacity .16s ease}
@@ -410,28 +387,308 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
 .facet-violet{background:linear-gradient(140deg,#8566a8,#44345d);color:#f0d7ff}
 .facet-rose{background:linear-gradient(140deg,#bd6371,#663247);color:#ffe0e4}
 .facet-mint{background:linear-gradient(140deg,#6eaa7a,#30493c);color:#e0ffe0}
-.arcade-leaderboard{padding:28px;border:1px solid var(--sp-line);border-radius:14px;background:var(--sp-surface)}
-.leaderboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
-.leaderboard-heading h3{font:700 clamp(20px,2.4vw,26px)/1.2 var(--sans);color:var(--sp-text);margin:0 0 6px}
-.leaderboard-heading h3 em{font:400 1em/1 var(--tag);color:var(--sp-accent)}
-.leaderboard-heading p{font-size:11px;color:var(--sp-dim);margin:0}
-.leaderboard-empty{font-size:12px;color:var(--sp-dim);text-align:center;padding:40px 0}
-.leaderboard-list{display:flex;flex-direction:column;gap:8px}
-.leaderboard-row{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border:1px solid var(--sp-line);border-radius:8px;background:rgba(13,17,32,0.5)}
-.leaderboard-rank{font:600 11px var(--mono);color:var(--sp-accent)}
-.leaderboard-player{font:600 13px var(--sans);color:var(--sp-text);flex:1}
-.leaderboard-player small{font-size:9px;color:var(--sp-dim);display:block;margin-top:2px}
-.leaderboard-score{font:600 13px var(--mono);color:var(--sp-accent)}
+.match-result-dialog{width:min(460px,calc(100vw - 32px));max-width:460px;padding:0;border:1px solid var(--sp-line-strong);border-radius:16px;background:linear-gradient(145deg,#0d1722,#080b12);color:var(--sp-text);box-shadow:0 24px 90px rgba(0,0,0,.72),0 0 48px rgba(125,211,255,.12)}
+.match-result-dialog::backdrop{background:rgba(1,3,8,.78);backdrop-filter:blur(8px)}
+.match-result-content{padding:clamp(24px,6vw,36px);text-align:center}
+.match-result-kicker{color:var(--sp-accent);font:600 9px var(--mono);letter-spacing:3px}
+.match-result-content h3{margin:14px 0 8px;color:var(--sp-text);font:700 clamp(24px,6vw,32px)/1.2 var(--sans)}
+.match-result-copy{margin:0;color:var(--sp-muted);font-size:13px;line-height:1.6}
+.match-result-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 18px}
+.match-result-metric{padding:18px 10px;border:1px solid var(--sp-line);border-radius:10px;background:rgba(13,17,32,.72)}
+.match-result-metric span{display:block;margin-bottom:8px;color:var(--sp-dim);font:600 8px var(--mono);letter-spacing:2px}
+.match-result-metric strong{color:var(--sp-gold);font:700 clamp(22px,6vw,30px) var(--mono)}
+.match-result-download-status{min-height:18px;margin:0 0 16px;color:var(--sp-muted);font:10px/1.5 var(--mono)}
+.match-result-actions{display:flex;justify-content:center;gap:10px}
+.match-result-actions button{min-width:130px;padding:12px 16px;border:1px solid var(--sp-line-strong);border-radius:6px;font:700 9px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.match-result-download{background:var(--sp-text);color:var(--sp-black)}
+.match-result-close{background:transparent;color:var(--sp-text)}
+.match-result-actions button:focus-visible{outline:2px solid var(--sp-accent);outline-offset:3px}
+.mini-games-event-card{padding:0;border-color:rgba(103,210,134,.42);background:linear-gradient(145deg,rgba(17,58,35,.78),rgba(8,25,18,.76));color:var(--sp-text);font:inherit;text-align:left}
+.mini-games-event-card:hover{border-color:rgba(130,245,156,.72);box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 48px rgba(80,210,126,.14)}
+.mini-games-event-card:focus-visible{outline:3px solid var(--sp-accent);outline-offset:4px}
+.mini-games-event-card .event-card-media{background:radial-gradient(ellipse at center,rgba(55,160,91,.32),transparent 68%)}
+.mini-games-event-card .mini-games-logo{display:grid;place-items:center;width:185px;height:155px;max-width:92%;max-height:92%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.34,1.4,.64,1),filter .4s ease}
+.mini-games-event-card:hover .mini-games-logo{transform:scale(1.06);filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
+.mini-games-logo svg{width:100%;height:100%;overflow:visible}
+.mini-games-event-card .mini-games-title{margin:0;color:var(--sp-text);font:700 clamp(18px,2vw,22px)/1.25 var(--sans);letter-spacing:-.4px}
+.mini-games-event-card .card-desc>span{overflow:auto;padding-top:10px;color:#fff;font-size:13px;line-height:1.75;scrollbar-width:thin}
+.mini-games-event-card .event-card-category::before{background:#8eea9b}
+.mini-games-event-card .event-join-btn{color:#9df0a9}
+.mini-games-event-card .event-join-btn span{font-size:16px}
+.mini-ctf-event-card{border-color:rgba(229,58,66,.48);background:linear-gradient(145deg,rgba(79,20,28,.84),rgba(28,9,16,.82));color:var(--sp-text);text-decoration:none}
+.mini-ctf-event-card:hover{border-color:rgba(255,92,99,.82);box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 48px rgba(225,45,58,.2)}
+.mini-ctf-event-card:focus-visible{outline:3px solid #ff6b73;outline-offset:4px}
+.mini-ctf-event-card .event-card-media{background:radial-gradient(ellipse at center,rgba(205,37,51,.38),transparent 68%)}
+.mini-ctf-event-card .event-card-category::before{background:#ff505b}
+.mini-ctf-event-card .event-join-btn{color:#ff858b}
+.mini-ctf-event-card .event-join-btn:hover{color:#ffc1c4}
+.mini-ctf-logo{display:grid;place-items:center;width:185px;height:155px;max-width:92%;max-height:92%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.55));transition:transform .5s cubic-bezier(.34,1.4,.64,1),filter .4s ease}
+.mini-ctf-logo svg{width:100%;height:100%}
+.mini-ctf-event-card:hover .mini-ctf-logo{transform:scale(1.06);filter:drop-shadow(0 12px 30px rgba(255,65,80,.34))}
+.mini-games-dialog{width:min(1000px,calc(100vw - 28px));max-width:1000px;height:min(820px,calc(100vh - 28px));max-height:none;padding:8px;overflow:auto;border:8px solid #28382b;border-radius:14px;background:#101b12;color:#c9ffc7;box-shadow:inset 0 0 0 2px #101a10,0 28px 100px rgba(0,0,0,.8),0 0 42px rgba(91,220,117,.14)}
+.mini-games-dialog::backdrop{background:rgba(1,3,8,.82);backdrop-filter:blur(10px)}
+.mini-games-shell{position:relative;min-height:100%;padding:clamp(12px,2.4vw,22px);border:2px solid rgba(130,235,135,.38);background:radial-gradient(ellipse at 50% 0%,rgba(25,75,35,.35),transparent 58%),#071109;color:#c9ffc7;font-family:var(--mono)}
+.mini-games-shell::after{position:absolute;inset:0;z-index:10;border:1px solid rgba(153,255,146,.1);background:repeating-linear-gradient(0deg,rgba(151,255,154,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(151,255,154,.025) 0 1px,transparent 1px 5px);content:"";pointer-events:none}
+.mini-games-dialog button:focus-visible{outline:2px solid #aaff9c;outline-offset:3px}
+.mini-games-windowbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border:1px solid #527353;background:linear-gradient(90deg,#294b30,#172c1c);color:#e0ffe0;font:700 10px var(--mono);letter-spacing:1px}
+.mini-games-window-title{display:flex;align-items:center;gap:8px}
+.mini-games-window-icon{color:#a7ff9f;font-size:15px}
+.mini-games-close{display:grid;place-items:center;width:25px;height:24px;border:1px solid #83a982;border-radius:0;background:#142617;color:#d4ffd0;font:400 18px/1 var(--mono);cursor:pointer}
+.mini-games-toolbar{display:flex;align-items:center;gap:10px;min-height:38px;margin:10px 0;padding:7px 10px;border:1px solid rgba(114,221,122,.24);background:rgba(13,29,15,.9);color:#a9c7a6;font:9px var(--mono);letter-spacing:.5px}
+.mini-games-toolbar strong{color:#d4ffd0}
+.mini-games-breadcrumb{color:#5d8a5b}
+.mini-games-item-count{margin-left:auto;color:#84ba83}
+.mini-games-explorer{display:grid;grid-template-columns:154px minmax(0,1fr);gap:12px;min-height:420px}
+.mini-games-sidebar{display:flex;flex-direction:column;gap:10px;padding:14px 10px;border:1px solid rgba(114,221,122,.2);background:rgba(7,18,8,.88);color:#92b990;font:9px/1.5 var(--mono)}
+.mini-games-side-heading{margin-top:8px;color:#759774;font-weight:700;letter-spacing:1.5px}
+.mini-games-side-heading:first-child{margin-top:0}
+.mini-games-side-item{padding:7px 6px;border:1px solid transparent;white-space:nowrap}
+.mini-games-side-item.is-current{border-color:rgba(142,234,155,.35);background:rgba(67,131,62,.18);color:#d4ffd0}
+.mini-games-side-item small{float:right;color:#a6e39c}
+.mini-games-drive-meter{display:flex;gap:3px;margin-top:3px}
+.mini-games-drive-meter i{width:9px;height:9px;border:1px solid #7db67a;background:#9be585;box-shadow:0 0 5px rgba(142,234,155,.25)}
+.mini-games-drive-meter i:nth-child(n+7){background:#1c351d}
+.mini-games-drive-status{color:#8eea9b}
+.mini-games-main{min-width:0}
+.mini-games-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:2px 0 16px}
+.mini-games-header-copy{display:grid;gap:7px}
+.mini-games-kicker{color:#8eea9b;font:600 9px var(--mono);letter-spacing:2.5px}
+.mini-games-dialog h2{margin:0;color:#d4ffd0;font:700 clamp(22px,3vw,30px)/1.25 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.mini-games-menu[hidden],.mini-game-panel[hidden]{display:none}
+.mini-games-menu{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.mini-games-list-header,.mini-game-choice{display:grid;grid-template-columns:48px minmax(0,1fr) 100px 58px 62px;align-items:center;gap:10px}
+.mini-games-list-header{padding:8px 10px;border-bottom:1px solid rgba(114,221,122,.3);color:#78a875;font:700 8px var(--mono);letter-spacing:1.5px}
+.mini-game-choice{min-height:74px;padding:8px 10px;border:1px solid rgba(114,221,122,.24);border-radius:0;background:linear-gradient(90deg,rgba(15,35,17,.92),rgba(7,19,9,.92));box-shadow:2px 2px 0 rgba(0,0,0,.4);color:#c9ffc7;text-align:left;cursor:pointer;transition:background .18s,border-color .18s}
+.mini-game-choice:hover{border-color:rgba(142,234,155,.72);background:linear-gradient(90deg,rgba(35,70,34,.96),rgba(10,27,12,.98))}
+.mini-game-icon{display:grid;place-items:center;width:40px;height:40px;border:2px solid rgba(125,224,123,.4);border-radius:0;background:rgba(91,194,81,.08);color:#a7ff9f;font:400 24px/1 var(--mono);image-rendering:pixelated}
+.mini-game-choice-info{display:grid;gap:3px;min-width:0}
+.mini-game-number{color:#84ba83;font:600 8px var(--mono);letter-spacing:1.5px}
+.mini-game-choice strong{overflow:hidden;color:#d4ffd0;font:700 12px var(--mono);letter-spacing:.3px;text-overflow:ellipsis;white-space:nowrap}
+.mini-game-choice small{overflow:hidden;color:#93b896;font:400 9px/1.4 var(--mono);letter-spacing:.5px;text-overflow:ellipsis;white-space:nowrap}
+.mini-game-file-type,.mini-game-file-size,.mini-game-file-open{color:#86b986;font:8px var(--mono);letter-spacing:.4px}
+.mini-game-file-size{text-align:right}
+.mini-game-file-open{color:#aaff9c;text-align:right}
+.mini-game-panel[hidden]{display:none}
+.mini-game-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.mini-game-back{padding:9px 12px;border:2px solid rgba(114,221,122,.3);border-radius:0;background:#0b180c;color:#91c895;font:600 9px var(--mono);letter-spacing:1px}
+.mini-game-back:hover{border-color:rgba(142,234,155,.72);color:#d4ffd0}
+.mini-game-index{color:#84ba83;font:600 9px var(--mono);letter-spacing:2px}
+.mini-game-panel h3{margin:0 0 8px;color:#d4ffd0;font:700 clamp(20px,3vw,28px)/1.3 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.mini-game-instructions{margin:0 0 22px;color:#93b896;font:400 12px/1.7 var(--mono)}
+.mini-game-play-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.7fr);align-items:center;gap:clamp(20px,5vw,56px);padding:clamp(16px,3vw,30px);border:2px solid rgba(114,221,122,.26);border-radius:0;background:rgba(4,17,7,.82)}
+.mini-game-controls{display:grid;gap:16px}
+.mini-game-score{display:flex;align-items:baseline;gap:10px;color:#b8ff78;font:700 24px var(--mono)}
+.mini-game-score small{color:#84ba83;font:600 9px var(--mono);letter-spacing:2px}
+.mini-game-status{min-height:38px;margin:0;color:#a6d7a4;font:11px/1.7 var(--mono)}
+.mini-game-primary{padding:13px 16px;border:2px solid #71c875;border-radius:0;background:#15351b;color:#c9ffc7;font:700 10px var(--mono);letter-spacing:1.5px;text-transform:uppercase;box-shadow:3px 3px 0 #030803}
+.mini-game-primary:disabled{opacity:.5;cursor:not-allowed}
+.dart-board{position:relative;display:block;width:min(340px,100%);margin:auto;aspect-ratio:1;padding:0;overflow:hidden;border:10px solid #263d28;border-radius:50%;background:radial-gradient(circle,#d5ffc2 0 6%,#172f1a 6.5% 14%,#9bdc6f 14.5% 24%,#6dbd5c 24.5% 27%,#182b1a 27.5% 43%,#b4e970 43.5% 46%,#0d1b10 46.5% 66%,#73c777 66.5% 69%,#152519 69.5% 100%);box-shadow:0 14px 36px rgba(0,0,0,.42),inset 0 0 0 2px rgba(214,255,210,.24);cursor:crosshair;touch-action:manipulation}
+.dart-board:focus-visible{outline:3px solid var(--sp-accent);outline-offset:5px}
+.dart-impact{position:absolute;left:50%;top:50%;width:14px;height:14px;border:2px solid #f1ffe9;border-radius:0;background:#aaff6c;box-shadow:0 0 12px rgba(170,255,108,.8);transform:translate(-50%,-50%);opacity:0}
+.dart-impact.is-visible{opacity:1}
+.mole-grid{display:grid;grid-template-columns:repeat(3,minmax(64px,1fr));gap:12px;width:min(390px,100%);margin:auto}
+.mole-hole{position:relative;display:grid;place-items:center;aspect-ratio:1;padding:0;overflow:hidden;border:2px solid rgba(112,202,112,.3);border-radius:0;background:linear-gradient(180deg,#07120a 50%,#142a17 51%);color:var(--sp-text);cursor:pointer}
+.mole-hole:disabled{cursor:default}
+.mole-target{position:absolute;inset:18%;display:grid;place-items:center;border:3px solid #416f3b;border-radius:0;background:#83c86d;box-shadow:4px 4px 0 #071108;font:700 clamp(24px,5vw,40px)/1 var(--mono);image-rendering:pixelated;opacity:0;transform:translateY(35%);transition:opacity .12s,transform .12s}
+.mole-hole.is-active .mole-target{opacity:1;transform:translateY(0)}
+.mole-target::before{position:absolute;top:31%;content:"••";color:#102111;font:700 .42em var(--mono);letter-spacing:.25em}
+.mole-target::after{position:absolute;top:53%;content:"▪";color:#315c2c;font:700 .4em var(--mono)}
+.sky-game-area{display:grid;gap:14px}
+.sky-canvas{display:block;width:100%;height:auto;max-height:350px;border:2px solid rgba(114,221,122,.45);border-radius:0;background:#071109;image-rendering:pixelated;touch-action:manipulation}
+.sky-controls{display:flex;flex-wrap:wrap;gap:10px}
+.sky-flap-button{padding:12px 22px;border:2px solid rgba(114,221,122,.45);border-radius:0;background:rgba(91,194,81,.1);color:#b8ffb4;font:700 10px var(--mono);letter-spacing:1.5px;text-transform:uppercase}
+/* Windows XP-inspired mini-game window */
+.mini-games-dialog{padding:5px;border:1px solid #1857a6;border-radius:8px;background:#d5e6f7;color:#1b1b1b;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.mini-games-dialog::backdrop{background:rgba(0,20,50,.62);backdrop-filter:blur(3px)}
+.mini-games-shell{min-height:100%;padding:12px;border:1px solid #82aee0;background:#ece9d8;color:#1b1b1b;font-family:Tahoma,Arial,sans-serif}
+.mini-games-shell::after{display:none}
+.mini-games-dialog button:focus-visible{outline:2px solid #1b65c9;outline-offset:2px}
+.mini-games-windowbar{min-height:34px;padding:5px 8px;border:1px solid #0b54b8;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#3b8cf4 0%,#176bd5 48%,#0753c5 100%);color:#fff;font:700 13px Tahoma,Arial,sans-serif;letter-spacing:0;text-shadow:1px 1px #164c98}
+.mini-games-window-icon{display:block;width:18px;height:18px;flex:none}
+.mini-games-close{width:22px;height:22px;border:1px solid #fff;border-radius:3px;background:linear-gradient(180deg,#f7a095,#e64b37 52%,#c82b1c);color:#fff;font:700 17px/1 Arial,sans-serif;box-shadow:1px 1px 2px rgba(0,0,0,.35)}
+.mini-games-menubar{display:flex;gap:17px;padding:5px 9px 3px;color:#222;font:11px Tahoma,Arial,sans-serif}
+.mini-games-toolbar{flex-wrap:wrap;min-height:35px;margin:3px 0 9px;padding:6px 9px;border:1px solid #c5c3b9;background:linear-gradient(#fff,#e4e2d8);color:#333;font:11px Tahoma,Arial,sans-serif;letter-spacing:0}
+.mini-games-toolbar strong{color:#173e76}
+.mini-games-location{display:inline-flex;align-items:center;gap:4px}
+.xp-small-icon{width:16px;height:16px;flex:none}
+.mini-games-breadcrumb{color:#68788e}
+.mini-games-item-count{color:#555}
+.mini-games-explorer{grid-template-columns:188px minmax(0,1fr);gap:10px}
+.mini-games-sidebar{gap:5px;padding:8px;border:1px solid #8eafd1;border-radius:3px;background:linear-gradient(135deg,#f7fbff,#dceafa);color:#274469;font:11px/1.5 Tahoma,Arial,sans-serif}
+.mini-games-side-heading{margin:8px 0 2px;padding:5px 7px;border:1px solid #a9cbea;border-radius:3px;background:linear-gradient(#fff,#d5e8f8);color:#21578a;font-size:11px;letter-spacing:0}
+.mini-games-side-heading:first-child{margin-top:0}
+.mini-games-side-item{display:flex;align-items:center;gap:7px;padding:5px 7px;border:1px solid transparent;color:#1658a5}
+.mini-games-side-item.is-current{border-color:#a8c8e7;border-radius:2px;background:#d7eafa;color:#174e87;font-weight:700}
+.mini-games-side-item small{margin-left:auto;color:#4b6178;font-size:10px}
+.mini-games-side-item.details{align-items:flex-start;color:#333;white-space:normal}
+.mini-games-side-item.details span{min-width:0}
+.xp-side-icon{width:18px;height:18px;flex:none}
+.mini-games-drive-meter i{border:1px solid #7195be;background:#4b9be8;box-shadow:none}
+.mini-games-drive-meter i:nth-child(n+7){background:#d3d9e0}
+.mini-games-drive-status{color:#326899}
+.mini-games-header{margin:2px 0 14px}
+.mini-games-kicker{color:#3b5f89;font:11px Tahoma,Arial,sans-serif;letter-spacing:.3px}
+.mini-games-dialog h2{color:#163d6d;font:700 clamp(22px,3vw,30px)/1.25 Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.mini-games-list-header{border-bottom:1px solid #b7c8da;color:#4b5c70;font:700 10px Tahoma,Arial,sans-serif;letter-spacing:.3px}
+.mini-game-choice{border:1px solid #c2c2b9;border-radius:3px;background:linear-gradient(#fff,#f3f2eb);box-shadow:1px 1px 1px rgba(0,0,0,.12);color:#222;transition:background .15s,border-color .15s}
+.mini-game-choice:hover{border-color:#6b9ed7;background:linear-gradient(#f7fbff,#dcecff)}
+.mini-game-icon{border:1px solid #9db8d3;border-radius:3px;background:linear-gradient(#fff,#dce9f5);color:#2362a6}
+.mini-game-icon svg{display:block;width:100%;height:100%}
+.mini-game-number{color:#526a83;font:600 9px Tahoma,Arial,sans-serif;letter-spacing:.3px}
+.mini-game-choice strong{color:#173e76;font:700 13px Tahoma,Arial,sans-serif;letter-spacing:0}
+.mini-game-choice small{color:#555;font:400 10px Tahoma,Arial,sans-serif;letter-spacing:0}
+.mini-game-file-type,.mini-game-file-size,.mini-game-file-open{color:#4d5c6e;font:10px Tahoma,Arial,sans-serif;letter-spacing:0}
+.mini-game-file-open{color:#1555a0}
+.mini-game-back{padding:7px 10px;border:1px solid #888;border-radius:3px;background:linear-gradient(#fff,#e5e3d8);color:#203c5a;font:11px Tahoma,Arial,sans-serif;letter-spacing:0}
+.mini-game-back:hover{border-color:#4b83c2;background:linear-gradient(#fff,#d8e9fc);color:#124f9b}
+.mini-game-index{color:#526a83;font:11px Tahoma,Arial,sans-serif;letter-spacing:.3px}
+.mini-game-panel h3{color:#173e76;font:700 clamp(20px,3vw,28px)/1.3 Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none}
+.mini-game-instructions{color:#333;font:12px/1.6 Tahoma,Arial,sans-serif}
+.mini-game-play-area{border:1px solid #b8b7ae;border-radius:3px;background:linear-gradient(#fff,#f4f3ed)}
+.mini-game-score{color:#174f92;font:700 24px Tahoma,Arial,sans-serif}
+.mini-game-score small{color:#4d5c6e;font:600 10px Tahoma,Arial,sans-serif;letter-spacing:.5px}
+.mini-game-status{color:#333;font:12px/1.6 Tahoma,Arial,sans-serif}
+.mini-game-primary,.sky-flap-button{padding:9px 16px;border:1px solid #7f9db9;border-radius:3px;background:linear-gradient(#fff,#d9e6f2 48%,#c5d8eb);color:#173e76;font:700 12px Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none;box-shadow:1px 1px 1px rgba(0,0,0,.2);cursor:pointer}
+.mini-game-primary:hover,.sky-flap-button:hover{border-color:#477bb2;background:linear-gradient(#fff,#e3f0fc 48%,#c9e1f7)}
+.mini-game-primary:disabled{opacity:.55}
+.dart-board{border:10px solid #8b9daf;background:radial-gradient(circle,#c82136 0 3.2%,#21834a 3.4% 7.5%,transparent 7.7% 55%,#c3273c 55.5% 61%,transparent 61.5% 84%,#21834a 84.5% 90%,transparent 90.5% 96%,#151b20 96.5%),repeating-conic-gradient(from -9deg,#eee2c9 0deg 9deg,#22272c 9deg 18deg);cursor:grab;touch-action:none;user-select:none}
+.dart-board.is-aiming{cursor:grabbing}
+.dart-projectile{position:absolute;z-index:3;top:83%;left:50%;width:82px;height:auto;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.52)) drop-shadow(0 0 4px rgba(255,244,183,.8));pointer-events:none;transform:translate(-50%,-50%) rotate(-90deg);animation:dart-idle 1.4s ease-in-out infinite alternate}
+.dart-projectile.is-throwing{animation:none;transition:left .28s cubic-bezier(.15,.55,.3,1),top .28s cubic-bezier(.15,.55,.3,1),transform .28s cubic-bezier(.15,.55,.3,1)}
+.dart-board.is-aiming .dart-projectile{opacity:.45}
+.dart-aim-line{position:absolute;z-index:1;top:89%;left:50%;height:2px;background:repeating-linear-gradient(90deg,rgba(23,78,135,.8) 0 5px,transparent 5px 9px);opacity:0;pointer-events:none;transform-origin:left center}
+.dart-aim-line.is-visible{opacity:.8}
+.dart-aim-marker{position:absolute;z-index:2;top:50%;left:50%;width:18px;height:18px;border:1px solid #d32338;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.8);opacity:0;pointer-events:none;transform:translate(-50%,-50%)}
+.dart-aim-marker::before,.dart-aim-marker::after{position:absolute;top:50%;left:50%;display:block;background:#d32338;content:""}
+.dart-aim-marker::before{width:26px;height:1px;transform:translate(-50%,-50%)}
+.dart-aim-marker::after{width:1px;height:26px;transform:translate(-50%,-50%)}
+.dart-aim-marker.is-visible{opacity:1}
+.dart-impact-layer{position:absolute;inset:0;z-index:4;pointer-events:none}
+.dart-hit{position:absolute;width:62px;height:auto;overflow:visible;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.55));pointer-events:none}
+.dart-power{display:grid;gap:5px;color:#222;font:10px Tahoma,Arial,sans-serif}
+.dart-power-track{height:9px;overflow:hidden;border:1px solid #555;border-radius:2px;background:#e6e6e6;box-shadow:inset 1px 1px 2px rgba(0,0,0,.18)}
+.dart-power-fill{display:block;width:0;height:100%;background:#111;transition:width .08s linear}
+.dart-power-label{color:#111;font-weight:700}
+.mole-play-area{grid-template-columns:minmax(0,1.2fr) minmax(190px,.65fr);gap:clamp(14px,3vw,30px);padding:18px;background:linear-gradient(#fbfdff,#e7eef5)}
+.mole-garden{padding:10px;border:1px solid #8eafd1;border-radius:4px;background:linear-gradient(180deg,#f8fcff,#dbeafa);box-shadow:inset 0 1px #fff}
+.mole-garden-header{display:flex;justify-content:space-between;gap:8px;padding:0 3px 9px;color:#285d92;font:700 10px Tahoma,Arial,sans-serif;letter-spacing:.5px}
+.mole-grid{width:min(360px,100%);gap:9px;padding:14px;border:1px solid #87a962;border-radius:5px;background:linear-gradient(180deg,#a8dffa 0%,#d1efff 35%,#9dd376 35.5%,#6daf4d 100%);box-shadow:inset 0 1px 4px rgba(255,255,255,.8)}
+.mole-hole{border:0;border-radius:50%;background:radial-gradient(ellipse at 50% 66%,#3b271e 0 38%,#765239 40% 47%,transparent 49%),radial-gradient(ellipse at 50% 66%,#a8d77b 0 54%,#6cac4d 57% 100%);box-shadow:none;cursor:pointer;touch-action:manipulation;transition:filter .12s,transform .12s}
+.mole-hole:hover:not(:disabled){filter:brightness(1.08);transform:scale(1.03)}
+.mole-hole:disabled{cursor:default}
+.mole-ears{position:absolute;left:15%;bottom:22%;z-index:1;width:70%;height:70%;pointer-events:none}
+.mole-ears::before,.mole-ears::after{position:absolute;top:-8%;width:30%;height:36%;box-sizing:border-box;border:2px solid #80523e;border-radius:50%;background:radial-gradient(ellipse at 50% 62%,#e8a397 0 24%,#c68b65 27% 100%);content:""}
+.mole-ears::before{left:3%;transform:rotate(-24deg)}
+.mole-ears::after{right:3%;transform:rotate(24deg)}
+.mole-target{position:absolute;left:15%;right:auto;top:auto;bottom:22%;z-index:2;width:70%;height:auto;aspect-ratio:1;display:block;border:2px solid #80523e;border-radius:48% 48% 43% 43%;background:radial-gradient(ellipse at 50% 35%,#c68b65,#8d5b44 72%);box-shadow:inset 0 3px 5px rgba(255,255,255,.32),0 3px 2px rgba(0,0,0,.28);font-size:0;opacity:0;transform:translateY(70%) scale(.78);transition:opacity .15s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.mole-eyes{position:absolute;top:31%;left:18%;width:64%;height:16%;background:radial-gradient(circle at 23% 50%,#fff 0 3px,#27211d 3.5px 5px,transparent 5.5px),radial-gradient(circle at 77% 50%,#fff 0 3px,#27211d 3.5px 5px,transparent 5.5px)}
+.mole-nose{position:absolute;top:54%;left:50%;width:11px;height:8px;border-radius:50%;background:#e8a197;box-shadow:0 2px 0 #74483d;transform:translateX(-50%)}
+.mole-target::before{content:none}
+.mole-target::after{position:absolute;top:53%;left:24%;display:block;width:52%;height:16%;background:linear-gradient(170deg,transparent 43%,#f0d7bc 45% 49%,transparent 51%),linear-gradient(10deg,transparent 43%,#f0d7bc 45% 49%,transparent 51%);content:""}
+.mole-hit-popup{position:absolute;z-index:6;top:15%;left:50%;color:#e6a51b;font:700 22px Tahoma,Arial,sans-serif;text-shadow:0 1px #fff,1px 2px rgba(75,50,24,.4);pointer-events:none;transform:translateX(-50%);animation:mole-point-pop .65s ease-out forwards}
+.mini-game-score.is-pop #mole-score{animation:mole-score-pop .28s ease-out}
+.mole-garden::before{position:absolute;inset:30px 14px auto;height:38px;border-radius:50%;background:radial-gradient(ellipse 36px 12px at 18% 60%,rgba(255,255,255,.82) 0 68%,transparent 73%),radial-gradient(ellipse 30px 10px at 76% 45%,rgba(255,255,255,.72) 0 68%,transparent 73%);content:"";pointer-events:none}
+.mole-garden{position:relative}
+.mole-hole.is-active .mole-target{opacity:1;transform:translateY(0) scale(1)}
+.mole-grid.is-running .mole-hole.is-active .mole-target{animation:mole-pop .22s ease-out}
+.mole-hole.is-hit{animation:mole-hit .22s ease-out}
+.mole-grid:not(.is-running){filter:saturate(.78)}
+.mole-clock{display:grid;gap:7px;padding:10px;border:1px solid #b5cbe0;border-radius:3px;background:linear-gradient(#fff,#eaf2f9);color:#526a83;font:10px Tahoma,Arial,sans-serif}
+.mole-clock-readout{display:flex;align-items:baseline;gap:6px}
+.mole-clock-readout strong{color:#174f92;font:700 27px Tahoma,Arial,sans-serif}
+.mole-clock-readout small{font-weight:700;letter-spacing:.4px}
+.mole-clock-track{height:10px;overflow:hidden;border:1px solid #8a9eb2;border-radius:2px;background:linear-gradient(#d5dce3,#f7f8f9);box-shadow:inset 1px 1px 2px rgba(0,0,0,.18)}
+.mole-clock-fill{display:block;width:100%;height:100%;background:linear-gradient(90deg,#69ad50,#b7d75e);transition:width .2s linear,background .2s}
+.mole-clock.is-urgent .mole-clock-readout strong{color:#b42d2d}
+.mole-clock.is-urgent .mole-clock-fill{background:linear-gradient(90deg,#e1a332,#c63732)}
+@keyframes mole-pop{0%{transform:translateY(45%) scale(.8)}70%{transform:translateY(-5%) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+@keyframes mole-hit{50%{filter:brightness(1.45);transform:scale(.94)}}
+@keyframes mole-point-pop{0%{opacity:0;transform:translate(-50%,8px) scale(.5)}20%{opacity:1;transform:translate(-50%,0) scale(1.2)}100%{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+@keyframes mole-score-pop{50%{transform:scale(1.35);color:#e6a51b}}
+@keyframes dart-idle{from{filter:drop-shadow(0 2px 3px rgba(0,0,0,.42)) drop-shadow(0 0 2px rgba(255,244,183,.55))}to{filter:drop-shadow(0 4px 5px rgba(0,0,0,.58)) drop-shadow(0 0 8px rgba(255,244,183,.95))}}
+.sky-canvas{border:1px solid rgba(57,241,255,.55);border-radius:2px;background:#061326;touch-action:manipulation}
+@media(max-width:700px){.mini-games-dialog{height:calc(100vh - 20px)}.mini-games-shell{padding:10px}.mini-games-toolbar{gap:6px;padding:7px;font-size:8px}.mini-games-explorer{grid-template-columns:1fr;min-height:0}.mini-games-sidebar{display:none}.mini-games-header{margin-bottom:12px}.mini-games-list-header,.mini-game-choice{grid-template-columns:38px minmax(0,1fr) 52px;gap:7px;padding-right:7px;padding-left:7px}.mini-games-list-header span:nth-child(3),.mini-games-list-header span:nth-child(4),.mini-game-file-type,.mini-game-file-size{display:none}.mini-game-choice{min-height:64px}.mini-game-icon{width:32px;height:32px;font-size:19px}.mini-game-file-open{font-size:8px}.mini-game-play-area{grid-template-columns:1fr}.mini-game-controls{order:-1}.mole-grid{gap:7px}}
+@media(prefers-reduced-motion:reduce){.mini-game-choice,.mole-target,.dart-projectile{transition:none}.mole-grid.is-running .mole-hole.is-active .mole-target,.mole-hole.is-hit,.mole-hit-popup,.mini-game-score.is-pop #mole-score,.dart-projectile{animation:none}}
+
+/* Full-screen play mode */
+.mini-games-dialog.is-playing{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;overflow:hidden;border:0;border-radius:0;box-shadow:none}
+.mini-games-dialog.is-playing .mini-games-shell{width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:0;border:0}
+.mini-games-dialog.is-playing.is-sky-active{background:#061326;color:#eafaff}
+.mini-games-dialog.is-playing.is-sky-active .mini-games-shell,.mini-games-dialog.is-playing.is-sky-active .mini-games-explorer,.mini-games-dialog.is-playing.is-sky-active .mini-games-main,.mini-games-dialog.is-playing.is-sky-active .mini-game-panel{background:#061326;color:#eafaff}
+.mini-games-dialog.is-playing .mini-games-windowbar{position:absolute;inset:0 0 auto;z-index:20;min-height:0;padding:0;border:0;background:none;pointer-events:none}
+.mini-games-dialog.is-playing .mini-games-window-title,.mini-games-dialog.is-playing .mini-games-menubar,.mini-games-dialog.is-playing .mini-games-toolbar,.mini-games-dialog.is-playing .mini-games-sidebar,.mini-games-dialog.is-playing .mini-games-header,.mini-games-dialog.is-playing .mini-game-topline,.mini-games-dialog.is-playing .mini-game-panel>h3,.mini-games-dialog.is-playing .mini-game-instructions{display:none}
+.mini-games-dialog.is-playing .mini-games-close{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:50;width:44px;height:44px;border:1px solid #fff;border-radius:6px;background:rgba(20,54,96,.82);font:400 27px/1 Tahoma,Arial,sans-serif;pointer-events:auto}
+.mini-games-dialog.is-playing.is-sky-active .mini-games-close{border-color:rgba(57,241,255,.62);background:rgba(4,13,28,.92);color:#9dfbff;box-shadow:0 0 16px rgba(57,241,255,.16)}
+.mini-games-dialog.is-playing .mini-games-explorer{display:block;width:100%;height:100%;min-height:0}
+.mini-games-dialog.is-playing .mini-games-main{width:100%;height:100%}
+.mini-games-dialog.is-playing .mini-game-panel:not([hidden]){display:flex;width:100%;height:100%;min-height:0;flex-direction:column;align-items:stretch;gap:12px;padding:max(68px,calc(env(safe-area-inset-top) + 60px)) 24px 24px;box-sizing:border-box}
+.mini-games-dialog.is-playing .mini-game-play-area{width:100%;max-width:1100px;flex:1;min-height:0;align-self:center;padding:16px;border:0;border-radius:0;background:transparent;box-sizing:border-box}
+.mini-games-dialog.is-playing .dart-board{width:min(100%,min(66dvh,620px))}
+.mini-games-dialog.is-playing .mole-play-area{grid-template-columns:minmax(0,1fr) minmax(190px,.4fr);gap:24px}
+.mini-games-dialog.is-playing .mole-garden{display:flex;min-height:0;flex:1;flex-direction:column;justify-content:center}
+.mini-games-dialog.is-playing .mole-garden-header,.mini-games-dialog.is-playing #mole-status{display:none}
+.mini-games-dialog.is-playing .mole-grid{width:min(100%,58dvh,560px)}
+.mini-games-dialog.is-playing .sky-game-area{position:relative;display:block;width:100%;max-width:none;height:100%;flex:1;min-height:0;overflow:hidden;padding:0;background:#061326}
+.mini-games-dialog.is-playing .sky-canvas{display:block;width:100%;height:100%;max-height:none;border:0;border-radius:0;object-fit:fill;image-rendering:auto}
+.mini-games-dialog.is-playing .sky-hint{position:absolute;top:14px;left:14px;z-index:5;padding:8px 10px;border:1px solid rgba(57,241,255,.3);border-radius:4px;background:rgba(4,13,28,.76);color:#9dfbff;font:600 10px var(--mono);letter-spacing:1px;pointer-events:none}
+.mini-games-dialog.is-playing .sky-controls{position:absolute;right:12px;bottom:max(16px,env(safe-area-inset-bottom));left:12px;z-index:5;justify-content:center;align-items:center;gap:10px;padding:10px;border:1px solid rgba(57,241,255,.32);border-radius:8px;background:rgba(4,13,28,.88);box-shadow:0 8px 32px rgba(0,0,0,.42),inset 0 0 24px rgba(57,241,255,.05);backdrop-filter:blur(8px)}
+.mini-games-dialog.is-playing .sky-controls .mini-game-primary,.mini-games-dialog.is-playing .sky-flap-button{min-height:46px;border:1px solid rgba(57,241,255,.58);border-radius:5px;background:linear-gradient(145deg,#10263b,#091526);color:#d5feff;font:700 11px var(--mono);letter-spacing:.8px;text-transform:uppercase;box-shadow:0 0 14px rgba(57,241,255,.08);touch-action:manipulation}
+.mini-games-dialog.is-playing .sky-controls .mini-game-primary:hover,.mini-games-dialog.is-playing .sky-flap-button:hover{border-color:#39f1ff;background:linear-gradient(145deg,#153b50,#0c1b31);box-shadow:0 0 20px rgba(57,241,255,.2)}
+.mini-games-dialog.is-playing .sky-controls .mini-game-score{color:#7ef8ff;text-shadow:0 0 12px rgba(57,241,255,.35)}
+.mini-games-dialog.is-playing .sky-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.mini-game-result[hidden]{display:none}
+.mini-game-result{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.58)}
+.mini-game-result.is-sky-result{background:rgba(1,5,14,.82);backdrop-filter:blur(8px)}
+.mini-game-result.is-sky-result .mini-game-result-card{border-color:rgba(57,241,255,.62);background:linear-gradient(145deg,#071426,#0b1c31 58%,#11132c);box-shadow:0 0 0 1px rgba(57,241,255,.1),0 24px 80px rgba(0,0,0,.68),inset 0 0 32px rgba(57,241,255,.05)}
+.mini-game-result.is-sky-result .mini-game-result-card h2{color:#9dfbff;text-shadow:0 0 18px rgba(57,241,255,.3)}
+.mini-game-result.is-sky-result .mini-game-result-score{color:#f4f7ff}
+.mini-game-result.is-sky-result .mini-game-result-feedback{color:#9caeca}
+.mini-game-result.is-sky-result .mini-game-result-actions button{min-height:44px;border-color:rgba(57,241,255,.45);background:linear-gradient(145deg,#10263b,#091526);color:#d5feff}
+.mini-game-result.is-sky-result .mini-game-result-actions button:hover{border-color:#39f1ff;background:linear-gradient(145deg,#153b50,#0c1b31)}
+.mini-game-result-card{width:min(420px,100%);padding:26px;border:1px solid #7f9db9;border-radius:8px;background:linear-gradient(#fff,#e4effa);box-shadow:0 20px 70px rgba(0,0,0,.45);text-align:center}
+.mini-game-result-card h2{margin:0 0 12px;color:#173e76;font:700 24px Tahoma,Arial,sans-serif}
+.mini-game-result-score{margin:0 0 18px;color:#222;font:700 20px Tahoma,Arial,sans-serif}
+.mini-game-result-feedback{min-height:18px;margin:0 0 14px;color:#344a62;font:12px Tahoma,Arial,sans-serif}
+.mini-game-result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.mini-game-result-actions button{padding:10px 14px;border:1px solid #7f9db9;border-radius:3px;background:linear-gradient(#fff,#d9e6f2);color:#173e76;font:700 12px Tahoma,Arial,sans-serif;cursor:pointer}
+.mini-game-result-actions button:hover{background:linear-gradient(#fff,#c9e1f7)}
+@media(max-width:700px){
+  .mini-games-dialog.is-playing .mini-game-panel:not([hidden]){gap:8px;padding:max(68px,calc(env(safe-area-inset-top) + 60px)) 12px max(12px,env(safe-area-inset-bottom))}
+  .mini-games-dialog.is-playing .mini-game-play-area{padding:8px 0}
+  .mini-games-dialog.is-playing .dart-play-area{display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .mini-games-dialog.is-playing .dart-board{width:min(calc(100vw - 24px),52dvh,500px)}
+  .mini-games-dialog.is-playing .dart-controls{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"score power reset" "status status status";align-items:center;gap:8px}
+  .mini-games-dialog.is-playing .dart-controls .mini-game-score{grid-area:score}
+  .mini-games-dialog.is-playing .dart-controls .dart-power{grid-area:power}
+  .mini-games-dialog.is-playing #dart-status{grid-area:status;min-height:0;text-align:center}
+  .mini-games-dialog.is-playing #dart-reset{grid-area:reset;padding:8px 10px}
+  .mini-games-dialog.is-playing .mole-play-area{display:flex;flex-direction:column;justify-content:center;gap:10px}
+  .mini-games-dialog.is-playing .mole-garden{padding:8px;border:0;background:transparent}
+  .mini-games-dialog.is-playing .mole-garden-header,.mini-games-dialog.is-playing #mole-status,.mini-games-dialog.is-playing .mole-clock-readout small,.mini-games-dialog.is-playing .mole-play-area .mini-game-score small{display:none}
+  .mini-games-dialog.is-playing .mole-grid{width:min(calc(100vw - 36px),52dvh,500px);gap:clamp(8px,2.4vw,14px);padding:10px}
+  .mini-games-dialog.is-playing .mole-play-area .mini-game-controls{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+  .mini-games-dialog.is-playing .mole-clock{padding:6px}
+  .mini-games-dialog.is-playing #mole-start{padding:8px 10px}
+  .mini-games-dialog.is-playing .sky-hint{top:max(12px,env(safe-area-inset-top));left:10px;padding:7px 8px;font-size:8px}
+  .mini-games-dialog.is-playing .sky-controls{right:8px;bottom:max(8px,env(safe-area-inset-bottom));left:8px;flex-wrap:nowrap;gap:6px;padding:8px}
+  .mini-games-dialog.is-playing .sky-controls .mini-game-primary,.mini-games-dialog.is-playing .sky-flap-button{min-height:48px;flex:1}
+  .mini-games-dialog.is-playing .sky-controls .mini-game-score{min-width:44px;justify-content:center;font-size:20px}
+  .mini-games-dialog.is-playing .sky-controls .mini-game-score small{display:none}
+  .mini-game-result{padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
+  .mini-game-result-card{width:min(440px,100%);padding:22px 18px}
+  .mini-game-result-actions{display:grid;grid-template-columns:1fr;gap:8px}
+  .mini-game-result-actions button{min-height:48px}
+}
 
 /* ================= RESPONSIVE ================= */
 @media(max-width:900px){.events-hero{grid-template-columns:1fr;gap:40px;min-height:auto}.hero-art{order:0}.arcade-console{grid-template-columns:1fr}.game-play-grid{grid-template-columns:1fr}.launch-digits{gap:12px}.launch-unit{min-width:62px}.launch-label::before,.launch-label::after{width:34px}.fest-planet{width:64px;height:64px}.fest-planet::after{width:106px;height:26px}.logo-orbit{width:300px;height:300px}.orbit-item{--r:140px}.orbit-ring.r1{width:280px;height:280px}.logo-orbit>img{width:160px}.orbit-logo{width:38px;height:38px}.browse-heading{flex-direction:column;align-items:flex-start}.event-filters{top:86px}}
-@media(max-width:760px){.events-hero{padding:clamp(20px,4vw,50px) clamp(16px,4vw,40px) 0}.event-browser,.arcade{padding:clamp(30px,4vw,60px) clamp(16px,4vw,40px) 0}.arcade{padding-bottom:60px}.event-grid{grid-template-columns:1fr;gap:18px}.event-card{height:400px}.leaderboard-list{overflow-x:auto}}
+@media(max-width:760px){.events-hero{padding:clamp(20px,4vw,50px) clamp(16px,4vw,40px) 0}.event-browser,.arcade{padding:clamp(30px,4vw,60px) clamp(16px,4vw,40px) 0}.arcade{padding-bottom:60px}.event-grid{grid-template-columns:1fr;gap:18px}.event-card{height:470px;min-height:470px}.card-desc{min-height:105px;max-height:105px}}
 @media(prefers-reduced-motion:reduce){.fest-glow,.fest-star,.fest-shooting,.fest-planet,.fest-moon,.orbit-item,.logo-sparkle,.launch-digits .launch-unit b,.launch-sep,.event-logo,.logo-shimmer,.logo-flame,.flame,.spark,.wing-ray{animation:none}.event-card{animation:none;transition:none}}
 </style>
 </head><body class="events-page">
 <header>
-  <a class="brand logo-frame" href="./home.html" data-target="_self" aria-label="Graffiti home"><img src="./images/favicon.png" width="190" height="190" alt="Graffiti"></a>
-  <nav class="site-nav" id="site-navigation" aria-label="Main navigation"><ul class="site-nav-list"><li><a href="./home.html" data-target="_self">Home</a></li><li><a href="about.html" data-target="_self">About</a></li><li><a href="events.html" data-target="_self">Events</a></li><li><a href="gallery.html" data-target="_self">Gallery</a></li><li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li></ul></nav>
+  <a class="brand logo-frame" href="./" data-target="_self" aria-label="Graffiti home"><img src="./images/favicon.png" width="190" height="190" alt="Graffiti"></a>
+  <nav class="site-nav" id="site-navigation" aria-label="Main navigation"><ul class="site-nav-list"><li><a href="./" data-target="_self">Home</a></li><li><a href="about.html" data-target="_self">About</a></li><li><a href="events.html" data-target="_self">Events</a></li><li><a href="gallery.html" data-target="_self">Gallery</a></li><li><a href="ephotobooth.html" data-target="_self">ePhotobooth</a></li></ul></nav>
   <a class="institution logo-frame" href="https://www.scit.edu/" target="_blank" rel="noopener noreferrer" aria-label="Visit SCIT"><img src="./images/scit.png" width="168" height="40" alt="Symbiosis Centre for Information Technology"></a>
   <button class="site-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-navigation" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
 </header>
@@ -454,10 +711,11 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
         <!-- single ring track -->
         <span class="orbit-ring r1"></span>
 
-        <!-- 12 event logos on one ring -->
+        <!-- 13 event logos on one ring -->
         <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/advitita.png" alt="Adv[IT]iya"></div></div>
         <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/battle of bands.png" alt="Battle of Bands"></div></div>
         <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/nrityadhara.png" alt="Nritya Dhara"></div></div>
+        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/awaaz-e-nukkad.png" alt="Awaaz-E-Nukkad"></div></div>
         <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/glitch mob.png" alt="Glitch Mob"></div></div>
         <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/capture the flag.png" alt="CTF"></div></div>
         <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/mun.png" alt="MUN"></div></div>
@@ -481,7 +739,7 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
     <div class="hero-content">
       <h1 id="events-title">Find your next big moment.</h1>
       <div class="launch-countdown" role="timer" aria-label="Countdown to Graffiti 2027, 9 January">
-        <div class="launch-label"><span>Launching in · 09 Jan 2027</span></div>
+        <div class="launch-label"><span>Event on · 09 Jan 2027</span></div>
         <div class="launch-digits" id="festival-countdown">
           <div class="launch-unit"><b id="cd-days">--</b><small>DAYS</small></div>
           <span class="launch-sep" aria-hidden="true">:</span>
@@ -534,11 +792,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
         <div class="event-card-body">
           <div class="card-header">
             <span class="event-card-category">CHAMPIONSHIP</span>
-            <span class="card-toggle" aria-label="Toggle description">▾</span>
+            
           </div>
           <h4>Adv[IT]iya</h4>
-          <div class="card-desc"><p>The ultimate championship. Compete across multiple disciplines � tech, strategy, creativity, and leadership � in one grand cross-domain showdown to crown Graffiti's finest.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <div class="card-desc"><p>It is a mystery.</p></div>
         </div>
       </article>
 
@@ -552,10 +809,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">01</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span></div>
           <h4>Battle of Bands</h4>
           <div class="card-desc"><p>Where passion finds its voice. Watch talented bands battle it out through electrifying performances, powerful beats, and unforgettable melodies.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -569,10 +826,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">02</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span></div>
           <h4>Nritya Dhara</h4>
           <div class="card-desc"><p>A celebration of dance and expression, bringing together talented performers to showcase diverse styles, creativity, and rhythm on one stage.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -586,10 +843,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">03</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">CREATIVE ARTS</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">CREATIVE ARTS</span></div>
           <h4>Qala Darpan</h4>
           <div class="card-desc"><p>A platform to break the spotlight barrier, showcase hidden talents, and celebrate the creativity and individuality of every performer.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -603,10 +860,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">04</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span></div>
           <h4>Awaaz-E-Nukkad</h4>
-          <div class="card-desc"><p>A platform for powerful street plays that bring social issues to life through compelling performances, impactful storytelling, and thought-provoking messages.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <div class="card-desc"><p>Street plays that bring social issues to life through impactful performances and storytelling.</p></div>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -620,10 +877,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">05</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">ESPORTS</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">ESPORTS</span></div>
           <h4>Glitch Mob</h4>
           <div class="card-desc"><p>Gear up for an ultimate e-sports showdown featuring BGMI, Free Fire, and Valorant, where strategy, teamwork, and gaming skills decide the champions.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -637,10 +894,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">06</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">CYBERSECURITY</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">CYBERSECURITY</span></div>
           <h4>CTF</h4>
           <div class="card-desc"><p>Think like a hacker, solve digital puzzles, uncover hidden flags, and prove your skills in an exciting battle of cybersecurity.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -654,10 +911,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">07</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">DIPLOMACY</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">DIPLOMACY</span></div>
           <h4>MUN</h4>
           <div class="card-desc"><p>Step into the shoes of world leaders, debate global issues, negotiate solutions, and shape perspectives through diplomacy and discussion.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -671,10 +928,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">08</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">STRATEGY</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">STRATEGY</span></div>
           <h4>Powerplay</h4>
           <div class="card-desc"><p>Build your dream cricket team, bid for star players, manage your budget, and compete in an exciting battle of strategy and smart decisions.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -688,10 +945,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">09</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">TEAM CHALLENGE</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">TEAM CHALLENGE</span></div>
           <h4>Foosball</h4>
           <div class="card-desc"><p>Get ready for a hilarious football challenge where players compete with their hands tied, testing coordination, teamwork, and quick thinking to score goals.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -705,10 +962,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">10</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">DEDUCTION</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">DEDUCTION</span></div>
           <h4>Murder Mystery</h4>
           <div class="card-desc"><p>Unravel hidden clues, question suspects, connect the dots, and put your detective instincts to the test to uncover the truth behind a mysterious crime.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -722,10 +979,10 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">11</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">ADVENTURE</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">ADVENTURE</span></div>
           <h4>Uncharted</h4>
           <div class="card-desc"><p>Step into the unknown, solve intriguing challenges, uncover hidden clues, and navigate unexpected twists in an adventure full of excitement.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
 
@@ -739,16 +996,253 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <span class="event-number">12</span>
         </div>
         <div class="event-card-body">
-          <div class="card-header"><span class="event-card-category">BUSINESS CASE</span><span class="card-toggle" aria-label="Toggle description">▾</span></div>
+          <div class="card-header"><span class="event-card-category">BUSINESS CASE</span></div>
           <h4>Missing Piece</h4>
           <div class="card-desc"><p>Turn challenges into opportunities by analysing business cases, making informed decisions, and presenting creative solutions to real-world problems.</p></div>
-          <a href="#" class="event-join-btn">JOIN EVENT <span>→</span></a>
+          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
         </div>
       </article>
+
+      <button class="event-card mini-games-event-card" id="mini-games-open" type="button" aria-haspopup="dialog" aria-controls="mini-games-dialog">
+        <span class="event-card-media">
+          <span class="logo-glow" style="background:radial-gradient(ellipse,#1c7d83 0%,#123c53 60%,transparent 100%)"></span>
+          <span class="mini-games-logo" aria-hidden="true">
+            <svg viewBox="0 0 200 150" focusable="false">
+              <defs>
+                <linearGradient id="arcade-pad-body" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#334555"/>
+                  <stop offset=".48" stop-color="#172530"/>
+                  <stop offset="1" stop-color="#0b121a"/>
+                </linearGradient>
+                <linearGradient id="arcade-pad-rim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#d9b96a"/>
+                  <stop offset=".5" stop-color="#7dd3d0"/>
+                  <stop offset="1" stop-color="#9a7ce0"/>
+                </linearGradient>
+                <filter id="arcade-pad-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path d="M48 34h104c13 0 22 8 26 21l13 39c5 15-10 27-23 18l-27-19H59l-27 19C19 121 4 109 9 94l13-39c4-13 13-21 26-21Z" fill="#05090e" opacity=".6" transform="translate(0 6)"/>
+              <path d="M48 30h104c13 0 22 8 26 21l13 39c5 15-10 27-23 18l-27-19H59l-27 19C19 117 4 105 9 90l13-39c4-13 13-21 26-21Z" fill="url(#arcade-pad-body)" stroke="url(#arcade-pad-rim)" stroke-width="2.5" filter="url(#arcade-pad-glow)"/>
+              <path d="M51 37h98c10 0 16 6 19 15l4 12c-29-8-56-11-94-9-24 1-44 4-65 10l5-13c3-9 9-15 19-15Z" fill="#fff" opacity=".07"/>
+              <path d="M45 55v30M30 70h30" fill="none" stroke="#dbe8ed" stroke-linecap="round" stroke-width="8"/>
+              <path d="M45 59v22M34 70h22" fill="none" stroke="#283b49" stroke-linecap="round" stroke-width="4"/>
+              <circle cx="81" cy="82" r="13" fill="#101a22" stroke="#78909c" stroke-width="2"/>
+              <circle cx="81" cy="82" r="5" fill="#d9b96a"/>
+              <circle cx="119" cy="82" r="13" fill="#101a22" stroke="#78909c" stroke-width="2"/>
+              <circle cx="119" cy="82" r="5" fill="#7dd3d0"/>
+              <circle cx="153" cy="57" r="6" fill="#9a7ce0"/>
+              <circle cx="165" cy="70" r="6" fill="#d9b96a"/>
+              <circle cx="153" cy="83" r="6" fill="#ed8275"/>
+              <circle cx="141" cy="70" r="6" fill="#7dd3d0"/>
+              <path d="m100 42 7 9-7 9-7-9 7-9Z" fill="#f3e7c7"/>
+              <path d="m100 47 3.5 4-3.5 4-3.5-4 3.5-4Z" fill="#d9b96a"/>
+              <path d="M64 29h14m44 0h14" stroke="#d9b96a" stroke-linecap="round" stroke-width="3" opacity=".8"/>
+            </svg>
+          </span>
+          <span class="logo-shimmer"></span>
+          <span class="logo-sparks" aria-hidden="true">
+            <span class="spark" style="top:20%;left:18%;background:#7dd3d0"></span>
+            <span class="spark" style="top:28%;right:19%;background:#d9b96a;animation-delay:.7s"></span>
+            <span class="spark" style="bottom:24%;left:24%;background:#9a7ce0;animation-delay:1.2s"></span>
+            <span class="spark" style="bottom:20%;right:22%;background:#ed8275;animation-delay:1.8s"></span>
+          </span>
+          <span class="event-number">PLAY</span>
+        </span>
+        <span class="event-card-body">
+          <span class="card-header"><span class="event-card-category">MINI GAMES</span></span>
+          <strong class="mini-games-title">Play Mini Games</strong>
+          <span class="card-desc"><span>Take a quick play break with darts, Whack-a-Mole, and Sky Hop.</span></span>
+          <span class="event-join-btn">PLAY NOW <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+
+      <a class="event-card mini-games-event-card mini-ctf-event-card" data-category="CYBERSECURITY" href="https://scit-graffiti-ctf.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Open Mini CTF in a new tab">
+        <span class="event-card-media">
+          <span class="logo-glow" style="background:radial-gradient(ellipse,#d43242 0%,#681523 60%,transparent 100%)"></span>
+          <span class="mini-ctf-logo" aria-hidden="true">
+            <svg viewBox="0 0 180 150" focusable="false">
+              <path d="M90 12 139 31v36c0 32-19 53-49 70-30-17-49-38-49-70V31Z" fill="#260d16" stroke="#ff5b66" stroke-width="4"/>
+              <path d="M69 52v51" fill="none" stroke="#ffd9d9" stroke-linecap="round" stroke-width="5"/>
+              <path d="M72 54h39l-10 12 10 12H72Z" fill="#ee3948" stroke="#ffb5b9" stroke-width="2"/>
+              <path d="M72 79h27l-8 10 8 10H72Z" fill="#fff1ed" stroke="#ffb5b9" stroke-width="2"/>
+              <path d="m88 112 6 6 13-15" fill="none" stroke="#ff6972" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+            </svg>
+          </span>
+          <span class="event-number">MINI CTF</span>
+        </span>
+        <span class="event-card-body">
+          <span class="card-header"><span class="event-card-category">CYBERSECURITY</span></span>
+          <strong class="mini-games-title">Mini CTF</strong>
+          <span class="card-desc"><span>Enter the Graffiti Capture the Flag challenge.</span></span>
+          <span class="event-join-btn">OPEN MINI CTF <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
 
     </div>
   </section>
   </section>
+
+  <dialog class="mini-games-dialog" id="mini-games-dialog" aria-labelledby="mini-games-dialog-title">
+    <div class="mini-games-shell">
+      <div class="mini-games-windowbar">
+        <span class="mini-games-window-title">
+          <svg class="mini-games-window-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="#eef6ff" stroke="#174d91"/><path d="M5 6h14v10H5z" fill="#3b8cf4"/><path d="M9 18h6" stroke="#174d91" stroke-width="2"/></svg>
+          GRAFFITI ARCADE — GAMES
+        </span>
+        <button class="mini-games-close" id="mini-games-close" type="button" aria-label="Close mini games">×</button>
+      </div>
+      <div class="mini-games-menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Tools</span><span>Help</span></div>
+      <div class="mini-games-toolbar" aria-hidden="true">
+        <span class="mini-games-location"><svg class="xp-small-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1" fill="#5b9de5" stroke="#315d89"/><path d="M8 21h8M12 18v3" stroke="#315d89" stroke-width="2"/></svg>MY COMPUTER</span>
+        <span class="mini-games-breadcrumb">›</span>
+        <span class="mini-games-location"><svg class="xp-small-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="#d7e5f2" stroke="#667b8f"/><path d="M6 14h12v2H6z" fill="#7e9ab5"/><circle cx="17" cy="10" r="1.5" fill="#3b8cf4"/></svg>LOCAL DISK (C:)</span>
+        <span class="mini-games-breadcrumb">›</span>
+        <strong class="mini-games-location"><svg class="xp-small-icon" viewBox="0 0 24 24"><path d="M2 6h8l2 2h10v11H2z" fill="#f2c94c" stroke="#a78319"/><path d="M2 9h20" stroke="#fff1a8"/></svg>GAMES</strong>
+        <span class="mini-games-item-count">3 FILES</span>
+      </div>
+
+      <div class="mini-games-explorer">
+        <aside class="mini-games-sidebar" aria-label="File and folder locations">
+          <span class="mini-games-side-heading">Other Places</span>
+          <span class="mini-games-side-item">
+            <svg class="xp-side-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1" fill="#5b9de5" stroke="#315d89"/><path d="M8 21h8M12 18v3" stroke="#315d89" stroke-width="2"/></svg>
+            My Computer
+          </span>
+          <span class="mini-games-side-item is-current">
+            <svg class="xp-side-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="#d7e5f2" stroke="#667b8f"/><path d="M6 14h12v2H6z" fill="#7e9ab5"/><circle cx="17" cy="10" r="1.5" fill="#3b8cf4"/></svg>
+            Local Disk (C:) <small>03</small>
+          </span>
+          <span class="mini-games-side-item">
+            <svg class="xp-side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h8l2 2h10v11H2z" fill="#f2c94c" stroke="#a78319"/><path d="M2 9h20" stroke="#fff1a8"/></svg>
+            Games
+          </span>
+          <span class="mini-games-side-heading">Details</span>
+          <span class="mini-games-side-item details"><svg class="xp-side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5z" fill="#fff" stroke="#8296aa"/><path d="M15 2v6h5M8 12h9M8 16h9" fill="none" stroke="#4782bb"/></svg><span>3 game files<br>Stored on Local Disk (C:)</span></span>
+        </aside>
+
+        <div class="mini-games-main">
+          <div class="mini-games-header">
+            <div class="mini-games-header-copy">
+              <span class="mini-games-kicker">C:\GRAFFITI\ARCADE\GAMES</span>
+              <h2 id="mini-games-dialog-title">Choose your game.</h2>
+            </div>
+          </div>
+
+          <div class="mini-games-menu" id="mini-games-menu">
+            <div class="mini-games-list-header" aria-hidden="true">
+              <span></span><span>NAME</span><span>TYPE</span><span>SIZE</span><span>OPEN</span>
+            </div>
+            <button class="mini-game-choice" type="button" data-mini-game="darts">
+              <span class="mini-game-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#e9eef2" stroke="#7d8c9a" stroke-width="2"/><circle cx="20" cy="20" r="10" fill="#bd2639"/><circle cx="20" cy="20" r="5" fill="#f4e7ca"/><circle cx="20" cy="20" r="2" fill="#19864b"/><path d="m8 31 12-11" stroke="#596b7d" stroke-width="2"/><path d="m7 29-2 5 5-2" fill="#c93636"/></svg></span>
+              <span class="mini-game-choice-info"><span class="mini-game-number">01 / AIM</span><strong>Dart Toss</strong><small>DART_TOSS.EXE</small></span>
+              <span class="mini-game-file-type">ARCADE GAME</span><span class="mini-game-file-size">1.2 MB</span><span class="mini-game-file-open">▶ RUN</span>
+            </button>
+            <button class="mini-game-choice" type="button" data-mini-game="mole">
+              <span class="mini-game-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 32c3-8 9-12 15-12s12 4 15 12" fill="#6ba94f"/><ellipse cx="20" cy="27" rx="12" ry="7" fill="#473127"/><path d="M10 24c0-9 4-15 10-15s10 6 10 15" fill="#9b6549" stroke="#704b39" stroke-width="2"/><circle cx="15" cy="20" r="2" fill="#fff"/><circle cx="25" cy="20" r="2" fill="#fff"/><circle cx="15" cy="20" r="1" fill="#252525"/><circle cx="25" cy="20" r="1" fill="#252525"/><ellipse cx="20" cy="25" rx="3" ry="2" fill="#e89c8d"/></svg></span>
+              <span class="mini-game-choice-info"><span class="mini-game-number">02 / REACT</span><strong>Whack-a-Mole</strong><small>MOLE_HUNT.EXE</small></span>
+              <span class="mini-game-file-type">ARCADE GAME</span><span class="mini-game-file-size">1.8 MB</span><span class="mini-game-file-open">▶ RUN</span>
+            </button>
+            <button class="mini-game-choice" type="button" data-mini-game="sky">
+              <span class="mini-game-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 27h21a6 6 0 0 0 0-12 10 10 0 0 0-19-2 7 7 0 0 0-2 14Z" fill="#fff" stroke="#7d9bb8" stroke-width="2"/><path d="m20 21-4 9 5-2 3 4 2-10" fill="#f2c94c" stroke="#d09c23"/></svg></span>
+              <span class="mini-game-choice-info"><span class="mini-game-number">03 / FLY</span><strong>Sky Hop</strong><small>SKY_HOP.EXE</small></span>
+              <span class="mini-game-file-type">ARCADE GAME</span><span class="mini-game-file-size">2.4 MB</span><span class="mini-game-file-open">▶ RUN</span>
+            </button>
+          </div>
+
+          <section class="mini-game-panel" data-mini-panel="darts" aria-labelledby="darts-title" hidden>
+            <div class="mini-game-topline">
+              <button class="mini-game-back" type="button" data-mini-back>← GAME FILES</button>
+              <span class="mini-game-index">01 / AIM</span>
+            </div>
+            <h3 id="darts-title">Dart Toss</h3>
+            <p class="mini-game-instructions">Grab the large dart at the bottom and flick toward the board. Swipe direction aims; speed changes power and flight drift, so the dart will not land exactly where you release. Three throws per round.</p>
+            <div class="mini-game-play-area dart-play-area">
+              <button class="dart-board" id="dart-board" type="button" aria-label="Flick the dart from the bottom of the board to aim and throw">
+                <span class="dart-aim-line" id="dart-aim-line" aria-hidden="true"></span>
+                <span class="dart-aim-marker" id="dart-aim-marker" aria-hidden="true"></span>
+                <span class="dart-impact-layer" id="dart-impact-layer" aria-hidden="true"></span>
+                <svg class="dart-projectile" id="dart-projectile" viewBox="0 0 52 16" aria-hidden="true">
+                  <path d="M5 8h35" fill="none" stroke="#c39a43" stroke-width="2.5"/>
+                  <path d="M5 8 0 2h10l4 6-4 6H0z" fill="#c93636"/>
+                  <path d="m38 3 12 5-12 5z" fill="#6d7379"/>
+                  <path d="M39 8H8" fill="none" stroke="#f1d98c" stroke-width=".8"/>
+                </svg>
+              </button>
+              <div class="mini-game-controls dart-controls">
+                <div class="mini-game-score"><span id="dart-score">0</span><small>POINTS</small></div>
+                <div class="dart-power" role="meter" aria-label="Swipe power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Ready to throw">
+                  <span>FLICK POWER</span>
+                  <span class="dart-power-track"><span class="dart-power-fill" id="dart-power-fill"></span></span>
+                  <span class="dart-power-label" id="dart-power-label">Ready to throw</span>
+                </div>
+                <p class="mini-game-status" id="dart-status" role="status" aria-live="polite">Darts left: 3. Grab the dart and flick to throw.</p>
+                <button class="mini-game-primary" id="dart-reset" type="button">New round</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="mini-game-panel" data-mini-panel="mole" aria-labelledby="mole-title" hidden>
+            <div class="mini-game-topline">
+              <button class="mini-game-back" type="button" data-mini-back>← GAME FILES</button>
+              <span class="mini-game-index">02 / REACT</span>
+            </div>
+            <h3 id="mole-title">Whack-a-Mole</h3>
+            <p class="mini-game-instructions">Tap or click each mole as it pops up. Catch as many as you can before the 20-second round ends.</p>
+            <div class="mini-game-play-area mole-play-area">
+              <div class="mole-garden">
+                <div class="mole-garden-header"><span>MOLE MEADOW</span><span>9 HOLES</span></div>
+                <div class="mole-grid" id="mole-grid" role="group" aria-label="Whack-a-Mole holes"></div>
+              </div>
+              <div class="mini-game-controls">
+                <div class="mini-game-score"><span id="mole-score">0</span><small>HITS</small></div>
+                <div class="mole-clock" id="mole-clock" role="meter" aria-label="Round time" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20" aria-valuetext="20 seconds remaining">
+                  <span class="mole-clock-readout"><strong id="mole-time">20</strong><small>SECONDS LEFT</small></span>
+                  <span class="mole-clock-track"><span class="mole-clock-fill" id="mole-clock-fill"></span></span>
+                </div>
+                <p class="mini-game-status" id="mole-status" role="status" aria-live="polite">20 seconds on the clock.</p>
+                <button class="mini-game-primary" id="mole-start" type="button">Start game</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="mini-game-panel" data-mini-panel="sky" aria-labelledby="sky-title" hidden>
+            <div class="mini-game-topline">
+              <button class="mini-game-back" type="button" data-mini-back>← GAME FILES</button>
+              <span class="mini-game-index">03 / FLY</span>
+            </div>
+            <h3 id="sky-title">Sky Hop</h3>
+            <p class="mini-game-instructions">Press Start flight, then tap FLAP, click the sky, or press Space to keep your bird airborne. Fly through the wide gaps between pipes.</p>
+            <div class="sky-game-area">
+            <span class="sky-hint" aria-hidden="true">SPACE / TAP TO FLAP</span>
+              <canvas class="sky-canvas" id="sky-canvas" width="720" height="360" tabindex="0" aria-label="Sky Hop game field"></canvas>
+              <div class="sky-controls">
+                <button class="mini-game-primary" id="sky-start" type="button">Start flight</button>
+                <button class="sky-flap-button" id="sky-flap" type="button" disabled>Flap</button>
+                <span class="mini-game-score"><span id="sky-score">0</span><small>GATES</small></span>
+              </div>
+              <p class="mini-game-status" id="sky-status" role="status" aria-live="polite">Clear as many gates as you can.</p>
+            </div>
+          </section>
+
+          <div class="mini-game-result" id="mini-game-result" role="alertdialog" aria-modal="true" aria-labelledby="mini-game-result-title" hidden>
+            <div class="mini-game-result-card">
+              <h2 id="mini-game-result-title">Round complete</h2>
+              <p class="mini-game-result-score" id="mini-game-result-score"></p>
+              <div class="mini-game-result-actions">
+                <button id="mini-game-result-download" type="button">Download score image</button>
+                <button id="mini-game-result-again" type="button">Play again</button>
+                <button id="mini-game-result-close" type="button">Close game</button>
+              </div>
+              <p class="mini-game-result-feedback" id="mini-game-result-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <section class="arcade" id="tessera-arcade" aria-labelledby="arcade-title">
     <div class="arcade-heading">
@@ -757,12 +1251,7 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
           <h2 id="arcade-title">Build the <em>mosaic.</em></h2>
           <p>Flip the facets. Find all eight pairs before the clock runs out.</p>
         </div>
-        <label class="player-name-field" for="arcade-player">
-          <span>PLAYER TAG</span>
-          <input id="arcade-player" name="player" type="text" maxlength="16" autocomplete="nickname" placeholder="Your name" aria-describedby="arcade-storage-status">
-        </label>
     </div>
-    <p class="arcade-storage-status" id="arcade-storage-status" role="status">Local leaderboard · Top 5 on this browser</p>
 
     <div class="arcade-console">
         <article class="arcade-game" aria-labelledby="match-title">
@@ -782,19 +1271,23 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
             <div class="match-board" id="match-board" role="group" aria-label="Tessera Match tiles"></div>
         </div>
       </article>
-
-        <aside class="arcade-leaderboard" aria-labelledby="leaderboard-title">
-          <div class="leaderboard-heading">
-            <div>
-              <div class="arcade-kicker">LOCAL LEGENDS</div>
-              <h3 id="leaderboard-title">Top <em>5</em></h3>
-            </div>
-            <p>Best Tessera Match scores on this browser.</p>
-        </div>
-          <p class="leaderboard-empty" id="leaderboard-empty">No scores yet. Play a round and claim the first facet.</p>
-          <ol class="leaderboard-list" id="leaderboard-list" aria-label="Top five local scores"></ol>
-        </aside>
     </div>
+    <dialog class="match-result-dialog" id="match-result-dialog" aria-labelledby="match-result-title" aria-describedby="match-result-copy">
+      <div class="match-result-content">
+        <div class="match-result-kicker">TESSERA MATCH / RUN COMPLETE</div>
+        <h3 id="match-result-title">Mosaic complete!</h3>
+        <p class="match-result-copy" id="match-result-copy">Your result is ready to share.</p>
+        <div class="match-result-metrics">
+          <div class="match-result-metric"><span>TIME</span><strong id="match-result-time">00:00</strong></div>
+          <div class="match-result-metric"><span>SCORE</span><strong id="match-result-score">0</strong></div>
+        </div>
+        <p class="match-result-download-status" id="match-result-download-status" role="status" aria-live="polite"></p>
+        <div class="match-result-actions">
+          <button class="match-result-download" id="match-result-download" type="button">Download PNG</button>
+          <button class="match-result-close" id="match-result-close" type="button">Close</button>
+        </div>
+      </div>
+    </dialog>
   </section>
 </main>
 <footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a><a href="tel:+918010591120">Ishwari · +91 8010591120</a></nav></footer>
@@ -806,3 +1299,7 @@ h1 span{font:400 clamp(36px,5vw,62px)/1.1 var(--tag);color:var(--sp-accent);lett
   </div>
 </div>
 </body></html>
+
+
+
+

@@ -7,7 +7,7 @@ Upload-ready HTML, CSS and JavaScript. No Python, Flask, Node.js, npm, database 
 1. Extract `graffiti-2027-static.zip` on your computer.
 2. Upload **all the files and folders inside it**, including the hidden `.htaccess` file, into your hosting site's public folder, such as `public_html`, `www`, or `htdocs`. Upload asset files first and `index.html` last so visitors do not receive HTML referring to files that have not been uploaded yet.
 3. If the server already has `.htaccess`, merge the supplied cache and redirect rules above its old page-routing rules. Preserve unrelated hosting, security and authentication settings.
-4. Open the website URL. The server should serve `index.html` as the default page. On the first check after replacing an old release, use `https://graffiti.scit.edu/?release=20261017` to request a fresh HTML URL.
+4. Open the website URL. The server should serve `index.html` as the default page, so the homepage appears at `https://graffiti.scit.edu/`. The old `/home.html` address redirects to the root. On the first check after replacing an old release, use `https://graffiti.scit.edu/?release=20261017` to request a fresh HTML URL.
 
 You can upload to the domain root or a subfolder, for example `/graffiti/`. All local paths are relative. Preserve the folder names and filename capitalization, especially on Linux hosting.
 

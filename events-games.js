@@ -77,9 +77,10 @@
   function showMatchResult(won,elapsed,score){
     finalResult={won,elapsed,score,moves:matchMoves,pairs:matchFound.size/2};
     resultTitle.textContent=won?'Mosaic complete!':'Time is up';
-    resultCopy.textContent=won
+    resultCopy.textContent=(won
       ?'All pairs found in '+formatMatchTime(elapsed)+'.'
-      :'You found '+finalResult.pairs+' of 8 pairs before time ran out.';
+      :'You found '+finalResult.pairs+' of 8 pairs before time ran out.')+
+      " The game isn't over yet. See you at Graffiti!";
     resultTime.textContent=formatMatchTime(elapsed);
     resultScore.textContent=score.toLocaleString();
     resultDownloadStatus.textContent='';
@@ -306,6 +307,108 @@
   });
 })();
 
+(function initOrbitSpinner(){
+ const trigger=document.getElementById('orbit-spin-trigger');
+ if(!trigger)return;
+
+ const items=Array.from(document.querySelectorAll('.orbit-item'));
+ const prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0;
+
+ trigger.addEventListener('click',function(){
+   if(prefersReducedMotion.matches)return;
+
+   const animations=items.flatMap(function(item){
+     return item.getAnimations().filter(function(animation){
+       return animation.animationName==='orbit-spin';
+     });
+   });
+   if(!animations.length)return;
+
+   if(frame)cancelAnimationFrame(frame);
+   const startRate=Math.max(1,animations[0].playbackRate);
+   const peakRate=Math.max(60,startRate);
+   const startedAt=performance.now();
+   const acceleration=180;
+   const coast=3200;
+
+   function updateSpin(now){
+     const elapsed=now-startedAt;
+     let rate;
+     if(elapsed<acceleration){
+       const progress=elapsed/acceleration;
+       const eased=progress*progress*(3-2*progress);
+       rate=startRate+(peakRate-startRate)*eased;
+     }else{
+       const progress=Math.min(1,(elapsed-acceleration)/coast);
+       rate=1+(peakRate-1)*Math.pow(1-progress,1.6);
+     }
+
+     animations.forEach(function(animation){animation.playbackRate=rate;});
+     if(elapsed<acceleration+coast){
+       frame=requestAnimationFrame(updateSpin);
+     }else{
+       animations.forEach(function(animation){animation.playbackRate=1;});
+       frame=0;
+     }
+   }
+
+   frame=requestAnimationFrame(updateSpin);
+ });
+})();
+
+(function initEventOrbitNavigation(){
+ const links=Array.from(document.querySelectorAll('.orbit-logo[href^="#event-"]'));
+ if(!links.length)return;
+
+ const allEventsFilter=document.querySelector('.filter-btn[data-filter="all"]');
+ const prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let highlightedCard=null;
+ let highlightTimer=0;
+
+ links.forEach(function(link){
+   link.addEventListener('click',function(event){
+     const target=document.getElementById(link.hash.slice(1));
+     if(!target)return;
+     event.preventDefault();
+
+     if(target.classList.contains('filter-hidden')&&allEventsFilter){
+       allEventsFilter.click();
+     }
+
+     requestAnimationFrame(function(){
+       target.scrollIntoView({
+         behavior:prefersReducedMotion.matches?'auto':'smooth',
+         block:'center'
+       });
+       if(highlightedCard)highlightedCard.classList.remove('is-orbit-highlight');
+       if(highlightTimer)clearTimeout(highlightTimer);
+       target.classList.add('is-orbit-highlight');
+       highlightedCard=target;
+       highlightTimer=setTimeout(function(){
+         target.classList.remove('is-orbit-highlight');
+         highlightedCard=null;
+         highlightTimer=0;
+       },2700);
+     });
+   });
+ });
+})();
+
+(function initGlitchRegistrationDialog(){
+  'use strict';
+  const trigger=document.getElementById('glitch-register-open');
+  const dialog=document.getElementById('glitch-register-dialog');
+  const closeButton=document.getElementById('glitch-register-close');
+  if(!trigger||!dialog||!closeButton)return;
+
+  trigger.addEventListener('click',function(){dialog.showModal();});
+  closeButton.addEventListener('click',function(){dialog.close();});
+  dialog.addEventListener('click',function(event){
+    if(event.target===dialog)dialog.close();
+  });
+})();
+
 (function initMiniGames(){
   'use strict';
   const launcher=document.getElementById('mini-games-open');
@@ -360,6 +463,7 @@
   let moleScore=0;
   let moleRemaining=20;
   let activeMole=-1;
+  let activeTargetType='mole';
   let moleRunning=false;
   let moleTimer=null;
   let moleSpawnTimer=null;
@@ -387,7 +491,7 @@
     finalGameResult={game:game,score:score,details:details,completedAt:new Date()};
     gameResultTitle.textContent=game+' complete';
     gameResultScore.textContent=score;
-    gameResultFeedback.textContent='Press Space to play again, or choose an action below.';
+    gameResultFeedback.textContent="The game isn't over yet. See you at Graffiti!";
     gameResult.classList.toggle('is-sky-result',game==='Sky Hop');
     gameResult.hidden=false;
     gameResultAgain.focus();
@@ -679,8 +783,11 @@
     moleHoles.forEach(function(hole,index){
       const active=moleRunning&&activeMole===index;
       hole.classList.toggle('is-active',active);
+      hole.classList.toggle('is-bomb',active&&activeTargetType==='bomb');
       hole.disabled=!moleRunning;
-      hole.setAttribute('aria-label',active?'Mole up — hit it!':'Hole '+(index+1));
+      hole.setAttribute('aria-label',active
+        ?(activeTargetType==='bomb'?'Bomb up — avoid it!':'Mole up — hit it!')
+        :'Hole '+(index+1));
     });
   }
   function updateMoleClock(){
@@ -697,6 +804,7 @@
     moleSpawnTimer=null;
     moleRunning=false;
     activeMole=-1;
+    activeTargetType='mole';
     renderMoles();
   }
   function resetMole(){
@@ -711,24 +819,26 @@
   }
   function finishMole(){
     stopMole();
-    moleStatus.textContent='Time! You scored '+moleScore+' hits.';
+    moleStatus.textContent='Time! You scored '+moleScore+' points.';
     moleStart.disabled=false;
     moleStart.textContent='Play again';
-    showGameResult('Whack-a-Mole',moleScore+' hits','20-second round.');
+    showGameResult('Whack-a-Mole',moleScore+' points','20-second round.');
   }
   function startMole(){
     resetMole();
     moleRunning=true;
     activeMole=Math.floor(Math.random()*moleHoles.length);
+    activeTargetType='mole';
     moleStart.textContent='Game in progress';
     moleStart.disabled=true;
-    moleStatus.textContent='Go! Hit as many as you can.';
+    moleStatus.textContent='Moles +1 · bombs -2. Watch carefully!';
     renderMoles();
     moleHoles[activeMole].focus();
     moleSpawnTimer=setInterval(function(){
       activeMole=Math.floor(Math.random()*moleHoles.length);
+      activeTargetType=Math.random()<.1?'bomb':'mole';
       renderMoles();
-    },650);
+    },600);
     moleTimer=setInterval(function(){
       moleRemaining--;
       updateMoleClock();
@@ -737,7 +847,7 @@
         finishMole();
         return;
       }
-      moleStatus.textContent=moleRemaining+' seconds left · '+moleScore+' hits.';
+      moleStatus.textContent=moleRemaining+' seconds left · '+moleScore+' points.';
     },1000);
   }
   for(let index=0;index<9;index++){
@@ -746,6 +856,7 @@
     const ears=document.createElement('span');
     const eyes=document.createElement('span');
     const nose=document.createElement('span');
+    const bomb=document.createElement('span');
     hole.type='button';
     hole.className='mole-hole';
     hole.disabled=true;
@@ -755,19 +866,27 @@
     ears.setAttribute('aria-hidden','true');
     eyes.className='mole-eyes';
     nose.className='mole-nose';
+    bomb.className='mole-bomb';
+    bomb.textContent='💣';
+    bomb.setAttribute('aria-hidden','true');
     target.append(eyes,nose);
-    hole.append(ears,target);
+    hole.append(ears,target,bomb);
     hole.addEventListener('click',function(){
       if(!moleRunning||activeMole!==index)return;
-      moleScore++;
+      const hitBomb=activeTargetType==='bomb';
+      moleScore=hitBomb?Math.max(0,moleScore-2):moleScore+1;
       activeMole=-1;
+      activeTargetType='mole';
       moleScoreLabel.textContent=String(moleScore);
-      moleStatus.textContent='Nice hit · '+moleRemaining+' seconds left.';
+      moleStatus.textContent=hitBomb
+        ?'Bomb! -2 points · '+moleRemaining+' seconds left.'
+        :'Nice hit · '+moleRemaining+' seconds left.';
       hole.classList.add('is-hit');
       setTimeout(function(){hole.classList.remove('is-hit');},240);
       const popup=document.createElement('span');
       popup.className='mole-hit-popup';
-      popup.textContent='+1';
+      popup.textContent=hitBomb?'-2':'+1';
+      popup.classList.toggle('is-penalty',hitBomb);
       popup.setAttribute('aria-hidden','true');
       hole.appendChild(popup);
       setTimeout(function(){popup.remove();},700);
@@ -948,7 +1067,7 @@
   function flapSky(){
     if(!skyRunning)startSky();
     skyWaitingForFlap=false;
-    skyVelocity=skyWidth<600?-4.2:-5;
+    skyVelocity=skyWidth<600?-4.6:-5.3;
     skyStatus.textContent='Flight active · Tap, click, Space, or Flap to rise.';
     if(skyHint)skyHint.textContent='SPACE / TAP TO FLAP';
   }
@@ -971,16 +1090,21 @@
     skyVelocity+=mobileSky?.17:.22;
     if(mobileSky)skyVelocity=Math.min(skyVelocity,4.8);
     skyPlayerY+=skyVelocity;
-    if(skyFrames%125===1){
+    const difficulty=Math.min(10,skyScore);
+    const spawnEvery=Math.max(84,110-skyScore*2);
+    if(skyFrames%spawnEvery===1){
       const pipeWidth=Math.max(44,Math.min(64,skyWidth*.09));
-      const difficulty=Math.min(8,skyScore);
       const mobileSky=skyWidth<600;
+      const baseGap=Math.min(
+        skyHeight*(mobileSky?.52:.43),
+        Math.max(mobileSky?150:136,skyWidth*(mobileSky?.6:.5))
+      );
       skyObstacles.push({
         x:skyWidth+20,
         gapY:skyHeight*(.36+Math.random()*.22),
-        gap:Math.min(skyHeight*(mobileSky?.58:.48),Math.max(mobileSky?190:160,skyWidth*(mobileSky?.7:.55)))-difficulty*(mobileSky?2:4),
+        gap:Math.max(mobileSky?112:120,baseGap-difficulty*3),
         width:pipeWidth,
-        speed:(mobileSky?1.9:2.35)+difficulty*(mobileSky?.05:.07),
+        speed:(mobileSky?2.55:2.9)+difficulty*(mobileSky?.09:.11),
         passed:false
       });
     }

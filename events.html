@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c0d11">
 <meta name="description" content="Events at Graffiti 2027, SCIT's techno-management fest.">
 <title>Events · Graffiti 2027</title>
-<link rel="icon" href="./images/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap"><link rel="stylesheet" href="./style.css?v=events-clean-1"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./events-games.js?v=immersive-games-1"></script>
+<link rel="icon" href="./images/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap"><link rel="stylesheet" href="./style.css?v=events-clean-1"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./events-games.js?v=immersive-games-4"></script>
 <style>
 :root{--sp-black:#040508;--sp-surface:#0a0d16;--sp-surface-2:#0d1120;--sp-line:rgba(148,178,230,0.13);--sp-line-strong:rgba(148,178,230,0.28);--sp-text:#eef2f8;--sp-muted:#8b93a7;--sp-dim:#5b6373;--sp-accent:#7dd3ff;--sp-accent-deep:#3b82c4;--sp-gold:#d9b96a;--sp-gold-soft:#a98d55}
 body.events-page{background:var(--sp-black);color:var(--sp-text);overflow-x:hidden}
@@ -47,13 +47,11 @@ body.events-page .site-nav-list a.is-active{color:var(--sp-accent)}
   flex-shrink:0
 }
 
-/* tessera logo — perfectly static, bigger */
-.logo-orbit > img{
-  width:360px;height:auto;
-  position:relative;z-index:5;
-  filter:drop-shadow(0 0 36px rgba(125,211,255,0.24)) drop-shadow(0 10px 48px rgba(0,0,0,0.65));
-  flex-shrink:0
-}
+/* centered, clickable Tessera logo */
+.orbit-decoration{position:absolute;inset:0;pointer-events:none}
+.logo-orbit-trigger{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;width:360px;padding:0;border:0;background:transparent;cursor:pointer;flex-shrink:0}
+.logo-orbit-trigger img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 36px rgba(125,211,255,0.24)) drop-shadow(0 10px 48px rgba(0,0,0,0.65))}
+.logo-orbit-trigger:focus-visible{outline:2px solid var(--sp-accent);outline-offset:8px;border-radius:8px}
 
 /* single ring track */
 .orbit-ring{
@@ -101,8 +99,10 @@ body.events-page .site-nav-list a.is-active{color:var(--sp-accent)}
   overflow:hidden;
   box-shadow:0 4px 20px rgba(0,0,0,0.5);
   transform:translate(-50%,-50%);
-  transition:border-color .3s,box-shadow .3s
+  transition:border-color .3s,box-shadow .3s;
+  pointer-events:auto;color:inherit;text-decoration:none
 }
+.orbit-logo:hover,.orbit-logo:focus-visible{border-color:rgba(217,185,106,.9);box-shadow:0 0 0 2px rgba(217,185,106,.28),0 0 18px rgba(217,185,106,.48);outline:none}
 .orbit-logo img{
   width:78%;height:78%;
   object-fit:contain;
@@ -186,6 +186,7 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
   pointer-events:none;z-index:2
 }
 .event-card:hover{transform:translateY(-10px);box-shadow:0 32px 80px rgba(0,0,0,0.6),inset 0 1px rgba(255,255,255,0.09)}
+.event-card.is-orbit-highlight{border-color:var(--sp-gold)!important;outline:2px solid var(--sp-gold);outline-offset:3px;box-shadow:0 0 0 5px rgba(217,185,106,.16),0 0 34px rgba(217,185,106,.52)!important}
 .event-card.filter-hidden{display:none}
 .event-card.filter-show{animation:event-rise .5s cubic-bezier(.16,1,.3,1) both}
 
@@ -313,6 +314,25 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
   margin-top:auto
 }
 .event-join-btn:hover{gap:14px;color:#b8e6ff}
+.glitch-register-open{appearance:none;cursor:pointer;font-family:inherit}
+.glitch-register-open:focus-visible{outline:2px solid var(--sp-accent);outline-offset:4px}
+.glitch-register-dialog{width:min(560px,calc(100vw - 32px));max-width:560px;max-height:calc(100dvh - 32px);padding:clamp(18px,4vw,28px);border:1px solid var(--sp-line-strong);border-radius:18px;background:radial-gradient(ellipse at 50% 0%,rgba(39,77,120,.25),transparent 58%),linear-gradient(145deg,#0d1722,#080b12);color:var(--sp-text);box-shadow:0 24px 90px rgba(0,0,0,.78),0 0 48px rgba(125,211,255,.14)}
+.glitch-register-dialog::backdrop{background:rgba(1,3,8,.78);backdrop-filter:blur(8px)}
+.glitch-register-panel{display:grid;gap:22px}
+.glitch-register-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;text-align:left}
+.glitch-register-kicker{display:block;margin-bottom:8px;color:var(--sp-accent);font:700 9px var(--mono);letter-spacing:2px;text-transform:uppercase}
+.glitch-register-heading h2{margin:0;color:var(--sp-text);font:700 clamp(20px,4vw,26px)/1.2 var(--sans)}
+.glitch-register-close{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:1px solid var(--sp-line-strong);border-radius:50%;background:var(--sp-surface-2);color:var(--sp-text);font:400 23px/1 var(--sans);cursor:pointer}
+.glitch-register-close:hover{border-color:var(--sp-accent);color:var(--sp-accent)}
+.glitch-register-close:focus-visible,.glitch-game-option:focus-visible{outline:2px solid var(--sp-accent);outline-offset:3px}
+.glitch-game-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.glitch-game-option{display:flex;min-width:0;min-height:174px;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px 10px;border:1px solid var(--sp-line-strong);border-radius:12px;background:linear-gradient(160deg,rgba(17,26,43,.9),rgba(8,11,18,.96));color:var(--sp-text);text-align:center;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.glitch-game-option:hover{transform:translateY(-3px);border-color:var(--sp-accent);box-shadow:0 12px 30px rgba(0,0,0,.32),0 0 22px rgba(125,211,255,.12)}
+.glitch-game-option img{display:block;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.4))}
+.glitch-game-option-info{display:flex;flex-direction:column;align-items:center;gap:8px}
+.glitch-game-option strong{font:700 12px var(--mono);letter-spacing:1px;text-transform:uppercase}
+.glitch-game-option-info>span{color:var(--sp-accent);font:700 8px var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+@media(max-width:520px){.glitch-register-dialog{overflow-y:auto;padding:18px}.glitch-register-panel{gap:18px}.glitch-game-options{grid-template-columns:1fr;gap:8px}.glitch-game-option{min-height:92px;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 16px;text-align:left}.glitch-game-option img{flex:0 0 64px;width:64px;height:64px}.glitch-game-option-info{align-items:flex-start;gap:7px}.glitch-game-option strong{font-size:14px}.glitch-game-option-info>span{font-size:9px;letter-spacing:.9px}}
 
 @keyframes event-rise{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:translateY(0)}}
 
@@ -590,8 +610,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
 .mole-garden::before{position:absolute;inset:30px 14px auto;height:38px;border-radius:50%;background:radial-gradient(ellipse 36px 12px at 18% 60%,rgba(255,255,255,.82) 0 68%,transparent 73%),radial-gradient(ellipse 30px 10px at 76% 45%,rgba(255,255,255,.72) 0 68%,transparent 73%);content:"";pointer-events:none}
 .mole-garden{position:relative}
 .mole-hole.is-active .mole-target{opacity:1;transform:translateY(0) scale(1)}
+.mole-hole.is-bomb .mole-target{opacity:0;transform:translateY(70%) scale(.78)}
+.mole-bomb{position:absolute;left:15%;bottom:22%;z-index:3;display:grid;width:70%;aspect-ratio:1;place-items:center;font:700 clamp(30px,6vw,48px)/1 var(--sans);opacity:0;pointer-events:none;transform:translateY(70%) scale(.78);transition:opacity .15s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.mole-hole.is-bomb .mole-bomb{opacity:1;transform:translateY(0) scale(1)}
 .mole-grid.is-running .mole-hole.is-active .mole-target{animation:mole-pop .22s ease-out}
 .mole-hole.is-hit{animation:mole-hit .22s ease-out}
+.mole-hit-popup.is-penalty{color:#c63732}
 .mole-grid:not(.is-running){filter:saturate(.78)}
 .mole-clock{display:grid;gap:7px;padding:10px;border:1px solid #b5cbe0;border-radius:3px;background:linear-gradient(#fff,#eaf2f9);color:#526a83;font:10px Tahoma,Arial,sans-serif}
 .mole-clock-readout{display:flex;align-items:baseline;gap:6px}
@@ -681,7 +705,7 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
 }
 
 /* ================= RESPONSIVE ================= */
-@media(max-width:900px){.events-hero{grid-template-columns:1fr;gap:40px;min-height:auto}.hero-art{order:0}.arcade-console{grid-template-columns:1fr}.game-play-grid{grid-template-columns:1fr}.launch-digits{gap:12px}.launch-unit{min-width:62px}.launch-label::before,.launch-label::after{width:34px}.fest-planet{width:64px;height:64px}.fest-planet::after{width:106px;height:26px}.logo-orbit{width:300px;height:300px}.orbit-item{--r:140px}.orbit-ring.r1{width:280px;height:280px}.logo-orbit>img{width:160px}.orbit-logo{width:38px;height:38px}.browse-heading{flex-direction:column;align-items:flex-start}.event-filters{top:86px}}
+@media(max-width:900px){.events-hero{grid-template-columns:1fr;gap:40px;min-height:auto}.hero-art{order:0}.arcade-console{grid-template-columns:1fr}.game-play-grid{grid-template-columns:1fr}.launch-digits{gap:12px}.launch-unit{min-width:62px}.launch-label::before,.launch-label::after{width:34px}.fest-planet{width:64px;height:64px}.fest-planet::after{width:106px;height:26px}.logo-orbit{width:300px;height:300px}.orbit-item{--r:140px}.orbit-ring.r1{width:280px;height:280px}.logo-orbit-trigger{width:160px}.orbit-logo{width:38px;height:38px}.browse-heading{flex-direction:column;align-items:flex-start}.event-filters{top:86px}}
 @media(max-width:760px){.events-hero{padding:clamp(20px,4vw,50px) clamp(16px,4vw,40px) 0}.event-browser,.arcade{padding:clamp(30px,4vw,60px) clamp(16px,4vw,40px) 0}.arcade{padding-bottom:60px}.event-grid{grid-template-columns:1fr;gap:18px}.event-card{height:470px;min-height:470px}.card-desc{min-height:105px;max-height:105px}}
 @media(prefers-reduced-motion:reduce){.fest-glow,.fest-star,.fest-shooting,.fest-planet,.fest-moon,.orbit-item,.logo-sparkle,.launch-digits .launch-unit b,.launch-sep,.event-logo,.logo-shimmer,.logo-flame,.flame,.spark,.wing-ray{animation:none}.event-card{animation:none;transition:none}}
 </style>
@@ -706,34 +730,34 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
   </div>
   <!-- HERO SECTION -->
   <section class="events-hero" aria-labelledby="events-title">
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art">
       <div class="logo-orbit">
-        <!-- single ring track -->
-        <span class="orbit-ring r1"></span>
+        <div class="orbit-decoration" aria-hidden="true">
+          <span class="orbit-ring r1"></span>
 
-        <!-- 13 event logos on one ring -->
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/advitita.png" alt="Adv[IT]iya"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/battle of bands.png" alt="Battle of Bands"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/nrityadhara.png" alt="Nritya Dhara"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/awaaz-e-nukkad.png" alt="Awaaz-E-Nukkad"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/glitch mob.png" alt="Glitch Mob"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/capture the flag.png" alt="CTF"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/mun.png" alt="MUN"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/powerplay.png" alt="Powerplay"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/foosball.png" alt="Foosball"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/murder mystery.png" alt="Murder Mystery"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/Uncharted.png" alt="Uncharted"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/qaladarpan.png" alt="Qala Darpan"></div></div>
-        <div class="orbit-item"><div class="orbit-logo"><img src="./images/events/missing pieces.png" alt="Missing Piece"></div></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-advitiya" aria-label="View Adv[IT]iya event"><img src="./images/events/advitita.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-battle-of-bands" aria-label="View Battle of Bands event"><img src="./images/events/battle of bands.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-nritya-dhara" aria-label="View Nritya Dhara event"><img src="./images/events/nrityadhara.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-awaaz-e-nukkad" aria-label="View Awaaz-E-Nukkad event"><img src="./images/events/awaaz-e-nukkad.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-glitch-mob" aria-label="View Glitch Mob event"><img src="./images/events/glitch mob.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-ctf" aria-label="View CTF event"><img src="./images/events/capture the flag.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-mun" aria-label="View MUN event"><img src="./images/events/mun.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-powerplay" aria-label="View Powerplay event"><img src="./images/events/powerplay.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-foosball" aria-label="View Foosball event"><img src="./images/events/foosball.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-murder-mystery" aria-label="View Murder Mystery event"><img src="./images/events/murder mystery.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-uncharted" aria-label="View Uncharted event"><img src="./images/events/Uncharted.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-qala-darpan" aria-label="View Qala Darpan event"><img src="./images/events/qaladarpan.png" alt=""></a></div>
+          <div class="orbit-item"><a class="orbit-logo" href="#event-missing-piece" aria-label="View Missing Piece event"><img src="./images/events/missing pieces.png" alt=""></a></div>
+        </div>
 
-        <!-- tessera logo — static center -->
-        <img src="./images/tessera.png" alt="Graffiti Tessera logo">
+        <button class="logo-orbit-trigger" id="orbit-spin-trigger" type="button" aria-label="Spin event logos around the Graffiti logo">
+          <img src="./images/tessera.png" alt="">
+        </button>
 
-        <!-- subtle sparkles -->
-        <span class="logo-sparkle s1">✦</span>
-        <span class="logo-sparkle s2">✦</span>
-        <span class="logo-sparkle s3">✦</span>
-        <span class="logo-sparkle s4">✦</span>
+        <span class="logo-sparkle s1" aria-hidden="true">✦</span>
+        <span class="logo-sparkle s2" aria-hidden="true">✦</span>
+        <span class="logo-sparkle s3" aria-hidden="true">✦</span>
+        <span class="logo-sparkle s4" aria-hidden="true">✦</span>
       </div>
     </div>
     <div class="hero-content">
@@ -777,7 +801,7 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
         <div class="event-grid" id="festival-grid" aria-label="All festival events">
 
       <!-- FLAGSHIP -->
-      <article class="event-card event-card--flagship" data-category="CHAMPIONSHIP">
+      <article class="event-card event-card--flagship" id="event-advitiya" data-category="CHAMPIONSHIP">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#c8970a 0%,#7c3f00 60%,transparent 100%)"></div>
           <img src="./images/events/advitita.png" alt="Adv[IT]iya logo" class="event-logo">
@@ -800,7 +824,7 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
       </article>
 
       <!-- 01 -->
-      <article class="event-card event-card--performing" data-category="PERFORMING ARTS">
+      <article class="event-card event-card--performing" id="event-battle-of-bands" data-category="PERFORMING ARTS">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#d84a1b 0%,#7a1a00 60%,transparent 100%)"></div>
           <img src="./images/events/battle of bands.png" alt="Battle of Bands logo" class="event-logo">
@@ -812,12 +836,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span></div>
           <h4>Battle of Bands</h4>
           <div class="card-desc"><p>Where passion finds its voice. Watch talented bands battle it out through electrifying performances, powerful beats, and unforgettable melodies.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/battle-of-bands-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847876" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 02 -->
-      <article class="event-card event-card--performing" data-category="PERFORMING ARTS">
+      <article class="event-card event-card--performing" id="event-nritya-dhara" data-category="PERFORMING ARTS">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#d4a070 0%,#8a4a10 60%,transparent 100%)"></div>
           <img src="./images/events/nrityadhara.png" alt="Nritya Dhara logo" class="event-logo">
@@ -829,12 +853,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span></div>
           <h4>Nritya Dhara</h4>
           <div class="card-desc"><p>A celebration of dance and expression, bringing together talented performers to showcase diverse styles, creativity, and rhythm on one stage.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/nritya-dhara-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1846127" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 03 -->
-      <article class="event-card event-card--creative" data-category="CREATIVE ARTS">
+      <article class="event-card event-card--creative" id="event-qala-darpan" data-category="CREATIVE ARTS">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#c8820a 0%,#7a4a00 60%,transparent 100%)"></div>
           <img src="./images/events/qaladarpan.png" alt="Qala Darpan logo" class="event-logo">
@@ -846,12 +870,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">CREATIVE ARTS</span></div>
           <h4>Qala Darpan</h4>
           <div class="card-desc"><p>A platform to break the spotlight barrier, showcase hidden talents, and celebrate the creativity and individuality of every performer.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/qala-darpan-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847914" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 04 -->
-      <article class="event-card event-card--performing" data-category="PERFORMING ARTS">
+      <article class="event-card event-card--performing" id="event-awaaz-e-nukkad" data-category="PERFORMING ARTS">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#c8c080 0%,#7a6a20 60%,transparent 100%)"></div>
           <img src="./images/events/awaaz-e-nukkad.png" alt="Awaaz-E-Nukkad logo" class="event-logo">
@@ -863,12 +887,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">PERFORMING ARTS</span></div>
           <h4>Awaaz-E-Nukkad</h4>
           <div class="card-desc"><p>Street plays that bring social issues to life through impactful performances and storytelling.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/awaaz-e-nukkad-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847920" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 05 -->
-      <article class="event-card event-card--esports" data-category="ESPORTS">
+      <article class="event-card event-card--esports" id="event-glitch-mob" data-category="ESPORTS">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#b060e0 0%,#5a1a80 60%,transparent 100%)"></div>
           <img src="./images/events/glitch mob.png" alt="Glitch Mob logo" class="event-logo">
@@ -880,12 +904,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">ESPORTS</span></div>
           <h4>Glitch Mob</h4>
           <div class="card-desc"><p>Gear up for an ultimate e-sports showdown featuring BGMI, Free Fire, and Valorant, where strategy, teamwork, and gaming skills decide the champions.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <button type="button" class="event-join-btn glitch-register-open" id="glitch-register-open" aria-haspopup="dialog" aria-controls="glitch-register-dialog">REGISTER NOW <span aria-hidden="true">→</span></button>
         </div>
       </article>
 
       <!-- 06 -->
-      <article class="event-card event-card--cyber" data-category="CYBERSECURITY">
+      <article class="event-card event-card--cyber" id="event-ctf" data-category="CYBERSECURITY">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#30c0b0 0%,#006858 60%,transparent 100%)"></div>
           <img src="./images/events/capture the flag.png" alt="CTF logo" class="event-logo">
@@ -897,12 +921,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">CYBERSECURITY</span></div>
           <h4>CTF</h4>
           <div class="card-desc"><p>Think like a hacker, solve digital puzzles, uncover hidden flags, and prove your skills in an exciting battle of cybersecurity.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/ctf-capture-the-flag-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1846409" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 07 -->
-      <article class="event-card event-card--diplomacy" data-category="DIPLOMACY">
+      <article class="event-card event-card--diplomacy" id="event-mun" data-category="DIPLOMACY">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#c0a040 0%,#705800 60%,transparent 100%)"></div>
           <img src="./images/events/mun.png" alt="MUN logo" class="event-logo">
@@ -914,12 +938,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">DIPLOMACY</span></div>
           <h4>MUN</h4>
           <div class="card-desc"><p>Step into the shoes of world leaders, debate global issues, negotiate solutions, and shape perspectives through diplomacy and discussion.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/college-fests/graffiti-27-symbiosis-center-for-information-technology-scit-pune-576206" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 08 -->
-      <article class="event-card event-card--strategy" data-category="STRATEGY">
+      <article class="event-card event-card--strategy" id="event-powerplay" data-category="STRATEGY">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#c8b040 0%,#786000 60%,transparent 100%)"></div>
           <img src="./images/events/powerplay.png" alt="Powerplay logo" class="event-logo">
@@ -931,12 +955,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">STRATEGY</span></div>
           <h4>Powerplay</h4>
           <div class="card-desc"><p>Build your dream cricket team, bid for star players, manage your budget, and compete in an exciting battle of strategy and smart decisions.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/powerplay-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1846405" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 09 -->
-      <article class="event-card event-card--team" data-category="TEAM CHALLENGE">
+      <article class="event-card event-card--team" id="event-foosball" data-category="TEAM CHALLENGE">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#d4b820 0%,#806400 60%,transparent 100%)"></div>
           <img src="./images/events/foosball.png" alt="Foosball logo" class="event-logo">
@@ -948,12 +972,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">TEAM CHALLENGE</span></div>
           <h4>Foosball</h4>
           <div class="card-desc"><p>Get ready for a hilarious football challenge where players compete with their hands tied, testing coordination, teamwork, and quick thinking to score goals.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/foosball-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847510" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 10 -->
-      <article class="event-card event-card--deduction" data-category="DEDUCTION">
+      <article class="event-card event-card--deduction" id="event-murder-mystery" data-category="DEDUCTION">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#b04040 0%,#600000 60%,transparent 100%)"></div>
           <img src="./images/events/murder mystery.png" alt="Murder Mystery logo" class="event-logo">
@@ -965,12 +989,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">DEDUCTION</span></div>
           <h4>Murder Mystery</h4>
           <div class="card-desc"><p>Unravel hidden clues, question suspects, connect the dots, and put your detective instincts to the test to uncover the truth behind a mysterious crime.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/murder-mystery-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847848" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 11 -->
-      <article class="event-card event-card--adventure" data-category="ADVENTURE">
+      <article class="event-card event-card--adventure" id="event-uncharted" data-category="ADVENTURE">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#b09020 0%,#6a5000 60%,transparent 100%)"></div>
           <img src="./images/events/Uncharted.png" alt="Uncharted logo" class="event-logo">
@@ -982,12 +1006,12 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">ADVENTURE</span></div>
           <h4>Uncharted</h4>
           <div class="card-desc"><p>Step into the unknown, solve intriguing challenges, uncover hidden clues, and navigate unexpected twists in an adventure full of excitement.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/uncharted-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847871" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <!-- 12 -->
-      <article class="event-card event-card--business" data-category="BUSINESS CASE">
+      <article class="event-card event-card--business" id="event-missing-piece" data-category="BUSINESS CASE">
         <div class="event-card-media">
           <div class="logo-glow" style="background:radial-gradient(ellipse,#b0a070 0%,#605a30 60%,transparent 100%)"></div>
           <img src="./images/events/missing pieces.png" alt="Missing Piece logo" class="event-logo">
@@ -999,7 +1023,7 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
           <div class="card-header"><span class="event-card-category">BUSINESS CASE</span></div>
           <h4>Missing Piece</h4>
           <div class="card-desc"><p>Turn challenges into opportunities by analysing business cases, making informed decisions, and presenting creative solutions to real-world problems.</p></div>
-          <a href="#" class="event-join-btn">REGISTER NOW <span>→</span></a>
+          <a href="https://unstop.com/events/the-missing-pieces-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847523" class="event-join-btn" target="_blank" rel="noopener noreferrer">REGISTER NOW <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
@@ -1190,14 +1214,14 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
               <span class="mini-game-index">02 / REACT</span>
             </div>
             <h3 id="mole-title">Whack-a-Mole</h3>
-            <p class="mini-game-instructions">Tap or click each mole as it pops up. Catch as many as you can before the 20-second round ends.</p>
+            <p class="mini-game-instructions">Moles are worth +1 point; bombs cost 2. Watch each target before tapping, and score as much as you can in 20 seconds.</p>
             <div class="mini-game-play-area mole-play-area">
               <div class="mole-garden">
                 <div class="mole-garden-header"><span>MOLE MEADOW</span><span>9 HOLES</span></div>
                 <div class="mole-grid" id="mole-grid" role="group" aria-label="Whack-a-Mole holes"></div>
               </div>
               <div class="mini-game-controls">
-                <div class="mini-game-score"><span id="mole-score">0</span><small>HITS</small></div>
+                <div class="mini-game-score"><span id="mole-score">0</span><small>POINTS</small></div>
                 <div class="mole-clock" id="mole-clock" role="meter" aria-label="Round time" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20" aria-valuetext="20 seconds remaining">
                   <span class="mole-clock-readout"><strong id="mole-time">20</strong><small>SECONDS LEFT</small></span>
                   <span class="mole-clock-track"><span class="mole-clock-fill" id="mole-clock-fill"></span></span>
@@ -1214,7 +1238,7 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
               <span class="mini-game-index">03 / FLY</span>
             </div>
             <h3 id="sky-title">Sky Hop</h3>
-            <p class="mini-game-instructions">Press Start flight, then tap FLAP, click the sky, or press Space to keep your bird airborne. Fly through the wide gaps between pipes.</p>
+            <p class="mini-game-instructions">Press Start flight, then tap FLAP, click the sky, or press Space to fly through the gates. Gaps tighten and gates move faster as your score grows.</p>
             <div class="sky-game-area">
             <span class="sky-hint" aria-hidden="true">SPACE / TAP TO FLAP</span>
               <canvas class="sky-canvas" id="sky-canvas" width="720" height="360" tabindex="0" aria-label="Sky Hop game field"></canvas>
@@ -1290,6 +1314,31 @@ h1 span{font:400 clamp(40px,5.5vw,70px)/1.1 var(--tag);color:var(--sp-accent);le
     </dialog>
   </section>
 </main>
+<dialog class="glitch-register-dialog" id="glitch-register-dialog" aria-labelledby="glitch-register-title">
+  <div class="glitch-register-panel">
+    <div class="glitch-register-heading">
+      <div>
+        <span class="glitch-register-kicker">GLITCH MOB · CHOOSE YOUR GAME</span>
+        <h2 id="glitch-register-title">Select a tournament</h2>
+      </div>
+      <button class="glitch-register-close" id="glitch-register-close" type="button" aria-label="Close game selection">×</button>
+    </div>
+    <div class="glitch-game-options">
+      <a class="glitch-game-option" href="https://unstop.com/events/glitch-mob-bgmi-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1846300" target="_blank" rel="noopener noreferrer">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Battlegrounds_Mobile_India%2C_BGMI_LOGO_white_-_1082x360.png" alt="BGMI (PUBG) logo" width="88" height="88" loading="lazy" decoding="async">
+        <span class="glitch-game-option-info"><strong>BGMI / PUBG</strong><span>Register on Unstop <span aria-hidden="true">→</span></span></span>
+      </a>
+      <a class="glitch-game-option" href="https://unstop.com/events/glitch-mob-free-fire-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1847493" target="_blank" rel="noopener noreferrer">
+        <img src="https://play-lh.googleusercontent.com/clwo-MH9SN9nVTc1iVA9Gw94QiPtd4Nz_hCo-ksTaOLxtKaNQyUFDG0oTnp58kMIp2szrtVM8h6gPIfNgeo4IBs=w240-h480-rw" alt="Free Fire app logo" width="88" height="88" loading="lazy" decoding="async">
+        <span class="glitch-game-option-info"><strong>Free Fire</strong><span>Register on Unstop <span aria-hidden="true">→</span></span></span>
+      </a>
+      <a class="glitch-game-option" href="https://unstop.com/events/glitch-mob-valorant-graffiti-27-symbiosis-center-for-information-technology-scit-pune-1846337" target="_blank" rel="noopener noreferrer">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version.svg" alt="Valorant logo" width="88" height="88" loading="lazy" decoding="async">
+        <span class="glitch-game-option-info"><strong>Valorant</strong><span>Register on Unstop <span aria-hidden="true">→</span></span></span>
+      </a>
+    </div>
+  </div>
+</dialog>
 <footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a><a href="tel:+918010591120">Ishwari · +91 8010591120</a></nav></footer>
 <div id="nav-loader" class="nav-loader" role="status" aria-live="polite" aria-hidden="true">
   <div class="nav-loader-inner">

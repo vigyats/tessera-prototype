@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07151a">
 <meta name="description" content="Capture your Graffiti 2027 moments in a Tessera-inspired photo strip.">
 <title>ePhotobooth · Graffiti 2027</title>
-<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=photobooth-about-space"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./ephotobooth.js?v=16"></script>
+<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=photobooth-linkedin-6"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./ephotobooth.js?v=28"></script>
 </head><body class="photobooth-page">
 <div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <header>
@@ -16,9 +16,67 @@
   <section class="photobooth-intro" aria-labelledby="photobooth-title">
     <span class="photobooth-eyebrow"><i></i> GRAFFITI 2027 <b>·</b> THE TESSERA BOOTH</span>
     <h1 id="photobooth-title">Make a moment.<br><em>Keep it in pieces.</em></h1>
-    <p>Capture three frames, retake any shot, then download your Tessera photo strip.</p>
+    <p>Choose a three-frame Tessera photo strip or design a LinkedIn-ready Graffiti headshot post.</p>
   </section>
-  <div class="photobooth-layout">
+  <section class="booth-format-picker" id="booth-format-picker" aria-labelledby="format-title">
+    <div class="booth-format-heading">
+      <span class="booth-format-eyebrow"><i aria-hidden="true">01</i> YOUR GRAFFITI MOMENT</span>
+      <h2 id="format-title">Choose your format</h2>
+      <p>Pick how you want to take a piece of Tessera with you.</p>
+    </div>
+    <div class="booth-format-options">
+      <button class="booth-format-card" id="choose-strip" type="button" data-mode="strip">
+        <span class="booth-format-card-top"><span class="booth-format-number">01</span><span class="booth-format-tag">PRINTED KEEPSAKE</span></span>
+        <span class="booth-format-visual" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="21" y="7" width="31" height="43" rx="3"></rect>
+            <rect x="15" y="12" width="31" height="43" rx="3"></rect>
+            <rect x="9" y="17" width="31" height="43" rx="3"></rect>
+            <path d="M17 29h15M17 35h12M17 41h15"></path>
+          </svg>
+        </span>
+        <span class="booth-format-copy"><strong>Photo strip</strong><small>Three frames, one Tessera keepsake.</small></span>
+        <span class="booth-format-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="booth-format-card booth-format-card--linkedin" id="choose-linkedin" type="button" data-mode="linkedin">
+        <span class="booth-format-card-top"><span class="booth-format-number">02</span><span class="booth-format-tag">PROFILE-READY POST</span></span>
+        <span class="booth-format-visual" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="23"></circle>
+            <circle cx="32" cy="25" r="7"></circle>
+            <path d="M18 47c2.4-7.5 7.1-11 14-11s11.6 3.5 14 11"></path>
+          </svg>
+        </span>
+        <span class="booth-format-copy"><strong>LinkedIn post</strong><small>One headshot, four branded templates.</small></span>
+        <span class="booth-format-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </section>
+  <div class="booth-mode-toolbar" id="booth-mode-toolbar" hidden>
+    <button class="booth-mode-back" id="change-format" type="button">← CHANGE FORMAT</button>
+    <span id="booth-mode-name">PHOTO STRIP</span>
+  </div>
+  <section class="linkedin-details" id="linkedin-details" aria-labelledby="linkedin-details-title" hidden>
+    <span class="linkedin-details-kicker">PERSONALIZE YOUR GRAFFITI POST</span>
+    <h2 id="linkedin-details-title">How should we credit you?</h2>
+    <p>Your name is required. Add a designation and company if you would like them shown beneath it.</p>
+    <form class="linkedin-details-form" id="linkedin-details-form">
+      <label class="linkedin-field linkedin-field--wide" for="linkedin-name">Your name <span>REQUIRED</span>
+        <input id="linkedin-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+      </label>
+      <label class="linkedin-field" for="linkedin-designation">Designation <span>OPTIONAL</span>
+        <input id="linkedin-designation" name="designation" type="text" autocomplete="organization-title" maxlength="80">
+      </label>
+      <label class="linkedin-field" for="linkedin-company">Company <span>OPTIONAL</span>
+        <input id="linkedin-company" name="company" type="text" autocomplete="organization" maxlength="80">
+      </label>
+      <div class="linkedin-details-actions">
+        <button class="booth-mode-back" id="linkedin-details-back" type="button">← BACK</button>
+        <button class="booth-button booth-button--post" type="submit">CONTINUE TO POST <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </section>
+  <div class="photobooth-layout" id="photobooth-layout" hidden>
     <section class="camera-station" aria-label="Camera booth">
       <div class="camera-topline"><span>LIVE VIEW</span><span class="camera-status"><i></i><b id="camera-status">CAMERA OFF</b></span></div>
       <div class="camera-view">
@@ -39,7 +97,7 @@
       </div>
       <p class="camera-permission-note">Camera access stays in your browser. Nothing is uploaded.</p>
     </section>
-    <section class="printer-station" aria-labelledby="strip-title">
+    <section class="printer-station" id="printer-station" aria-labelledby="strip-title">
       <div class="printer-heading">
         <div><span class="printer-kicker">THE TESSERA PRINTER</span><h2 id="strip-title">Your photo strip</h2></div>
         <span class="print-progress" id="print-progress">0 / 3 PRINTED</span>
@@ -76,6 +134,23 @@
       </div>
       <p class="printer-hint" id="printer-hint" aria-live="polite">Your shots will print here, one at a time.</p>
       <a class="download-fallback" id="download-fallback" download="graffiti-2027-tessera-photo-strip.png" hidden>DOWNLOAD STRIP AGAIN <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="linkedin-station" id="linkedin-station" aria-labelledby="linkedin-title" hidden>
+      <div class="linkedin-heading"><div><span class="printer-kicker">GRAFFITI × TESSERA × SCIT</span><h2 id="linkedin-title">Your LinkedIn post</h2></div><span class="linkedin-size">4:5 POST</span></div>
+      <div class="linkedin-template-options" role="group" aria-label="Choose a LinkedIn post template">
+        <button class="linkedin-template is-selected" type="button" data-template="classic" aria-pressed="true"><i aria-hidden="true"></i><span>Classic Blue</span></button>
+        <button class="linkedin-template" type="button" data-template="mosaic" aria-pressed="false"><i aria-hidden="true"></i><span>Mosaic Blue</span></button>
+        <button class="linkedin-template" type="button" data-template="editorial" aria-pressed="false"><i aria-hidden="true"></i><span>Campus Blue</span></button>
+        <button class="linkedin-template" type="button" data-template="afterglow" aria-pressed="false"><i aria-hidden="true"></i><span>Midnight Blue</span></button>
+      </div>
+      <div class="linkedin-preview-frame"><canvas id="linkedin-renderer" width="1080" height="1350" aria-label="Preview of your branded LinkedIn post"></canvas></div>
+      <p class="linkedin-status" id="linkedin-status" aria-live="polite">Capture a headshot to preview your post.</p>
+      <div class="linkedin-actions">
+        <button class="booth-button booth-button--secondary" id="linkedin-retake" type="button" disabled>RETAKE HEADSHOT <span aria-hidden="true">↻</span></button>
+        <button class="booth-button booth-button--download" id="linkedin-download" type="button" disabled>DOWNLOAD IMAGE <span aria-hidden="true">↓</span></button>
+        <button class="booth-button booth-button--post" id="linkedin-post" type="button" disabled>POST ON LINKEDIN <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="linkedin-share-note">Your post is prepared on your device. LinkedIn will open so you can upload the downloaded image and publish it yourself.</p>
     </section>
   </div>
   <canvas id="strip-renderer" class="strip-renderer" aria-hidden="true"></canvas>

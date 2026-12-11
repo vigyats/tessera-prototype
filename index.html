@@ -107,7 +107,7 @@ html.intro-release .loader-progress-fill,html.intro-skipped .loader-progress-fil
 document.addEventListener('DOMContentLoaded',function(){document.dispatchEvent(new Event('graffiti:experience-start'));});
 </script>
 <link rel="preload" as="image" href="./images/favicon.png">
-<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.b92f017784.css">
+<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.1eb8edcd26.css">
 <style id="homepage-color-style">
 body.homepage-theme{background-color:#02040a;background-image:radial-gradient(ellipse at 50% 46%,#0d34383d,transparent 54%),linear-gradient(180deg,#050912,#020408 72%,#060609)}
 body.homepage-theme .ambient{opacity:.82;background-image:radial-gradient(1px 1px at 18px 30px,#ffffff 99%,transparent),radial-gradient(1px 1px at 74px 120px,#a9dfe9 99%,transparent),radial-gradient(2px 2px at 134px 64px,#ffffff 99%,transparent),radial-gradient(1px 1px at 221px 190px,#f6d79a 99%,transparent);background-size:280px 240px,330px 290px,410px 360px,520px 440px;background-repeat:repeat}
@@ -246,7 +246,7 @@ body.homepage-theme .art-viewport::before{content:"";position:absolute;z-index:2
     if(window.THREE){clearInterval(check);init();}
   },50);
 })();
-</script><script defer src="./main.d56eca1ccf.js"></script><script defer src="./world.a7368f8ada.js"></script>
+</script><script defer src="./main.103d42628f.js"></script><script defer src="./world.b883fc7e94.js"></script>
 <link rel="canonical" href="https://graffiti.scit.edu/">
 </head><body class="homepage-theme">
 <div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
@@ -267,7 +267,8 @@ body.homepage-theme .art-viewport::before{content:"";position:absolute;z-index:2
 <main class="tessera-stage">
   <section id="sculpture" class="art-panel" aria-label="Animated Tessera mosaic sculpture">
     <div class="art-viewport">
-      <img class="tessera-centerpiece" src="./images/tessera.png" alt="Tessera">
+      <button class="tessera-spin-trigger" type="button" aria-label="Animate the Tessera stones"></button>
+      <img class="tessera-centerpiece" src="./images/tessera.png" alt="Tessera logo">
       <div id="world" role="img" aria-label="A floating three-dimensional mosaic of jewel-toned Tessera glass and gold facets"></div>
       <div class="theme-memory-veil" aria-hidden="true"></div>
       <div class="scene-details">
@@ -302,7 +303,14 @@ body.homepage-theme .art-viewport::before{content:"";position:absolute;z-index:2
           <span class="scene-caption-rule"></span>
           <span class="scene-caption-foot">DRAG A STONE · RELEASE TO RETURN</span>
         </div>
-        <div class="scene-palette" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>THE PALETTE</span></div>
+        <div class="scene-palette" role="group" aria-label="Choose a stone palette">
+          <button type="button" aria-label="Teal palette" aria-pressed="false" data-palette-color="#138f81" style="--swatch-color:#138f81"></button>
+          <button type="button" aria-label="Gold palette" aria-pressed="false" data-palette-color="#e2af4c" style="--swatch-color:#e2af4c"></button>
+          <button type="button" aria-label="Red palette" aria-pressed="false" data-palette-color="#e14c36" style="--swatch-color:#e14c36"></button>
+          <button type="button" aria-label="Cream palette" aria-pressed="false" data-palette-color="#f1dfb5" style="--swatch-color:#f1dfb5"></button>
+          <button type="button" aria-label="Forest palette" aria-pressed="false" data-palette-color="#26695e" style="--swatch-color:#26695e"></button>
+          <span>THE PALETTE</span>
+        </div>
         <section class="theme-memory-card" aria-live="polite" aria-atomic="true" hidden>
           <button class="theme-memory-close" type="button" aria-label="Close Graffiti archive">×</button>
           <span class="theme-memory-kicker"><i></i> FROM THE ARCHIVE <b>GRAFFITI / <span></span></b></span>

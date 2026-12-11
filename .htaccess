@@ -5,6 +5,8 @@
   DirectoryIndex index.html home.html
 </IfModule>
 
+ErrorDocument 404 /404.html
+
 <IfModule mod_headers.c>
   # Revalidate HTML and editable source assets on every visit.
   <FilesMatch "\.(html?|css|js|cjs)$">
@@ -27,6 +29,5 @@
   RewriteRule \.(?:css|js|cjs|mjs|woff2?|ttf|otf|png|jpe?g|gif|svg|ico|webp|avif|map|json|xml|txt|pdf|zip)$ - [L,NC]
   RewriteRule ^README\.md$ - [L,NC]
 
-  # Former page routes lead directly to the current homepage.
-  RewriteRule ^.+$ https://graffiti.scit.edu/ [R=301,L]
+  # Unknown paths retain their 404 status and use the branded error document.
 </IfModule>

@@ -26,6 +26,8 @@
     const camera=new THREE.PerspectiveCamera(36,1,.1,80);
     camera.position.set(0,0,9.2);
     const compactLayout=matchMedia('(max-width:760px)').matches;
+    const tesseraLogoImage=document.querySelector('.tessera-centerpiece');
+    const tesseraSpinButton=document.querySelector('.tessera-spin-trigger');
     const horizontalOrbitScale=compactLayout?.30:.37;
     const verticalOrbitScale=compactLayout?.30:.39;
     const stoneSizeScale=compactLayout?.82:1;
@@ -111,6 +113,7 @@
       if(geometry!==indexed)indexed.dispose();
       const positions=geometry.attributes.position;
       const colors=new Float32Array(positions.count*3);
+      const shades=new Float32Array(positions.count);
       for(let i=0;i<positions.count;i+=3){
         const shade=.68+random(seed*71+i)*.52;
         for(let vertex=0;vertex<3;vertex++){
@@ -118,9 +121,11 @@
           colors[offset]=color.r*shade;
           colors[offset+1]=color.g*shade;
           colors[offset+2]=color.b*shade;
+          shades[i+vertex]=shade;
         }
       }
       geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+      geometry.userData.paletteShades=shades;
       geometry.computeVertexNormals();
       return geometry;
     }
@@ -128,6 +133,7 @@
     const orbitTilt=.24;
     const tiles=[];
     const mobileStonePositions=[[-1.3,-.14],[1.04,-.14],[1.4,-.34],[-.92,-.48],[.95,-.48]];
+    const innerSpinnerStoneIndices=new Set([0,5,10]);
     const tileCount=compactLayout?mobileStonePositions.length:48;
     for(let i=0;i<tileCount;i++){
       const angle=(i/tileCount)*Math.PI*2+(random(i+1)-.5)*(Math.PI*2/tileCount*.55);
@@ -190,6 +196,11 @@
     }
 
     const dragItems=[...tiles,...innerStones,...gems];
+    dragItems.forEach(item=>{
+      item.originalColors=item.stone.geometry.attributes.color.array.slice();
+    });
+    const paletteAnimations=[];
+    const paletteButtons=Array.from(document.querySelectorAll('.scene-palette [data-palette-color]'));
     const raycastMeshes=dragItems.map(item=>item.stone);
     const raycaster=new THREE.Raycaster();
     const pointer=new THREE.Vector2();
@@ -221,7 +232,6 @@
       composition.add(line);
       orbitLines.push({line,scale});
     }
-
     const dustCount=compactLayout?12:180;
     const dustPositions=new Float32Array(dustCount*3);
     const dustOrbit=[];
@@ -251,6 +261,8 @@
     let elapsed=0,last=performance.now(),lastDraw=0,raf=null;
     let introStartedAt=null;
     let pointerX=0,targetX=0;
+    let spinStartedAt=null;
+    const spinDuration=3600;
     let ready=false,contextLost=false;
     function positionItem(item,x,y,z){
       if(activeDrag&&activeDrag.item===item)return;
@@ -356,6 +368,20 @@
     function draw(){
       const time=elapsed;
       const drift=window.worldPaused||reduced.matches?0:time;
+      const spinActive=spinStartedAt!==null;
+      const spinProgress=spinActive?Math.min((performance.now()-spinStartedAt)/spinDuration,1):1;
+      const spinBlend=spinActive?Math.sin(spinProgress*Math.PI):0;
+      const spinEase=spinProgress*spinProgress*(3-2*spinProgress);
+      let orbitRadiusX=0,orbitRadiusY=0;
+      if(spinActive&&!compactLayout&&tesseraLogoImage&&mount.clientHeight){
+        const logoBounds=tesseraLogoImage.getBoundingClientRect();
+        const viewHeight=2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5));
+        const pixelsPerWorldUnit=mount.clientHeight/viewHeight;
+        if(pixelsPerWorldUnit>0){
+          orbitRadiusX=logoBounds.width*.5/pixelsPerWorldUnit+.14;
+          orbitRadiusY=logoBounds.height*.5/pixelsPerWorldUnit+.14;
+        }
+      }
       tiles.forEach((tile,index)=>{
         const angle=tile.angle-drift*.045;
         const entry=entryProgress(index*.022);
@@ -363,12 +389,10 @@
         const radiusY=Math.min(2.42,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*verticalOrbitScale);
         const mobilePosition=mobileStonePositions[index];
         const entryRadius=.08+entry*(tile.radius-.08);
-        positionItem(
-          tile,
-          compactLayout?mobilePosition[0]*radiusX+Math.cos(drift*.42+tile.phase)*.035*entry:Math.cos(angle)*radiusX*entryRadius,
-          compactLayout?mobilePosition[1]*radiusY+Math.sin(drift*.5+tile.phase)*.035*entry:Math.sin(angle)*radiusY*entryRadius*Math.cos(orbitTilt),
-          compactLayout?Math.sin(drift*.4+tile.phase)*.06*entry:Math.sin(angle)*radiusY*entryRadius*Math.sin(orbitTilt)
-        );
+        let x=compactLayout?mobilePosition[0]*radiusX+Math.cos(drift*.42+tile.phase)*.035*entry:Math.cos(angle)*radiusX*entryRadius;
+        let y=compactLayout?mobilePosition[1]*radiusY+Math.sin(drift*.5+tile.phase)*.035*entry:Math.sin(angle)*radiusY*entryRadius*Math.cos(orbitTilt);
+        let z=compactLayout?Math.sin(drift*.4+tile.phase)*.06*entry:Math.sin(angle)*radiusY*entryRadius*Math.sin(orbitTilt);
+        positionItem(tile,x,y,z);
         tile.stone.rotation.set(
           tile.rotation.x+drift*.1,
           tile.rotation.y+drift*.14,
@@ -382,12 +406,19 @@
         const radiusX=Math.min(4.05,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*camera.aspect*horizontalOrbitScale);
         const radiusY=Math.min(2.42,2*camera.position.z*Math.tan(THREE.MathUtils.degToRad(camera.fov*.5))*verticalOrbitScale);
         const entryRadius=.12+entry*(stone.radius-.12);
-        positionItem(
-          stone,
-          Math.cos(angle)*radiusX*entryRadius,
-          Math.sin(angle)*radiusY*entryRadius*Math.cos(orbitTilt),
-          Math.sin(angle)*radiusY*entryRadius*Math.sin(orbitTilt)
-        );
+        let x=Math.cos(angle)*radiusX*entryRadius;
+        let y=Math.sin(angle)*radiusY*entryRadius*Math.cos(orbitTilt);
+        let z=Math.sin(angle)*radiusY*entryRadius*Math.sin(orbitTilt);
+        if(!compactLayout&&spinActive&&orbitRadiusX>0&&innerSpinnerStoneIndices.has(index)){
+          const spinPhase=spinEase*Math.PI*2+(index/5)*(Math.PI*2/3);
+          const orbitX=Math.cos(spinPhase)*orbitRadiusX;
+          const orbitY=Math.sin(spinPhase)*orbitRadiusY;
+          const orbitZ=Math.sin(spinPhase)*.04;
+          x+=(orbitX-x)*spinBlend;
+          y+=(orbitY-y)*spinBlend;
+          z+=(orbitZ-z)*spinBlend;
+        }
+        positionItem(stone,x,y,z);
         stone.stone.rotation.set(
           stone.rotation.x+drift*.15,
           stone.rotation.y+drift*.2,
@@ -432,6 +463,12 @@
       const dt=Math.min((now-last)/1000,.05);
       last=now;
       if(!window.worldPaused&&!reduced.matches)elapsed+=dt;
+      if(spinStartedAt!==null){
+        const spinElapsed=now-spinStartedAt;
+        if(spinElapsed>=spinDuration){
+          spinStartedAt=null;
+        }
+      }
       pointerX+=(targetX-pointerX)*(1-Math.exp(-6*dt));
       if(activeDrag){
         activeDrag.item.group.position.lerp(activeDrag.targetPosition,1-Math.exp(-24*dt));
@@ -446,8 +483,10 @@
           state.velocity.set(0,0,0);
         }
       });
-      if(now-lastDraw>=1000/60){lastDraw=now;draw();}
-      if(!window.worldPaused&&!reduced.matches||Math.abs(pointerX-targetX)>.001||returningStones.size>0||activeDrag||hasCollisionMotion()){
+      const hadPaletteAnimations=paletteAnimations.length>0;
+      updatePaletteAnimations(now);
+      if(now-lastDraw>=1000/60||hadPaletteAnimations){lastDraw=now;draw();}
+      if(!window.worldPaused&&!reduced.matches||Math.abs(pointerX-targetX)>.001||returningStones.size>0||activeDrag||hasCollisionMotion()||paletteAnimations.length>0||spinStartedAt!==null){
         raf=requestAnimationFrame(tick);
       }
     }
@@ -457,9 +496,71 @@
       last=performance.now();
       if(!document.hidden&&!contextLost){
         draw();
-        if(!window.worldPaused&&!reduced.matches||returningStones.size>0||activeDrag||hasCollisionMotion())raf=requestAnimationFrame(tick);
+        if(!window.worldPaused&&!reduced.matches||returningStones.size>0||activeDrag||hasCollisionMotion()||paletteAnimations.length>0||spinStartedAt!==null)raf=requestAnimationFrame(tick);
       }
     }
+    function updatePaletteAnimations(now){
+      for(let index=paletteAnimations.length-1;index>=0;index--){
+        const animation=paletteAnimations[index];
+        const progress=Math.max(0,Math.min((now-animation.started)/animation.duration,1));
+        if(progress>0){
+          const eased=progress*progress*(3-2*progress);
+          const colors=animation.attribute.array;
+          for(let colorIndex=0;colorIndex<colors.length;colorIndex++){
+            colors[colorIndex]=animation.from[colorIndex]+(animation.to[colorIndex]-animation.from[colorIndex])*eased;
+          }
+          animation.attribute.needsUpdate=true;
+        }
+        if(progress>=1)paletteAnimations.splice(index,1);
+      }
+    }
+    function selectPalette(button){
+      const paletteColor=new THREE.Color(button.dataset.paletteColor);
+      const shuffledItems=dragItems.slice();
+      for(let index=shuffledItems.length-1;index>0;index--){
+        const other=Math.floor(Math.random()*(index+1));
+        [shuffledItems[index],shuffledItems[other]]=[shuffledItems[other],shuffledItems[index]];
+      }
+      const coloredItems=new Set(shuffledItems.slice(0,Math.ceil(shuffledItems.length/2)));
+      const now=performance.now();
+      paletteAnimations.length=0;
+      dragItems.forEach((item,index)=>{
+        const attribute=item.stone.geometry.attributes.color;
+        const from=attribute.array.slice();
+        const to=new Float32Array(from.length);
+        if(coloredItems.has(item)){
+          const shades=item.stone.geometry.userData.paletteShades;
+          for(let vertex=0;vertex<shades.length;vertex++){
+            const offset=vertex*3;
+            to[offset]=paletteColor.r*shades[vertex];
+            to[offset+1]=paletteColor.g*shades[vertex];
+            to[offset+2]=paletteColor.b*shades[vertex];
+          }
+        }else{
+          to.set(item.originalColors);
+        }
+        paletteAnimations.push({attribute,from,to,started:now+index*5,duration:650});
+      });
+      paletteButtons.forEach(paletteButton=>{
+        const selected=paletteButton===button;
+        paletteButton.setAttribute('aria-pressed',String(selected));
+      });
+      if(reduced.matches){
+        updatePaletteAnimations(now+paletteAnimations.length*5+650);
+        draw();
+      }else if(!raf){
+        start();
+      }
+    }
+    paletteButtons.forEach(button=>{
+      button.addEventListener('click',()=>selectPalette(button));
+    });
+    function spinMosaic(){
+      if(reduced.matches||compactLayout)return;
+      spinStartedAt=performance.now();
+      if(!raf)start();
+    }
+    if(tesseraSpinButton)tesseraSpinButton.addEventListener('click',spinMosaic);
     document.addEventListener('graffiti:experience-start',()=>{
       introStartedAt=elapsed;
       start();
@@ -539,7 +640,12 @@
       if(!raf)start();
     });
     window.addEventListener('world-motion',start);
-    reduced.addEventListener('change',start);
+    reduced.addEventListener('change',()=>{
+      if(reduced.matches&&spinStartedAt!==null){
+        spinStartedAt=null;
+      }
+      start();
+    });
     document.addEventListener('visibilitychange',start);
     new ResizeObserver(resize).observe(mount);
     renderer.domElement.addEventListener('webglcontextlost',event=>{

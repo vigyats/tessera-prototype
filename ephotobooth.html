@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07151a">
 <meta name="description" content="Capture your Graffiti 2027 moments in a Tessera-inspired photo strip.">
 <title>ePhotobooth · Graffiti 2027</title>
-<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=photobooth-linkedin-6"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./ephotobooth.js?v=28"></script>
+<link rel="icon" href="./images/favicon.png"><link rel="stylesheet" href="./style.css?v=photobooth-upload-12"><script defer src="./main.js?v=mobile-nav-2"></script><script defer src="./ephotobooth.js?v=38"></script>
 </head><body class="photobooth-page">
 <div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <header>
@@ -16,7 +16,7 @@
   <section class="photobooth-intro" aria-labelledby="photobooth-title">
     <span class="photobooth-eyebrow"><i></i> GRAFFITI 2027 <b>·</b> THE TESSERA BOOTH</span>
     <h1 id="photobooth-title">Make a moment.<br><em>Keep it in pieces.</em></h1>
-    <p>Choose a three-frame Tessera photo strip or design a LinkedIn-ready Graffiti headshot post.</p>
+    <p>Choose a three-frame photo strip, a Tessera Lens photo, or a LinkedIn-ready Graffiti headshot post.</p>
   </section>
   <section class="booth-format-picker" id="booth-format-picker" aria-labelledby="format-title">
     <div class="booth-format-heading">
@@ -48,6 +48,18 @@
           </svg>
         </span>
         <span class="booth-format-copy"><strong>LinkedIn post</strong><small>One headshot, four branded templates.</small></span>
+        <span class="booth-format-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="booth-format-card booth-format-card--lens" id="choose-lens" type="button" data-mode="lens">
+        <span class="booth-format-card-top"><span class="booth-format-number">03</span><span class="booth-format-tag">FIVE QUICK LOOKS</span></span>
+        <span class="booth-format-visual" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="23"></circle>
+            <circle cx="32" cy="32" r="8"></circle>
+            <path d="M32 9v8M32 47v8M9 32h8M47 32h8M15.7 15.7l5.7 5.7M42.6 42.6l5.7 5.7M48.3 15.7l-5.7 5.7M21.4 42.6l-5.7 5.7"></path>
+          </svg>
+        </span>
+        <span class="booth-format-copy"><strong>Tessera Lens</strong><small>Pick a look, capture a moment, download your photo.</small></span>
         <span class="booth-format-arrow" aria-hidden="true">↗</span>
       </button>
     </div>
@@ -90,12 +102,33 @@
         <span class="camera-corner camera-corner--bl" aria-hidden="true"></span><span class="camera-corner camera-corner--br" aria-hidden="true"></span>
         <span class="camera-frame-count" id="camera-frame-count">FRAME 01 / 03</span>
       </div>
+      <div class="tessera-lens-picker">
+        <div class="tessera-lens-picker-heading">
+          <span>CHOOSE YOUR LOOK</span>
+          <small>Each strip frame keeps the look selected when captured.</small>
+        </div>
+        <div class="tessera-lens-options" role="group" aria-label="Tessera Lens filters">
+          <button class="tessera-lens-option is-selected" type="button" data-lens="natural" aria-pressed="true"><i aria-hidden="true"></i><span>Natural</span></button>
+          <button class="tessera-lens-option" type="button" data-lens="golden-hour" aria-pressed="false"><i aria-hidden="true"></i><span>Golden Hour</span></button>
+          <button class="tessera-lens-option" type="button" data-lens="soft-film" aria-pressed="false"><i aria-hidden="true"></i><span>Soft Film</span></button>
+          <button class="tessera-lens-option" type="button" data-lens="cool-afterglow" aria-pressed="false"><i aria-hidden="true"></i><span>Afterglow</span></button>
+          <button class="tessera-lens-option" type="button" data-lens="neon-pop" aria-pressed="false"><i aria-hidden="true"></i><span>Neon Pop</span></button>
+        </div>
+      </div>
+      <p class="camera-frame-note">Only the area inside this frame appears in your photo strip.</p>
       <p class="camera-error" id="camera-error" role="alert" hidden></p>
       <div class="camera-controls">
         <button class="booth-button booth-button--secondary" id="camera-enable" type="button">ENABLE CAMERA <span aria-hidden="true">↗</span></button>
         <button class="booth-button booth-button--capture" id="camera-capture" type="button" disabled><i aria-hidden="true"></i><span id="capture-label">CAPTURE PHOTO 1</span></button>
       </div>
-      <p class="camera-permission-note">Camera access stays in your browser. Nothing is uploaded.</p>
+      <p class="camera-permission-note">Camera and uploaded photos stay in your browser. Nothing is uploaded.</p>
+      <div class="linkedin-upload-row" id="linkedin-upload-row" hidden>
+        <label class="booth-button booth-button--secondary linkedin-upload-control">
+          <input id="linkedin-photo-upload" type="file" accept="image/*" aria-label="Upload a photo for your LinkedIn post">
+          <span>UPLOAD PHOTO</span><span aria-hidden="true">↑</span>
+        </label>
+        <p class="linkedin-upload-status" id="linkedin-upload-status" aria-live="polite">Choose a photo from your device instead of using the camera.</p>
+      </div>
     </section>
     <section class="printer-station" id="printer-station" aria-labelledby="strip-title">
       <div class="printer-heading">
@@ -125,15 +158,42 @@
           <button class="retake-frame" type="button" data-retake="2" disabled>RETAKE 03 <span aria-hidden="true">↻</span></button>
         </div>
         <div class="strip-footer">
-          <img class="strip-footer-graffiti" src="./images/favicon.png" alt="Graffiti">
+          <img class="strip-footer-graffiti" src="./images/graffiti.png" alt="Graffiti 2027">
         </div>
       </div>
       <div class="printer-controls">
         <button class="booth-button booth-button--secondary" id="start-over" type="button" disabled>START OVER <span aria-hidden="true">↺</span></button>
         <button class="booth-button booth-button--download" id="download-strip" type="button" disabled>DOWNLOAD STRIP <span aria-hidden="true">↓</span></button>
       </div>
+      <button class="booth-button booth-button--story" id="generate-instagram-story" type="button" disabled>GENERATE INSTAGRAM STORY <span aria-hidden="true">↗</span></button>
       <p class="printer-hint" id="printer-hint" aria-live="polite">Your shots will print here, one at a time.</p>
       <a class="download-fallback" id="download-fallback" download="graffiti-2027-tessera-photo-strip.png" hidden>DOWNLOAD STRIP AGAIN <span aria-hidden="true">↓</span></a>
+      <section class="instagram-story-panel" id="instagram-story-panel" aria-labelledby="instagram-story-title" hidden>
+        <div class="instagram-story-heading">
+          <span class="printer-kicker">A LITTLE NOSTALGIA, READY TO SHARE</span>
+          <h3 id="instagram-story-title">Your Tessera story</h3>
+        </div>
+        <div class="instagram-story-preview">
+          <canvas id="instagram-story-renderer" width="1080" height="1920" aria-label="Preview of your Instagram story"></canvas>
+        </div>
+        <p class="instagram-story-status" id="instagram-story-status" aria-live="polite">Your story is ready to save and share.</p>
+        <a class="download-fallback" id="instagram-story-download" download="graffiti-2027-tessera-instagram-story.png" hidden>DOWNLOAD STORY AGAIN <span aria-hidden="true">↓</span></a>
+      </section>
+    </section>
+    <section class="tessera-lens-station" id="tessera-lens-station" aria-labelledby="tessera-lens-title" hidden>
+      <div class="tessera-lens-heading">
+        <div><span class="printer-kicker">FIVE QUICK LOOKS</span><h2 id="tessera-lens-title">Your Tessera Lens</h2></div>
+        <span class="linkedin-size">ONE SHOT</span>
+      </div>
+      <div class="tessera-lens-preview" id="tessera-lens-preview">
+        <img id="tessera-lens-photo" alt="Your filtered photo" hidden>
+        <div class="tessera-lens-placeholder" id="tessera-lens-placeholder"><span aria-hidden="true">✦</span><b>Your moment goes here</b><small>Choose a look and capture a photo.</small></div>
+      </div>
+      <p class="tessera-lens-status" id="tessera-lens-status" aria-live="polite">Choose a look and capture a photo to get started.</p>
+      <div class="tessera-lens-actions">
+        <button class="booth-button booth-button--secondary" id="tessera-lens-retake" type="button" disabled>RETAKE <span aria-hidden="true">↻</span></button>
+        <a class="booth-button booth-button--download" id="tessera-lens-download" download="tessera-lens.png" hidden>DOWNLOAD PHOTO <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
     <section class="linkedin-station" id="linkedin-station" aria-labelledby="linkedin-title" hidden>
       <div class="linkedin-heading"><div><span class="printer-kicker">GRAFFITI × TESSERA × SCIT</span><h2 id="linkedin-title">Your LinkedIn post</h2></div><span class="linkedin-size">4:5 POST</span></div>
@@ -143,19 +203,30 @@
         <button class="linkedin-template" type="button" data-template="editorial" aria-pressed="false"><i aria-hidden="true"></i><span>Campus Blue</span></button>
         <button class="linkedin-template" type="button" data-template="afterglow" aria-pressed="false"><i aria-hidden="true"></i><span>Midnight Blue</span></button>
       </div>
+      <div class="linkedin-crop-editor" id="linkedin-crop-editor" hidden>
+        <div class="linkedin-crop-preview" id="linkedin-crop-preview" role="application" tabindex="0" aria-label="Circular crop preview. Drag to reposition the photo, or use the arrow keys.">
+          <img id="linkedin-crop-image" alt="">
+        </div>
+        <label class="linkedin-crop-zoom" for="linkedin-crop-zoom">
+          <span>ZOOM</span>
+          <input id="linkedin-crop-zoom" type="range" min="1" max="3" step="0.01" value="1">
+          <output id="linkedin-crop-zoom-value" for="linkedin-crop-zoom">100%</output>
+        </label>
+        <button class="linkedin-crop-reset" id="linkedin-crop-reset" type="button">RESET CROP</button>
+        <p>Match the circular crop shown in your post. Drag to reposition, use the slider to zoom, or press the arrow keys.</p>
+      </div>
       <div class="linkedin-preview-frame"><canvas id="linkedin-renderer" width="1080" height="1350" aria-label="Preview of your branded LinkedIn post"></canvas></div>
       <p class="linkedin-status" id="linkedin-status" aria-live="polite">Capture a headshot to preview your post.</p>
       <div class="linkedin-actions">
+        <a class="booth-button booth-button--download" id="linkedin-download" download="graffiti-2027-linkedin-headshot.png" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">DOWNLOAD IMAGE <span aria-hidden="true">↓</span></a>
         <button class="booth-button booth-button--secondary" id="linkedin-retake" type="button" disabled>RETAKE HEADSHOT <span aria-hidden="true">↻</span></button>
-        <button class="booth-button booth-button--download" id="linkedin-download" type="button" disabled>DOWNLOAD IMAGE <span aria-hidden="true">↓</span></button>
-        <button class="booth-button booth-button--post" id="linkedin-post" type="button" disabled>POST ON LINKEDIN <span aria-hidden="true">↗</span></button>
       </div>
-      <p class="linkedin-share-note">Your post is prepared on your device. LinkedIn will open so you can upload the downloaded image and publish it yourself.</p>
+      <p class="linkedin-share-note">If a share menu opens, choose Save Image or Save to Files. Otherwise, your browser will download the PNG or open it so you can save it.</p>
     </section>
   </div>
   <canvas id="strip-renderer" class="strip-renderer" aria-hidden="true"></canvas>
 </main>
-<footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Main coordinator contact numbers"><span class="footer-coordinators-label">MAIN COORDINATORS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a><a href="tel:+918010591120">Ishwari · +91 8010591120</a></nav></footer>
+<footer><span>© GRAFFITI 2027 · SCIT</span><nav class="footer-coordinators" aria-label="Team contact numbers"><span class="footer-coordinators-label">TEAM CONTACTS</span><a href="tel:+917745018509">Aditya · +91 77450 18509</a><a href="tel:+918169125461">Harsh · +91 81691 25461</a><a href="tel:+918010591120">Ishwari · +91 8010591120</a></nav><nav class="footer-legal" aria-label="Legal"><a href="./privacy.html">Privacy Policy</a></nav></footer>
 <div id="nav-loader" class="nav-loader" role="status" aria-live="polite" aria-hidden="true">
   <div class="nav-loader-inner">
     <img class="nav-loader-logo" src="./images/favicon.png" width="260" height="260" alt="Graffiti">

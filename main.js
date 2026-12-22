@@ -12,14 +12,17 @@
   }
   /* ---- Smooth page enter on load ---- */
   (function pageEnter(){
+    var headerEl=document.querySelector('header');
     var mainEl=document.querySelector('main');
     var footerEl=document.querySelector('footer');
+    if(headerEl)headerEl.classList.add('page-enter');
     if(mainEl)mainEl.classList.add('page-enter');
     if(footerEl)footerEl.classList.add('page-enter');
     setTimeout(function(){
+      if(headerEl)headerEl.classList.remove('page-enter');
       if(mainEl)mainEl.classList.remove('page-enter');
       if(footerEl)footerEl.classList.remove('page-enter');
-    },600);
+    },1150);
   })();
 
   /* ---- Team cards: LinkedIn on card click + Instagram button ---- */
@@ -99,8 +102,10 @@
     var dest = (location.protocol==='file:' && href==='/') ? 'home.html' : href;
     if(navLoaderTarget)navLoaderTarget.textContent=label;
     /* Page exit transition */
+    var headerEl=document.querySelector('header');
     var mainEl=document.querySelector('main');
     var footerEl=document.querySelector('footer');
+    if(headerEl)headerEl.classList.add('page-exit');
     if(mainEl)mainEl.classList.add('page-exit');
     if(footerEl)footerEl.classList.add('page-exit');
     if(navLoader){navLoader.classList.add('visible');navLoader.removeAttribute('aria-hidden');navLoader.inert=false;}
@@ -109,7 +114,7 @@
       else location.href=dest;
       if(navLoader){navLoader.classList.remove('visible');navLoader.setAttribute('aria-hidden','true');navLoader.inert=true;}
       navBusy=false;
-    },350);
+    },420);
   }
   document.querySelectorAll('.site-nav-list a, .brand.logo-frame').forEach(function(link){
     link.addEventListener('click',function(event){
@@ -147,8 +152,8 @@
     'theme-03':{
       year:'2026',
       chapter:'MOVING TOWARDS THE GOLDEN ERA',
-      title:'Alchmy',
-      description:'“Alchmy” looks towards a golden era for Graffiti.',
+      title:'Alchemy',
+      description:'“Alchemy” looks towards a golden era for Graffiti.',
       archiveUrl:'https://web.archive.org/web/20251213192045/https://graffiti.scit.edu/'
     },
     'theme-04':{

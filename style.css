@@ -162,9 +162,13 @@ header{min-height:82px;padding-top:2px;padding-bottom:2px}.logo-frame{height:70p
 .about-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:26px}
 .about-kicker{margin:0 0 12px;color:var(--about-accent);font:8px var(--mono);letter-spacing:1.4px}
 .about-section h2,.about-tessera h2{margin:0;color:#f0eee8;font:750 clamp(32px,4vw,48px)/1.07 var(--sans);letter-spacing:-.06em}
+.about-graphics-title{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.about-graphics-label{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #d6a64a55;color:var(--about-accent);font:700 8px var(--mono);letter-spacing:1.1px;white-space:nowrap}
 .about-source-link{flex-shrink:0;padding:8px 0;border-bottom:1px solid #ffffff35;font-size:15px}
 .about-source-link:hover{border-color:#d6a64a}
 .about-scit-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,5vw,70px);align-items:center}
+.about-graphics-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,5vw,70px);align-items:center}
+.about-graphics-grid img{width:100%;max-width:240px;height:auto;object-fit:contain;display:block;margin:0 auto;filter:drop-shadow(0 12px 30px #d6a64a26)}
 .about-scit-grid>p,.about-section-lede,.about-festival-note p,.about-team-copy>p:not(.about-kicker),.about-tessera-copy>p:last-child{margin:0;color:var(--about-muted);font-size:14px;line-height:1.9}
 .about-fact-card{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:20px;border:1px solid #d6a64a35;background:linear-gradient(145deg,#d6a64a0c,#ffffff02)}
 .about-fact-card img{width:150px;height:auto;object-fit:contain;object-position:left center}
@@ -284,7 +288,7 @@ header{min-height:82px;padding-top:2px;padding-bottom:2px}.logo-frame{height:70p
   .about-index a span{font-size:7px}
   .about-section{grid-template-columns:1fr;padding:48px 0}
   .about-section-heading{align-items:flex-start;flex-direction:column;gap:15px}
-  .about-scit-grid{grid-template-columns:1fr}
+  .about-scit-grid,.about-graphics-grid{grid-template-columns:1fr}
   .about-fact-card{max-width:none}
   .about-festival-note{grid-template-columns:1fr;gap:16px}
   .about-festival-stamp{grid-column:1;grid-row:auto;width:90px}
